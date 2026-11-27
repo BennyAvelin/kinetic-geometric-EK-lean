@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it as below, together with the paper."
+title: "A Lean 4 formalization of a geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
+abstract: >-
+  A Lean 4 formalization, built on Mathlib and Tau Ceti, of the Eyring–Kramers
+  formulas for the mean hitting time of the kinetic Langevin equation with a
+  locally Lipschitz double-well potential, at cusp saddles and at diffusive
+  saddles, with the mean hitting time defined through penalized Cauchy
+  problems, together with the existence of the penalized solutions. The
+  library contains no sorry and declares no axioms; the main theorems depend
+  only on propext, Classical.choice and Quot.sound.
+type: software
+authors:
+  - family-names: Avelin
+    given-names: Benny
+    affiliation: "Department of Mathematics, Uppsala University"
+  - family-names: Font i Elias
+    given-names: Marçal
+    affiliation: "Department of Mathematics, Uppsala University"
+keywords:
+  - Lean
+  - Mathlib
+  - formal verification
+  - Eyring–Kramers formula
+  - metastability
+  - kinetic Langevin equation
+  - capacity
+license: Apache-2.0
+repository-code: "https://github.com/BennyAvelin/kinetic-geometric-EK-lean"
+references:
+  - type: unpublished
+    title: "A geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
+    authors:
+      - family-names: Avelin
+        given-names: Benny
+        affiliation: "Department of Mathematics, Uppsala University"
+      - family-names: Font i Elias
+        given-names: Marçal
+        affiliation: "Department of Mathematics, Uppsala University"
+    year: 2026
+    notes: "Manuscript (preprint), formalized by this repository. Its source is included in manuscript/ and is licensed under CC BY 4.0 (manuscript/LICENSE); the Lean code is licensed under Apache-2.0."
+    license: CC-BY-4.0

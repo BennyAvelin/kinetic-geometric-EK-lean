@@ -1,0 +1,38 @@
+\begin{figure}[tbp]
+\centering
+\input{figures/cusp-tube-data.tex}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth,line width=.6pt]
+  \begin{scope}[x=8cm,y=2.8cm]
+    \draw[->] (-.025,0) -- (1.1,0) node[right] {$q_1$};
+    \draw[->] (0,-1.32) -- (0,.31) node[above] {$E$};
+    \draw[black!45,densely dashed] (1,0) -- (1,-1.2);
+    \node[above] at (1,0) {$\delta$};
+    \node[below left] at (0,0) {$0$};
+    \draw[line width=.8pt] plot coordinates {\cuspUpper};
+    \draw[line width=.8pt] plot coordinates {\cuspLower};
+    \draw[densely dashed] plot coordinates {\cuspCenter};
+    \node[above right] at (.04,.1) {$\bar E(0)=\eps P^2/2$};
+    \node[above] at (.69,-.28) {$\bar E+\vartheta_\delta\Omega_\eps$};
+    \draw[black!60] (.67,-.31) -- (.667,-.503);
+    \node[below] at (.29,-.64) {$\bar E-\vartheta_\delta\Omega_\eps$};
+    \draw[black!60] (.42,-.64) -- (.5,-.313);
+    \draw[line width=1pt] (1,-1.1402) -- (1,-1.0596);
+    \node[below] at (.86,-1.27) {exit face};
+    \draw[black!60] (.94,-1.26) -- (1,-1.1);
+    \node[above] at (.5,.39) {(a) Longitudinal energy tube};
+  \end{scope}
+  \begin{scope}[shift={(11.5,-3.1)}]
+    \draw[->] (0,-.2) -- (0,3.65) node[above] {$Q$};
+    \draw[line width=2pt,black!35] (0,0) -- (0,2.25);
+    \fill (0,0) circle[radius=1.5pt];
+    \draw[fill=white] (0,2.25) circle[radius=2pt];
+    \node[left] at (-.05,0) {$0$};
+    \node[right] at (.12,2.25) {$Ks_\eps(q_1)$};
+    \node[right] at (.12,1.1) {$Q<Ks_\eps(q_1)$};
+    \node[below,align=center] at (.35,-.35) {at fixed $q_1$\\and $q'\in Y$};
+  \end{scope}
+  \node[above] at (11.6,1.092) {(b) Transverse energy};
+\end{tikzpicture}
+\caption{The positive-momentum tube in~\eqref{sh:eq:tube}. (a) Numerical illustration of~\eqref{sh:eq:curve} for $f(q_1)=q_1^{3/2}$, $\gamma=1$, $\eps=3\cdot10^{-4}$, $P=3$, $\delta=0.12$ and $\vartheta_*=0.04$. The dashed curve is $\bar E$; the solid curves are the energy faces $\bar E\pm\vartheta_\delta\Omega_\eps$. The horizontal and vertical plotting units are $\delta$ and $\gamma D(\delta)$, respectively. Both energy faces are negative at the exit. (b) The separate transverse restriction at a fixed longitudinal position, drawn schematically. The full tube also requires $p_1>0$ and $q'\in Y$.}
+\label{fig:cusp-tube}
+\end{figure}

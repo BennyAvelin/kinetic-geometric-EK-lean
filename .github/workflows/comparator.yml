@@ -1,0 +1,272 @@
+name: Comparator
+
+# Runs `lake comparator` (part of the pinned Lean toolchain) on every
+# configuration in comparators/. Inside a bwrap sandbox it builds and exports
+# the challenge and the solution, checks that the solution's theorem has the
+# same statement, with its whole dependency closure, as the challenge's, and
+# that the proof uses only the permitted axioms. It then replays the
+# solution in the kernels: the external kernels of the configuration (nanoda)
+# and, last, Lean's own kernel (`leanchecker`).
+#
+# Kernel replay in CI. The Lean-kernel replay of the exported solution, which
+# contains the full Mathlib closure, needs far more memory than a hosted runner
+# has (see the README), so this workflow does NOT run it: `lake comparator`
+# offers no option to skip it, so on the disposable runner the toolchain's
+# `leanchecker` is replaced by a stub that only prints a notice
+# (LEAN_KERNEL_REPLAY below). The statement match and the axiom check run
+# before any kernel and are unaffected. Whether the nanoda replay runs is set
+# by NANODA_REPLAY; when it is "false" a CI copy of each configuration without
+# `external_kernels` is used. Measured locally: nanoda peaks at about 2 GB, so
+# it runs in CI; the exporter (leanexport) peaks at about 9 GB, which a public
+# hosted runner (16 GB) accommodates; the Lean-kernel replay needs more than
+# 48 GB. The README says how to run the full replay in both kernels.
+#
+# WARNING. The step "Disable the Lean-kernel replay" renames the toolchain's
+# `leanchecker` and installs a stub in its place. It must NEVER run on a
+# machine with a shared toolchain (for example a self-hosted runner or a
+# developer machine whose ~/.elan is used by other projects): it would silently
+# disable Lean-kernel checking there. The step therefore runs only when
+# LEAN_KERNEL_REPLAY is not "true" AND the runner is GitHub-hosted
+# (RUNNER_ENVIRONMENT == github-hosted); on any other runner it fails loudly
+# without touching the toolchain.
+#
+# Memory and disk. A hosted runner for a private repository has only about
+# 7 GB of memory, less than the exporter's peak, so on hosted runners the job
+# adds an 8 GB swapfile (step "Add swap space") right after freeing disk space.
+# The swapfile lives on the workspace file system, so the disk step requires
+# 28 GiB free before it is created: 8 GiB for the swapfile and the 20 GiB that
+# the build and the exports need. The swap step checks the 20 GiB again after
+# creating it. Self-hosted runners get no swapfile and only the 20 GiB check.
+#
+# Mathlib oleans come from `lake exe cache get`; Tau Ceti and the project
+# build are cached between runs. The first run on an empty cache builds
+# everything and may take several hours.
+#
+# Time limits and the build cache. The job limit is 360 minutes. The library
+# build stops at a deadline 320 minutes after the job starts (BUILD_DEADLINE,
+# set by the first step, enforced with `timeout`) and also has a step-level
+# `timeout-minutes: 320` as a backstop; the comparator step has its own
+# step-level `timeout-minutes: 320`. A build that reaches the deadline fails
+# its step instead of having the whole job cancelled, so the save step, which
+# runs right after it with `if: always()`, still uploads the partial build.
+# Every run saves under a key unique to the run (`...-<sha>-<run id>-<attempt>`),
+# so a rerun of the same commit never finds its key already taken, and
+# restores fall back to the newest cache with the same toolchain and manifest.
+# A cold first run that times out therefore leaves its progress in the cache,
+# and the next run resumes from it.
+
+# Draft: manual trigger only until the release. At release, add the automatic
+# triggers next to `workflow_dispatch`:
+#
+#   push:
+#     branches: [main]
+#   pull_request:
+#     branches: [main]
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LEAN_KERNEL_REPLAY: "false"
+  NANODA_REPLAY: "true"
+
+concurrency:
+  group: comparator-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comparator:
+    name: Comparator (statement match and axioms)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Deadline of the library build (see the header).
+      - name: Set the build deadline
+        run: echo "BUILD_DEADLINE=$(( $(date +%s) + 320 * 60 ))" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      # The exports of the full Mathlib closure and their replay in a second
+      # kernel need much more disk than a hosted runner has free by default.
+      # Required: 20 GiB for the build and the exports, plus 8 GiB on hosted
+      # runners for the swapfile of the next step (see the header).
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          required_kib=20971520                      # 20 GiB
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+            required_kib=$((required_kib + 8388608))  # + 8 GiB for the swapfile
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          echo "available: ${available_kib} KiB, required: ${required_kib} KiB"
+          test "$available_kib" -ge "$required_kib"
+
+      # The exporter peaks at about 9 GB of memory; a private repository's
+      # hosted runner has about 7 GB. Add an 8 GB swapfile on hosted runners.
+      - name: Add swap space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            swapfile="$GITHUB_WORKSPACE/../comparator.swap"
+            sudo fallocate -l 8G "$swapfile"
+            sudo chmod 600 "$swapfile"
+            sudo mkswap "$swapfile" > /dev/null
+            sudo swapon "$swapfile"
+            swapon --show
+          else
+            echo "Not a GitHub-hosted runner: no swapfile added."
+          fi
+          free -h
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+
+      # Provision the toolchain and Mathlib exactly as the build workflow does,
+      # so that the build artifacts shared through the cache keys replay
+      # instead of being rebuilt. The action's own GitHub cache of .lake is off:
+      # the build artifacts are cached by the restore and save steps below, and
+      # caching .lake twice would only duplicate them.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # The key is unique to the run (see the header); restores take the newest
+      # cache of the same commit, then of any commit, then the build workflow's.
+      - name: Restore project and dependency build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-
+            lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      # Remove the audit library's artifacts, so that no stale challenge or
+      # solution is judged, then build the library outside the sandbox so that
+      # the cache can be saved. Comparator rebuilds and exports the challenge
+      # and the solution itself, inside its sandbox. `timeout` stops the build
+      # at the deadline (exit status 124).
+      - name: Build the library
+        timeout-minutes: 320
+        run: |
+          set -uo pipefail
+          rm -rf .lake/build/lib/lean/GeometricKineticEKAudit .lake/build/ir/GeometricKineticEKAudit
+          remaining=$(( BUILD_DEADLINE - $(date +%s) ))
+          if [ "$remaining" -le 60 ]; then
+            echo "::error::Build deadline reached before the library build."; exit 1
+          fi
+          timeout --kill-after=2m "$remaining" lake build
+          status=$?
+          if [ "$status" -eq 124 ]; then
+            echo "::error::The library build reached the build deadline. The partial build is saved to the cache; run the workflow again to resume."
+          fi
+          exit "$status"
+
+      # Runs even after a failed or timed-out build, so that the next run
+      # resumes from the partial build (see the header).
+      - name: Save project and dependency build artifacts
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Disable the Lean-kernel replay
+        if: env.LEAN_KERNEL_REPLAY != 'true'
+        run: |
+          set -Eeuo pipefail
+          # Never modify a shared toolchain: only disposable GitHub-hosted
+          # runners may have their leanchecker replaced (see the header).
+          if [[ "${RUNNER_ENVIRONMENT:-}" != github-hosted ]]; then
+            echo "::error::Refusing to replace leanchecker: RUNNER_ENVIRONMENT='${RUNNER_ENVIRONMENT:-}' is not github-hosted. Set LEAN_KERNEL_REPLAY=true on this runner."
+            exit 1
+          fi
+          checker="$(dirname "$(elan which lean)")/leanchecker"
+          test -x "$checker"
+          mv "$checker" "$checker.disabled"
+          printf '%s\n' '#!/bin/sh' \
+            'echo "Lean-kernel replay disabled in CI (LEAN_KERNEL_REPLAY=false); see the README."' \
+            'exit 0' > "$checker"
+          chmod +x "$checker"
+
+      - name: Prepare the configurations
+        run: |
+          set -Eeuo pipefail
+          mkdir -p "$RUNNER_TEMP/comparators"
+          python3 - "$RUNNER_TEMP/comparators" <<'PY'
+          import json, os, pathlib, sys
+          out = pathlib.Path(sys.argv[1])
+          for cfg in sorted(pathlib.Path("comparators").glob("*.json")):
+              data = json.loads(cfg.read_text(encoding="utf-8"))
+              if os.environ["NANODA_REPLAY"] != "true":
+                  data.pop("external_kernels", None)
+              (out / cfg.name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+              print(cfg.name, "kernels:", list(data.get("external_kernels", {})) or "none")
+          PY
+
+      # One run per configuration, one at a time. `lake env` puts the
+      # toolchain's `nanoda_bin` on PATH. The exports are written to temporary
+      # files that comparator removes after each run.
+      - name: Run the comparator on every configuration
+        timeout-minutes: 320
+        run: |
+          set -uo pipefail
+          logs="${RUNNER_TEMP:-/tmp}/comparator-logs"
+          rm -rf "$logs"; mkdir -p "$logs"
+          fail=0; count=0
+          for cfg in "$RUNNER_TEMP"/comparators/*.json; do
+            name=$(basename "$cfg" .json)
+            count=$((count + 1))
+            echo "::group::$name"
+            lake env lake comparator --config "$cfg" 2>&1 | tee "$logs/$name.log"
+            status=${PIPESTATUS[0]}
+            ok=1
+            [ "$status" -eq 0 ] || ok=0
+            grep -q "Your solution is okay!" "$logs/$name.log" || ok=0
+            if [ "$NANODA_REPLAY" = true ]; then
+              grep -q "nanoda kernel accepts the solution" "$logs/$name.log" || ok=0
+            fi
+            if [ "$ok" -eq 1 ]; then echo "$name: OK"; else echo "$name: FAILED"; fail=1; fi
+            df -h .
+            echo "::endgroup::"
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "No configuration found in comparators/."
+            exit 1
+          fi
+          echo "$count configurations checked (Lean-kernel replay: $LEAN_KERNEL_REPLAY, nanoda replay: $NANODA_REPLAY)."
+          exit "$fail"
+
+      - name: Upload comparator logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: comparator-logs
+          path: ${{ runner.temp }}/comparator-logs/*.log

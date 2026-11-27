@@ -1,0 +1,36 @@
+name = "GeometricKineticEK"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["GeometricKineticEK"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Mathlib is pinned to the exact commit Tau Ceti's manifest uses (Tau Ceti itself
+# requires Mathlib `master`; the root package's pin wins). Bump both together.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "048fffa1dbcd080d3058fab41d8c188168595c22"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "91942aa9ff8cea04d0d9905b80f75c07ce2379c4"
+
+[[lean_lib]]
+name = "GeometricKineticEK"
+# Build every module, including the frozen anchor files in Frozen/Thm. The anchors are imported
+# only by other anchors, by the comparator solutions and by the axiom check.
+globs = ["GeometricKineticEK", "GeometricKineticEK.+"]
+
+# Comparator challenges (one intentional `sorry` each), their solutions and the axiom audit.
+# Not a default target, so a plain `lake build` never elaborates a challenge. Build it with
+# `lake build GeometricKineticEKAudit`.
+[[lean_lib]]
+name = "GeometricKineticEKAudit"
+globs = ["GeometricKineticEKAudit.+"]

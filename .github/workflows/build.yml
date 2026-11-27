@@ -1,0 +1,354 @@
+name: Build and axiom audit
+
+# Time limits and the build cache. The first run on an empty cache builds
+# Tau Ceti and the whole project from source: about 9 CPU-hours, which on a
+# 2-core hosted runner may not fit into one job. The job limit is 360 minutes,
+# but the two build steps share a deadline 320 minutes after the job starts
+# (BUILD_DEADLINE, set by the first step, enforced with `timeout`), and each
+# also has a step-level `timeout-minutes: 320` as a backstop. A build that
+# reaches the deadline fails its step instead of having the whole job
+# cancelled, so the save step, which runs with `if: always()`, still uploads
+# the partial build. Every run saves under a key unique to the run
+# (`...-<sha>-<run id>-<attempt>`), so a rerun of the same commit never finds
+# its key already taken, and restores fall back to the newest cache with the
+# same toolchain and manifest. A cold first run that times out therefore
+# leaves its progress in the cache, and the next run resumes from it.
+#
+# Memory and disk. A hosted runner for a private repository has about 7 GB of
+# memory and 2 cores. Lake has no option to limit its parallelism (the pinned
+# Lake offers no `-j`); it runs one Lean process per core, so two modules
+# elaborate at once on such a runner. The largest single module peaks at
+# about 3.6 GB (measured locally), so two at once can exceed 7 GB. On hosted
+# runners the job therefore adds an 8 GB swapfile, as the comparator workflow
+# does, and the disk step requires 28 GiB free before it is created: 8 GiB for
+# the swapfile and 20 GiB for the build. Self-hosted runners get no swapfile
+# and only the 20 GiB check.
+
+# Draft: manual trigger only until the release. At release, add the automatic
+# triggers next to `workflow_dispatch`:
+#
+#   push:
+#     branches: [main]
+#   pull_request:
+#     branches: [main]
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, axiom audit and metadata checks
+    runs-on: ubuntu-24.04
+    # The first run on an empty cache builds Tau Ceti and the whole project
+    # from source and may take several hours; see the header for the build
+    # deadline that keeps the cache save inside this limit.
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Shared deadline of the two build steps (see the header).
+      - name: Set the build deadline
+        run: echo "BUILD_DEADLINE=$(( $(date +%s) + 320 * 60 ))" >> "$GITHUB_ENV"
+
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      # Required: 20 GiB for the build, plus 8 GiB on hosted runners for the
+      # swapfile of the next step (see the header).
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          required_kib=20971520                      # 20 GiB
+          # Only remove preinstalled, unused SDKs on disposable hosted runners.
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+            required_kib=$((required_kib + 8388608))  # + 8 GiB for the swapfile
+          fi
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          echo "available: ${available_kib} KiB, required: ${required_kib} KiB"
+          test "$available_kib" -ge "$required_kib"
+
+      # Two concurrent Lean processes can exceed a private repository's hosted
+      # runner memory (about 7 GB). Add an 8 GB swapfile on hosted runners.
+      - name: Add swap space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            swapfile="$GITHUB_WORKSPACE/../build.swap"
+            sudo fallocate -l 8G "$swapfile"
+            sudo chmod 600 "$swapfile"
+            sudo mkswap "$swapfile" > /dev/null
+            sudo swapon "$swapfile"
+            swapon --show
+          else
+            echo "Not a GitHub-hosted runner: no swapfile added."
+          fi
+          free -h
+          df -h .
+          available_kib="$(df -Pk . | awk 'NR==2 {print $4}')"
+          test "$available_kib" -ge 20971520
+
+      # Static checks that need no build: frozen hashes, module headers, no
+      # `sorry` or axiom declarations, the import quarantine, the comparator
+      # surface and the statements quoted in the README.
+      - name: Metadata and module checks
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          def code(text):
+              """Remove comments and string literals, keeping line breaks."""
+              out, i, depth, n = [], 0, 0, len(text)
+              while i < n:
+                  if depth:
+                      if text.startswith("/-", i): depth += 1; i += 2
+                      elif text.startswith("-/", i): depth -= 1; i += 2
+                      else:
+                          if text[i] == "\n": out.append("\n")
+                          i += 1
+                  elif text.startswith("/-", i): depth = 1; i += 2
+                  elif text.startswith("--", i):
+                      j = text.find("\n", i)
+                      if j < 0: break
+                      i = j
+                  elif text[i] == '"':
+                      j = i + 1
+                      while j < n and text[j] != '"':
+                          j += 2 if text[j] == "\\" else 1
+                      i = j + 1
+                  else:
+                      out.append(text[i]); i += 1
+              return "".join(out)
+
+          def imports(src):
+              return re.findall(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", code(src), re.M)
+
+          # 1. Frozen files match their SHA-256 in formalization/declarations.json.
+          manifest = json.loads((root / "formalization/declarations.json").read_text(encoding="utf-8"))
+          decls = manifest["declarations"]
+          for d in decls:
+              p = root / d["path"]
+              if hashlib.sha256(p.read_bytes()).hexdigest() != d["file_sha256"]:
+                  errors.append(f"hash mismatch: {d['path']}")
+              text = p.read_text(encoding="utf-8")
+              lines = text.split("\n")
+              if not any(hashlib.sha256("\n".join(lines[i:j]).encode()).hexdigest() == d["declaration_sha256"]
+                         for i in range(len(lines)) for j in range(i + 1, len(lines) + 1)):
+                  errors.append(f"declaration hash not found: {d['export']}")
+          frozen = {d["path"] for d in decls}
+          on_disk = {p.as_posix() for p in (root / "GeometricKineticEK/Frozen").rglob("*.lean")
+                     if "/Provider/" not in p.as_posix()}
+          for p in sorted(on_disk ^ frozen):
+              errors.append(f"frozen file not in the manifest, or missing: {p}")
+
+          # 2. Every library file is a module; no sorry, admit or axiom declaration.
+          lib = [root / "GeometricKineticEK.lean", *sorted((root / "GeometricKineticEK").rglob("*.lean"))]
+          audit = sorted((root / "GeometricKineticEKAudit").rglob("*.lean"))
+          for p in lib:
+              c = code(p.read_text(encoding="utf-8"))
+              if not c.lstrip().startswith("module"):
+                  errors.append(f"not a module: {p}")
+          for p in lib + audit:
+              c = code(p.read_text(encoding="utf-8"))
+              allowed = 1 if "/Challenge/" in p.as_posix() else 0
+              if len(re.findall(r"\bsorry\b", c)) != allowed:
+                  errors.append(f"unexpected number of sorry in {p}")
+              if re.search(r"\badmit\b|^\s*(?:private\s+|protected\s+)?axiom\s", c, re.M):
+                  errors.append(f"admit or axiom declaration in {p}")
+
+          # 3. The anchors are imported only by anchors, by the axiom check and by
+          #    the comparator solutions; the library root does not import them.
+          anchors = {d["module"]: d for d in decls if d["kind"] == "theorem"}
+          anchor_paths = {d["path"] for d in anchors.values()}
+          for p in lib:
+              if p.as_posix() in anchor_paths:
+                  continue
+              for m in imports(p.read_text(encoding="utf-8")):
+                  if m in anchors:
+                      errors.append(f"{p} imports the anchor {m}")
+
+          # 4. Comparator surface: one configuration per challenge; the challenge
+          #    imports only Mathlib and frozen definitions and states its theorem
+          #    byte for byte as in the anchor; the solution imports only its anchor.
+          configs = sorted((root / "comparators").glob("*.json"))
+          challenges = sorted((root / "GeometricKineticEKAudit/Challenge").glob("*.lean"))
+          if {c.stem for c in configs} != {c.stem for c in challenges} or len(configs) != len(anchors):
+              errors.append("comparator configurations, challenges and anchors do not correspond")
+          for cfg_path in configs:
+              cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+              name = cfg_path.stem
+              if cfg.get("challenge_module") != f"GeometricKineticEKAudit.Challenge.{name}" or \
+                 cfg.get("solution_module") != f"GeometricKineticEKAudit.Solution.{name}":
+                  errors.append(f"{cfg_path}: module names")
+              if cfg.get("permitted_axioms") != ["propext", "Classical.choice", "Quot.sound"]:
+                  errors.append(f"{cfg_path}: permitted axioms")
+              if "nanoda" not in cfg.get("external_kernels", {}):
+                  errors.append(f"{cfg_path}: no nanoda replay")
+              (thm,) = cfg["theorem_names"]
+              anchor = next((d for d in anchors.values() if d["export"] == thm), None)
+              if anchor is None:
+                  errors.append(f"{cfg_path}: {thm} is not a frozen theorem"); continue
+              chal = (root / f"GeometricKineticEKAudit/Challenge/{name}.lean").read_text(encoding="utf-8")
+              solution_text = (root / f"GeometricKineticEKAudit/Solution/{name}.lean").read_text(encoding="utf-8")
+              for m in imports(chal):
+                  if m != "Mathlib" and not m.startswith("GeometricKineticEK.Frozen.Defs."):
+                      errors.append(f"challenge {name} imports {m}")
+              if imports(solution_text) != [anchor["module"]]:
+                  errors.append(f"solution {name} must import exactly {anchor['module']}")
+              src = (root / anchor["path"]).read_text(encoding="utf-8")
+              short = thm.split(".")[-1]
+              i = src.index(f"\ntheorem {short} ") + 1
+              stmt = src[i:src.index(" := by\n", i)] + " := by\n"
+              k = chal.find(stmt)
+              if k < 0 or not re.fullmatch(r"\s*sorry\s+end GKEK\s+end\s*", chal[k + len(stmt):]):
+                  errors.append(f"challenge {name}: statement differs from {anchor['path']}")
+
+          # 5. Every `lean` block of the README is a verbatim theorem signature
+          #    from an anchor file, followed there by ` := by`.
+          readme = (root / "README.md").read_text(encoding="utf-8")
+          blocks = re.findall(r"```lean\n(.*?)\n```", readme, re.S)
+          sources = [(root / d["path"]).read_text(encoding="utf-8") for d in anchors.values()]
+          if len(blocks) != len(anchors):
+              errors.append(f"README has {len(blocks)} lean blocks, expected {len(anchors)}")
+          for b in blocks:
+              if not any(b + " := by\n" in s for s in sources):
+                  errors.append(f"README lean block is not a verbatim signature: {b[:60]!r}")
+
+          for e in errors:
+              print("FAIL", e)
+          print(f"{len(decls)} frozen declarations, {len(lib)} library files, "
+                f"{len(configs)} comparator configurations, {len(blocks)} README statements checked")
+          sys.exit(1 if errors else 0)
+          PY
+
+      # Install the toolchain from `lean-toolchain` and fetch the Mathlib cache
+      # (`lake exe cache get`). Tau Ceti has no cache service and is built from
+      # source on the first run. The action's own GitHub cache of .lake is off:
+      # the build artifacts are cached by the restore and save steps below, and
+      # caching .lake twice would only duplicate them.
+      - name: Set up Lean and Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      # Restore and save are separate steps so that the save also runs when a
+      # later step fails or reaches the build deadline. The key is unique to
+      # the run (see the header); restores take the newest cache of the same
+      # commit, then of any commit. The comparator workflow caches the same
+      # paths under its own prefix, which is a valid fallback.
+      - name: Restore project and dependency build artifacts
+        id: cache-restore
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      # `timeout` stops the build at the shared deadline (exit status 124).
+      - name: Build the library
+        timeout-minutes: 320
+        run: |
+          set -uo pipefail
+          remaining=$(( BUILD_DEADLINE - $(date +%s) ))
+          if [ "$remaining" -le 60 ]; then
+            echo "::error::Build deadline reached before the library build."; exit 1
+          fi
+          timeout --kill-after=2m "$remaining" lake build 2>&1 | tee library-build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -eq 124 ]; then
+            echo "::error::The library build reached the build deadline. The partial build is saved to the cache; run the workflow again to resume."
+          fi
+          [ "$status" -eq 0 ] || exit "$status"
+          if grep -E "declaration uses .sorry." library-build.log; then
+            echo "The library build reported a sorry."
+            exit 1
+          fi
+
+      # The comparator challenges and solutions and the axiom check (not a
+      # default target). Each challenge has exactly one intentional `sorry`;
+      # a `sorry` anywhere else fails the step.
+      - name: Build the audit library
+        timeout-minutes: 320
+        run: |
+          set -uo pipefail
+          remaining=$(( BUILD_DEADLINE - $(date +%s) ))
+          if [ "$remaining" -le 60 ]; then
+            echo "::error::Build deadline reached before the GeometricKineticEKAudit build."; exit 1
+          fi
+          timeout --kill-after=2m "$remaining" lake build GeometricKineticEKAudit 2>&1 | tee audit-build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -eq 124 ]; then
+            echo "::error::The GeometricKineticEKAudit build reached the build deadline. The partial build is saved to the cache; run the workflow again to resume."
+          fi
+          [ "$status" -eq 0 ] || exit "$status"
+          if grep -E "declaration uses .sorry." audit-build.log \
+               | grep -vF 'GeometricKineticEKAudit/Challenge/'; then
+            echo "A sorry was reported outside the comparator challenges."
+            exit 1
+          fi
+
+      # Every declaration listed in the axiom check must be reported, and each
+      # may depend only on propext, Classical.choice and Quot.sound. Lean may
+      # wrap long axiom lists, so the whole log is parsed.
+      - name: Axiom audit
+        run: |
+          set -o pipefail
+          lake env lean GeometricKineticEKAudit/AxiomsAudit.lean 2>&1 | tee axioms-audit.log
+          python3 - axioms-audit.log GeometricKineticEKAudit/AxiomsAudit.lean <<'PY'
+          import re, sys
+
+          log = open(sys.argv[1], encoding="utf-8").read()
+          source = open(sys.argv[2], encoding="utf-8").read()
+          expected = re.findall(r"^#print axioms\s+(\S+)", source, re.MULTILINE)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = {}
+          for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log):
+              found[m.group(1)] = {a.strip() for a in m.group(2).split(",") if a.strip()}
+          for m in re.finditer(r"'([^']+)' does not depend on any axioms", log):
+              found[m.group(1)] = set()
+          failed = not expected
+          for name in expected:
+              if name not in found:
+                  print(f"FAIL {name}: no axiom report"); failed = True
+              elif not found[name] <= allowed:
+                  print(f"FAIL {name}: unexpected axioms {sorted(found[name] - allowed)}"); failed = True
+              else:
+                  print(f"ok   {name}: {sorted(found[name])}")
+          extra = sorted(set(found) - set(expected))
+          if extra:
+              print(f"FAIL unexpected reports: {extra}"); failed = True
+          print(f"{len(expected)} declarations audited")
+          sys.exit(1 if failed else 0)
+          PY
+
+      # Runs even after a failed or timed-out build, so that the next run
+      # resumes from the partial build (see the header).
+      - name: Save project and dependency build artifacts
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
