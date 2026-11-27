@@ -233,19 +233,22 @@ lake env lake comparator --config comparators/PenalizedExists.json
 
 **Resources.** The exported solution contains the whole Mathlib closure. The exporter needs about
 9 GB of memory and the exports about 2 GB of disk; the nanoda replay needs up to about 2 GB of
-memory and a few minutes. The replay in Lean's own kernel needs much more: more than 48 GB of
-memory (see the results below), and it has not been run to completion on a 62 GB machine. Plan
-for a machine with well over 48 GB of free memory, and run the configurations one at a time.
+memory and a few minutes. The replay in Lean's own kernel needs much more: well over 64 GB of
+memory (see the results below), and it has not been run to completion. A machine with about
+128 GB of RAM is recommended; run the configurations one at a time.
 
 **Results (2026-11-27).** Run locally as above, one configuration at a time: for all three
 configurations the statement match and the axiom check passed and nanoda accepted the solution
 (nanoda took about 2.5 minutes for `EkCusp` and `EkDiffusive` and about 1.5 minutes for
 `PenalizedExists`; the exporter peaked at about 9 GB and nanoda at about 2 GB). Nanoda is an
 independent kernel; `leanchecker` re-checks the proofs with Lean's own kernel. A full replay with
-`leanchecker` needs more than 48 GB of memory by either route, and was not completed on the 62 GB
-machine: `leanchecker --from-export`, as used by comparator, was stopped at about 44 GB after
-47 minutes (for `EkCusp`), and `leanchecker --fresh` on the compiled `.olean` files of an anchor
-module was stopped at about 47.6 GB after 53 minutes. See also the CI section.
+`leanchecker` was not completed. `leanchecker --fresh GeometricKineticEK.Frozen.Thm.penalized_exists`,
+for the smallest of the three theorems, was run on a 62 GB machine with a 128 GB swap file and a
+30 GB RAM cap: it reached a peak of 66 GB (RAM plus swap) and was still growing when, after
+4 h 37 min (1 h 42 min of CPU time), the system's memory-pressure daemon (systemd-oomd) stopped
+it. That is not a verification result. A full `leanchecker` replay therefore needs well over 64 GB
+of memory; a machine with about 128 GB of RAM is recommended. The independent nanoda kernel
+accepts all three theorems, locally and in CI. See also the CI section.
 
 ### Continuous integration
 

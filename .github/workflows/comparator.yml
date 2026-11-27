@@ -25,8 +25,9 @@ name: Comparator
 # by NANODA_REPLAY; when it is "false" a CI copy of each configuration without
 # `external_kernels` is used. Measured locally: nanoda peaks at about 2 GB, so
 # it runs in CI; the exporter (leanexport) peaks at about 9 GB, which a public
-# hosted runner (16 GB) accommodates; the Lean-kernel replay needs more than
-# 48 GB. The README says how to run the full replay in both kernels.
+# hosted runner (16 GB) accommodates; the Lean-kernel replay needs well over
+# 64 GB (about 128 GB of RAM recommended). The README records the measurement
+# and says how to run the full replay in both kernels.
 #
 # WARNING. The step "Disable the Lean-kernel replay" renames the toolchain's
 # `leanchecker` and installs a stub in its place. It must NEVER run on a
