@@ -54,11 +54,115 @@ declaration text.
 
 ### The main theorems
 
-The statements below are copied verbatim from the files in the table above. They live in
+Each theorem is stated first in mathematical terms, following the manuscript, and then in Lean.
+The Lean statements are copied verbatim from the files in the table above. They live in
 namespace `GKEK`, after `open MeasureTheory Filter Topology Set Asymptotics`,
 `open scoped ENNReal NNReal Laplacian` and, for the two Eyring–Kramers theorems, `open GKEK.Raw`.
+Where the Lean statement differs from the manuscript, a line marked *Lean* says how; the details
+are in [`docs/ERRATA-AND-DEVIATIONS.md`](docs/ERRATA-AND-DEVIATIONS.md) (cited below as D1–D6 for
+the deviations in the statements and R1–R12 for the equivalent reformulations).
 
-**Cusp case** (`thm:ek-cusp`):
+#### Setting
+
+This is the setting of Section 1 of the manuscript (lines 106–158). Fix a dimension $d\ge 1$ and a
+friction $\gamma\gt 0$. The potential $U:\mathbb{R}^d\to\mathbb{R}$ is locally Lipschitz (the
+manuscript writes $U\in W_{\mathrm{loc}}^{1,\infty}$), confining in the sense that there are
+$c\gt 0$ and $C\ge 0$ with
+
+$$
+U\ge 0,\qquad U(q)\ge c|q|^2-C \qquad \text{(eq:confinement)},
+$$
+
+and has exactly two local minima $q_a\ne q_b$, non-strict local minima included (Lean:
+`GKEK.Standing`). On phase space, with $x=(q,p)\in\mathbb{R}^{2d}$, the Hamiltonian, the Gibbs
+measure, the generator of the kinetic Langevin equation and its formal adjoint in
+$L^2(\mu_\varepsilon)$ are
+
+$$
+\mathcal{H}(q,p)=U(q)+\tfrac12|p|^2,\qquad d\mu_\varepsilon=e^{-\mathcal{H}/\varepsilon}\ dq\ dp,
+$$
+
+$$
+\mathcal L_\varepsilon=p\cdot\nabla_q-(\nabla U+\gamma p)\cdot\nabla_p+\gamma\varepsilon\Delta_p,\qquad
+\mathcal L_\varepsilon^{\ast}=-p\cdot\nabla_q+(\nabla U-\gamma p)\cdot\nabla_p+\gamma\varepsilon\Delta_p .
+$$
+
+Write $x_a=(q_a,0)$ and $x_b=(q_b,0)$. Let $\mathcal{H}(x_a;x_b)$ be the communication height, the
+infimum over continuous paths from $x_a$ to $x_b$ of the maximum of $\mathcal{H}$ along the path
+(eq:communication-height). Fix a level $\lambda$ with
+$\max\lbrace U(q_a),U(q_b)\rbrace\lt\lambda\lt\mathcal{H}(x_a;x_b)$, and let $K_a(\lambda)$ and
+$K_b(\lambda)$ be the connected components of $\lbrace\mathcal{H}\le\lambda\rbrace$ containing
+$x_a$ and $x_b$ (Lean: `GKEK.IsLevel`, `GKEK.well`). The terminal sets are tilted ellipsoids
+(eq:terminals; Lean: `GKEK.IsTerminal`)
+
+$$
+A=\lbrace (q,p): |q-q_a|^2+|p+\theta_A(q-q_a)|^2\le r_A^2\rbrace\subset K_a(\lambda),\qquad
+B=\lbrace (q,p): |q-q_b|^2+|p+\theta_B(q-q_b)|^2\le r_B^2\rbrace\subset K_b(\lambda),
+$$
+
+with $\theta_A,\theta_B,r_A,r_B\gt 0$. The mean hitting time of $B$ is defined analytically: for
+$k\gt 0$, let $w_{k,\varepsilon}$ solve the penalized Cauchy problem (eq:ek-killed-evolution)
+
+$$
+\partial_t w_{k,\varepsilon}-\mathcal L_\varepsilon w_{k,\varepsilon}+k\mathbf 1_B w_{k,\varepsilon}=0,\qquad w_{k,\varepsilon}(0)=\mathbf 1_{B^c},
+$$
+
+and set (eq:ek-t-selection)
+
+$$
+T_\varepsilon(x)=\lim_{t\to\infty}\lim_{k\to\infty}\int_0^t w_{k,\varepsilon}(s,x)\ ds,\qquad x\notin B .
+$$
+
+Heuristically, $T_\varepsilon(x)$ is the expected hitting time of $B$ for the process started at
+$x$. The numerator of both formulas below is the well mass
+
+$$
+M_\varepsilon(r)=(2\pi\varepsilon)^{d/2}\int_{B_d(q_a,r)}e^{-U(q)/\varepsilon}\ dq .
+$$
+
+*Lean:* $T_\varepsilon(x)$ is `GKEK.Raw.hitTime`, the supremum over $t$ of the infimum over $k$,
+with values in $[0,\infty]$, which equals the iterated limit (R2). The theorems quantify over every
+family $w$ of solutions in the class `GKEK.IsPenalizedSolution` (R1), which asks for continuity for
+positive time instead of Hölder continuity (D3).
+
+#### Cusp case (`thm:ek-cusp`)
+
+**In mathematical terms.** *Saddle assumption* (Assumptions `sh:ass:geometry`,
+`sh:ass:separation` and `sh:ass:force`, lines 262–297; Lean: `GKEK.CuspSaddle`). After a rigid
+motion that makes $q_1$ the unstable direction, write $q=(q_1,q')$. Near the saddle,
+
+$$
+U(q_1,q')=H_{\ast}-g(q_1)+G(q')+R(q_1,q'),\qquad |R(q_1,q')|\le\omega(g(q_1))+\omega(G(q')),
+$$
+
+with convex profiles $g,G\ge 0$ vanishing at $0$ and a nondecreasing modulus $\omega$ with
+$\omega(0)=0$ and $\omega(t)/t\to 0$. The wells are separated by a closed $C^1$ hypersurface which
+is the plane $\lbrace q_1=0\rbrace$ near the saddle and on which $U\ge H_{\ast}+\eta_{\ast}$ away
+from the saddle. The unstable profile is cusp shaped: $g(\pm t)/t^2$ is nonincreasing for small
+$t\gt 0$ and $\int_0 dt/\sqrt{g(\pm t)}\lt\infty$, which forces $g(q_1)/q_1^2\to\infty$ (a
+subquadratic saddle), and the gradient of the mixed part of $R$ is bounded linearly.
+
+*Capacity* (sh:eq:geometric-capacity; Lean: `GKEK.capCusp`). With $\mathcal S_q(A,B)$ the
+configuration cuts, the closed $C^1$ hypersurfaces in $\mathbb{R}^d$ that separate $\pi_qA$ from
+$\pi_qB$ (Definition `sh:def:cuts`; Lean: `GKEK.configCuts`), and $\sigma$ the surface measure,
+
+$$
+\mathcal G_\varepsilon^{\mathrm{C}}(A,B)=\varepsilon(2\pi\varepsilon)^{(d-1)/2}\inf_{\Sigma\in\mathcal S_q(A,B)}\int_\Sigma e^{-U/\varepsilon}\ d\sigma .
+$$
+
+*Theorem.* There is a neighbourhood $V_0$ of $x_a$, depending only on $U$ and $B$, such that if
+$A\subset V_0$, then for every small enough $r\gt 0$,
+
+$$
+T_\varepsilon(x_a)=[1+o(1)]\ \frac{(2\pi\varepsilon)^{d/2}\int_{B_d(q_a,r)}e^{-U(q)/\varepsilon}\ dq}{\mathcal G_\varepsilon^{\mathrm{C}}(A,B)}\qquad(\varepsilon\to 0).
+$$
+
+*Lean:* $V_0$ is chosen before $\lambda$, $\gamma$, the saddle data and $A$ (D4); the modulus
+$\omega$ need not be continuous (D2); the theorem also concludes that $T_\varepsilon(x_a)\lt\infty$
+and $0\lt\mathcal G_\varepsilon^{\mathrm{C}}(A,B)\lt\infty$ for all small $\varepsilon\gt 0$
+(D5); the formula is asymptotic equivalence as $\varepsilon\to 0^+$ for each fixed small $r$ (R3).
+
+**In Lean.**
 
 ```lean
 theorem ek_cusp (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Pos d) = (d - 1) + 1)
@@ -74,7 +178,64 @@ theorem ek_cusp (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Pos d) = (d - 
             fun ε => wellMass U qa r ε / (capCusp hd U A B ε).toReal
 ```
 
-**Diffusive case** (`thm:ek-diffusive`):
+#### Diffusive case (`thm:ek-diffusive`)
+
+**In mathematical terms.** *Saddle assumption* (the chart eq:ek-chart and Assumptions
+`ass:ek-profiles`, `ass:ek-global` and `ass:ek-defect`, lines 300–365; Lean:
+`GKEK.DiffusiveSaddle`). Take a point $z\in\mathbb{R}^{2d}$, a unit vector $n=(n_q,n_p)$ with
+$n_p\ne 0$ and an orthonormal frame $E$ of $n^\perp$, and set
+
+$$
+a=\gamma|n_p|^2,\qquad w=a^{-1}M_\gamma n,\qquad P=(w,E),\qquad \Phi(s,y)=z+sw+Ey,
+$$
+
+where $M_\gamma(u,v)=(v,-u+\gamma v)$ for $u,v\in\mathbb{R}^d$, so that $\mathcal L_\varepsilon f=\varepsilon e^{\mathcal{H}/\varepsilon}\ \mathrm{div}(e^{-\mathcal{H}/\varepsilon}M_\gamma\nabla f)$; $a$ is the longitudinal diffusion coefficient. With $H_{\ast}=\mathcal{H}(z)$, assume that near the saddle
+
+$$
+\mathcal{H}\circ\Phi(s,y)=H_{\ast}-g(s)+G(y)+R(s,y),\qquad |R(s,y)|\le\omega(g(s))+\omega(G(y)),
+$$
+
+with convex profiles $g,G\ge 0$ vanishing at $0$ with bounded sublevel sets and a nondecreasing
+$\omega$ with $\omega(0)=0$ and $\omega(t)/t\to 0$. The condition $n_p\ne 0$ excludes cusp saddles;
+the saddle is quadratic or flatter in the unstable direction, for example
+$U=H_{\ast}-\Lambda|q_1|^m+|q'|^2$ with $m\ge 2$. The two ends of the bridge
+$\mathcal{N}=\Phi(I\times Y)$ around the saddle lie in components of
+$\lbrace\mathcal{H}\lt H_{\ast}-\delta_0\rbrace$ containing $x_a$ and $x_b$, there is no other
+passage between the wells below $H_{\ast}+r_{\ast}/8$, and the error $R$ satisfies the weighted
+bound eq:ek-defect on $\partial_sR$. The terminal sets are also taken so small that $A\cup B$ does
+not meet the closure of $\mathcal{N}$ and $\mathcal{H}\le H_{\ast}-r_{\ast}$ on $A\cup B$ (line 145).
+
+*Capacity* (eq:geometric-capacity; Lean: `GKEK.capDiff`, `GKEK.Raw.distP`, `GKEK.cutP`). In the
+metric $\mathfrak g_P=P^{-T}P^{-1}$ of the chart, let
+
+$$
+d_{\varepsilon,P}(A,B)=\inf_{\sigma}\int_0^1 e^{\mathcal{H}(\sigma(t))/\varepsilon}\ |P^{-1}\dot\sigma(t)|\ dt,\qquad
+V_{\varepsilon,P}(A,B)=\inf_{\Sigma}\int_\Sigma e^{-\mathcal{H}/\varepsilon}\ d\sigma_{\mathfrak g_P},
+$$
+
+where $\sigma$ runs over the absolutely continuous paths $[0,1]\to\mathbb{R}^{2d}$ from $A$ to $B$,
+$\Sigma$ over the closed $C^1$ hypersurfaces in $\mathbb{R}^{2d}\setminus(A\cup B)$ that separate
+$A$ from $B$ (Definition `def:ek-geometry`), and $\sigma_{\mathfrak g_P}$ is the surface measure of
+$\mathfrak g_P$. Then
+
+$$
+\mathcal G_\varepsilon^{\mathrm{D}}(A,B)=\varepsilon a\ e^{H_{\ast}/\varepsilon}\ \frac{V_{\varepsilon,P}(A,B)}{d_{\varepsilon,P}(A,B)} .
+$$
+
+*Theorem.* There is a neighbourhood $V_0$ of $x_a$, depending only on $U$ and $B$, such that if
+$A\subset V_0$, then for every small enough $r\gt 0$,
+
+$$
+T_\varepsilon(x_a)=[1+o(1)]\ \frac{(2\pi\varepsilon)^{d/2}\int_{B_d(q_a,r)}e^{-U(q)/\varepsilon}\ dq}{\mathcal G_\varepsilon^{\mathrm{D}}(A,B)}\qquad(\varepsilon\to 0).
+$$
+
+*Lean:* $V_0$ is chosen before $\lambda$, $\gamma$, the chart and $A$ (D4); the frame $E$ need not
+be oriented, so $\det(n,E)=1$ is not assumed (D1); the conditions on $A$ and $B$ relative to the
+bridge are explicit hypotheses (R10); the theorem also concludes that $T_\varepsilon(x_a)\lt\infty$
+and $0\lt\mathcal G_\varepsilon^{\mathrm{D}}(A,B)\lt\infty$ for all small $\varepsilon\gt 0$
+(D5); the formula is asymptotic equivalence as $\varepsilon\to 0^+$ for each fixed small $r$ (R3).
+
+**In Lean.**
 
 ```lean
 theorem ek_diffusive (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Phase d) = (2 * d - 1) + 1)
@@ -98,8 +259,38 @@ theorem ek_diffusive (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Phase d) 
             fun ε => wellMass U qa r ε / (capDiff hd U P Hs a A B ε).toReal
 ```
 
-**Existence of penalized solutions** (existence part of `ca:lem:pde-kinetic-evolution`). It shows
-that the hypothesis on the family `w` in the two theorems above can be met:
+#### Existence of penalized solutions (existence part of `ca:lem:pde-kinetic-evolution`)
+
+This theorem shows that the hypothesis on the family $w$ in the two theorems above can be met.
+
+**In mathematical terms.** Let $d\ge 1$ and $\gamma\gt 0$, let $U:\mathbb{R}^d\to\mathbb{R}$ be
+locally Lipschitz with $U\ge 0$ and $U(q)\ge c|q|^2-C$ for some $c\gt 0$ and $C$, and let
+$B\subset\mathbb{R}^{2d}$ be a Borel set. Then there is a family $w_{k,\varepsilon}(t,x)$ such
+that, for every $\varepsilon\gt 0$ and $k\gt 0$, $w_{k,\varepsilon}$ solves the penalized problem
+eq:ek-killed-evolution on $[0,\infty)$ in the following sense: it is jointly measurable and bounded
+for $t\ge 0$; $t\mapsto w_{k,\varepsilon}(t)$ is continuous into $L^2(\mu_\varepsilon)$ on
+$[0,\infty)$; $w_{k,\varepsilon}(0)=\mathbf 1_{B^c}$ almost everywhere with respect to $\mu_\varepsilon$; its weak
+momentum gradient $\nabla_pw_{k,\varepsilon}$ lies in $L^2((0,T)\times\mathbb{R}^{2d},dt\ d\mu_\varepsilon)$
+for every $T$; it satisfies the weak equation (ca:eq:kinetic-cauchy-weak)
+
+$$
+\int_0^\infty\int w_{k,\varepsilon}\ \bigl(-\partial_t\varphi-\mathcal L_\varepsilon^{\ast}\varphi+k\mathbf 1_B\varphi\bigr)\ d\mu_\varepsilon\ dt=\int\mathbf 1_{B^c}\ \varphi(0)\ d\mu_\varepsilon
+$$
+
+for every $\varphi\in C_c^\infty(\mathbb{R}\times\mathbb{R}^{2d})$; and it is continuous on
+$(0,\infty)\times\mathbb{R}^{2d}$ (Lean: `GKEK.IsPenalizedSolution`).
+
+In the manuscript, Lemma `ca:lem:pde-kinetic-evolution` gives, for each $T\gt 0$ and bounded
+data, source and absorption $\kappa\ge 0$, a unique bounded weak solution on $[0,T]$ with
+$u\in C([0,T];L^2(\mu_\varepsilon))$ and $\nabla_pu\in L^2$, together with comparison, local Hölder
+continuity for positive time and an energy identity.
+
+*Lean:* only existence is stated, and only for absorption $k\mathbf 1_B$, datum
+$\mathbf 1_{B^c}$ and source $0$; on the other hand one family serves for all $t\ge 0$, $B$ is any
+Borel set and the two-minima assumption is not used (D6); continuity for positive time replaces
+Hölder continuity (D3).
+
+**In Lean.**
 
 ```lean
 theorem penalized_exists (d : ℕ) (hd0 : 0 < d) (γ : ℝ) (hγ : 0 < γ) (U : Pos d → ℝ)
@@ -108,10 +299,6 @@ theorem penalized_exists (d : ℕ) (hd0 : 0 < d) (γ : ℝ) (hγ : 0 < γ) (U : 
     (B : Set (Phase d)) (hB : MeasurableSet B) :
     ∃ w : ℝ → ℝ → ℝ → Phase d → ℝ, ∀ ε > 0, ∀ k > 0, IsPenalizedSolution U γ ε B k (w ε k)
 ```
-
-The quantifier order makes the neighbourhood `V₀` depend only on `U`, `q_a`, `q_b` and `B`, as the
-manuscript says. Besides the asymptotic formula, both theorems conclude that the hitting time is
-finite and the capacity positive and finite for all small `ε > 0`.
 
 ## Proof status
 
