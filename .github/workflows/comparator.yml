@@ -13,7 +13,14 @@ name: Comparator
 # has (see the README), so this workflow does NOT run it: `lake comparator`
 # offers no option to skip it, so on the disposable runner the toolchain's
 # `leanchecker` is replaced by a stub that only prints a notice
-# (LEAN_KERNEL_REPLAY below). The statement match and the axiom check run
+# (LEAN_KERNEL_REPLAY below). `lake comparator` then still prints "Lean
+# default kernel accepts the solution", although no Lean-kernel replay ran, so
+# when LEAN_KERNEL_REPLAY is "false" the comparator step rewrites exactly that
+# line, in the console output and in the uploaded logs, to "Lean default
+# kernel: NOT RUN in CI (stubbed; see README)". No other line is changed (a
+# "rejects" line, for instance, is kept as is), and the pass criteria are
+# unchanged: "Your solution is okay!" and, with NANODA_REPLAY, "nanoda kernel
+# accepts the solution". The statement match and the axiom check run
 # before any kernel and are unaffected. Whether the nanoda replay runs is set
 # by NANODA_REPLAY; when it is "false" a CI copy of each configuration without
 # `external_kernels` is used. Measured locally: nanoda peaks at about 2 GB, so
@@ -212,7 +219,7 @@ jobs:
           test -x "$checker"
           mv "$checker" "$checker.disabled"
           printf '%s\n' '#!/bin/sh' \
-            'echo "Lean-kernel replay disabled in CI (LEAN_KERNEL_REPLAY=false); see the README."' \
+            'echo "Lean-kernel replay NOT RUN: leanchecker is a CI stub that exits 0 (LEAN_KERNEL_REPLAY=false); see the README."' \
             'exit 0' > "$checker"
           chmod +x "$checker"
 
@@ -241,11 +248,21 @@ jobs:
           logs="${RUNNER_TEMP:-/tmp}/comparator-logs"
           rm -rf "$logs"; mkdir -p "$logs"
           fail=0; count=0
+          # The stubbed leanchecker exits 0, so comparator reports that the Lean
+          # kernel accepts the solution; relabel exactly that line (see the
+          # header). Every other line, including any rejection, passes through.
+          relabel() {
+            if [ "$LEAN_KERNEL_REPLAY" = true ]; then
+              cat
+            else
+              sed -u 's/^Lean default kernel accepts the solution$/Lean default kernel: NOT RUN in CI (stubbed; see README)/'
+            fi
+          }
           for cfg in "$RUNNER_TEMP"/comparators/*.json; do
             name=$(basename "$cfg" .json)
             count=$((count + 1))
             echo "::group::$name"
-            lake env lake comparator --config "$cfg" 2>&1 | tee "$logs/$name.log"
+            lake env lake comparator --config "$cfg" 2>&1 | relabel | tee "$logs/$name.log"
             status=${PIPESTATUS[0]}
             ok=1
             [ "$status" -eq 0 ] || ok=0
