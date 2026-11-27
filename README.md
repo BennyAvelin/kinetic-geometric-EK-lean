@@ -17,7 +17,7 @@ The manuscript source is included in [`manuscript/`](manuscript/); see
 The paper studies the mean hitting time of the kinetic Langevin equation
 `dQ = P dt`, `dP = −(∇U(Q) + γP) dt + √(2γε) dW` for a locally Lipschitz double-well potential `U`
 with at least quadratic growth. The mean hitting time `T_ε` of a terminal set `B` near the second
-minimum is defined analytically, through penalized Cauchy problems. The main theorems give its
+minimum is defined analytically, through penalized Cauchy problems. The two main theorems give its
 asymptotics as `ε → 0` in terms of a geometric capacity, in two cases: a cusp-shaped
 (subquadratic) saddle and a quadratic or flatter (diffusive) saddle.
 
@@ -25,7 +25,7 @@ asymptotics as `ε → 0` in terms of a geometric capacity, in two cases: a cusp
 |---|---|---|
 | Theorem `thm:ek-cusp` (cusp case), formula `eq:ek-cusp-time` | `GKEK.ek_cusp` | [`GeometricKineticEK/Frozen/Thm/ek_cusp.lean`](GeometricKineticEK/Frozen/Thm/ek_cusp.lean) |
 | Theorem `thm:ek-diffusive` (diffusive case), formula `eq:ek-diffusive-time` | `GKEK.ek_diffusive` | [`GeometricKineticEK/Frozen/Thm/ek_diffusive.lean`](GeometricKineticEK/Frozen/Thm/ek_diffusive.lean) |
-| Lemma `ca:lem:pde-kinetic-evolution`, existence part, for the penalized problem `eq:ek-killed-evolution` | `GKEK.penalized_exists` | [`GeometricKineticEK/Frozen/Thm/penalized_exists.lean`](GeometricKineticEK/Frozen/Thm/penalized_exists.lean) |
+| Lemma `ca:lem:pde-kinetic-evolution`, special case of the penalized problem `eq:ek-killed-evolution` (supporting existence result) | `GKEK.penalized_exists` | [`GeometricKineticEK/Frozen/Thm/penalized_exists.lean`](GeometricKineticEK/Frozen/Thm/penalized_exists.lean) |
 
 The theorems are stated in terms of 35 frozen definitions in
 [`GeometricKineticEK/Frozen/Defs/`](GeometricKineticEK/Frozen/Defs/), one per file, which transcribe
@@ -52,9 +52,11 @@ number where there is one. The file
 and theorem with its module, its source label and line, and the SHA-256 of its file and of its
 declaration text.
 
-### The main theorems
+### The frozen theorems
 
-Each theorem is stated first in mathematical terms, following the manuscript, and then in Lean.
+The frozen theorems are the two Eyring–Kramers theorems and a supporting existence result for
+the penalized problems that define the hitting time. Each theorem is stated first in mathematical
+terms, following the manuscript, and then in Lean.
 The Lean statements are copied verbatim from the files in the table above. They live in
 namespace `GKEK`, after `open MeasureTheory Filter Topology Set Asymptotics`,
 `open scoped ENNReal NNReal Laplacian` and, for the two Eyring–Kramers theorems, `open GKEK.Raw`.
@@ -259,9 +261,10 @@ theorem ek_diffusive (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Phase d) 
             fun ε => wellMass U qa r ε / (capDiff hd U P Hs a A B ε).toReal
 ```
 
-#### Existence of penalized solutions (existence part of `ca:lem:pde-kinetic-evolution`)
+#### Supporting result: existence of penalized solutions (`ca:lem:pde-kinetic-evolution`)
 
-This theorem shows that the hypothesis on the family $w$ in the two theorems above can be met.
+The two Eyring–Kramers theorems hold for every family $w$ in the class `GKEK.IsPenalizedSolution`.
+This theorem shows that such a family exists, so the two theorems above are not vacuous.
 
 **In mathematical terms.** Let $d\ge 1$ and $\gamma\gt 0$, let $U:\mathbb{R}^d\to\mathbb{R}$ be
 locally Lipschitz with $U\ge 0$ and $U(q)\ge c|q|^2-C$ for some $c\gt 0$ and $C$, and let
@@ -285,10 +288,17 @@ data, source and absorption $\kappa\ge 0$, a unique bounded weak solution on $[0
 $u\in C([0,T];L^2(\mu_\varepsilon))$ and $\nabla_pu\in L^2$, together with comparison, local Hölder
 continuity for positive time and an energy identity.
 
-*Lean:* only existence is stated, and only for absorption $k\mathbf 1_B$, datum
-$\mathbf 1_{B^c}$ and source $0$; on the other hand one family serves for all $t\ge 0$, $B$ is any
-Borel set and the two-minima assumption is not used (D6); continuity for positive time replaces
-Hölder continuity (D3).
+*Lean:* the frozen statement records only the special case that the main theorems need:
+absorption $k\mathbf 1_B$, datum $\mathbf 1_{B^c}$, source $0$, and existence. The general lemma
+is proved in the library as internal results: for bounded data, sources and absorption
+$\kappa\ge 0$, and for the forward equation and its Gibbs adjoint, existence, uniqueness,
+comparison for general data and sources, positive-time Hölder continuity, the energy identity, and
+the adjoint problem by momentum reflection (`GKEK.Internal.Cauchy.pdeKineticEvolution`, with the steps
+`GKEK.Internal.Cauchy.pdeKineticEvolutionComparison` and
+`GKEK.Internal.Cauchy.pdeKineticEvolutionAdjointAndRepresentatives`). These internal results are not
+part of the frozen interface. In other respects the frozen statement is stronger than the lemma:
+one family serves for all $t\ge 0$, $B$ is any Borel set and the two-minima assumption is not used
+(D6); and continuity for positive time replaces Hölder continuity in the solution class (D3).
 
 **In Lean.**
 
@@ -331,14 +341,15 @@ The main points:
   need only be continuous for positive time rather than Hölder continuous.
 - The theorems add the conclusions that the hitting time is finite and the capacity positive and
   finite for small `ε`.
-- `GKEK.penalized_exists` states only existence, for the penalized problem with a Borel set `B`,
-  but globally in time.
+- `GKEK.penalized_exists` freezes only the special case of `ca:lem:pde-kinetic-evolution` that the
+  main theorems need: existence for the penalized problem, with any Borel set `B`, globally in
+  time. The general lemma is proved in the library as internal results, which are not frozen.
 
 ## Default values
 
 Lean functions are total, so Mathlib gives operations such as `x / 0` or the integral of a
 non-integrable function a default value. [`docs/DEFAULT-VALUES.md`](docs/DEFAULT-VALUES.md) lists
-where the frozen definitions take such values and shows that the hypotheses of every main theorem
+where the frozen definitions take such values and shows that the hypotheses of every frozen theorem
 exclude them.
 
 ## Toolchain and dependencies
@@ -374,7 +385,7 @@ The first build compiles Tau Ceti and about 1200 project modules. It takes about
 lake env lean GeometricKineticEKAudit/AxiomsAudit.lean
 ```
 
-prints, for each of the three main theorems,
+prints, for each of the three frozen theorems,
 
 ```
 'GKEK.ek_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -384,7 +395,7 @@ and the same for `GKEK.ek_diffusive` and `GKEK.penalized_exists`.
 
 ### Comparator checks
 
-Each main theorem also has a challenge for
+Each frozen theorem also has a challenge for
 [comparator](https://github.com/leanprover/comparator), run through `lake comparator`, which is
 part of the pinned Lean toolchain:
 
@@ -458,7 +469,7 @@ from it.
 | Path | Contents |
 |---|---|
 | `GeometricKineticEK/Frozen/Defs/` | the 35 frozen definitions |
-| `GeometricKineticEK/Frozen/Thm/` | the three main theorems, and their providers in `Provider/` |
+| `GeometricKineticEK/Frozen/Thm/` | the three frozen theorems, and their providers in `Provider/` |
 | `GeometricKineticEK/Foundations/`, `GeometricKineticEK/Helper/` | the proofs |
 | `GeometricKineticEKAudit/` | comparator challenges and solutions, and the axiom check |
 | `comparators/` | comparator configurations |

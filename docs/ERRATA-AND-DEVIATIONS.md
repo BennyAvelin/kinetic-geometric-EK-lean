@@ -19,9 +19,10 @@ file and by its line numbers.
 
 **Counting.** Each numbered entry counts once, even when it concerns several places.
 
-**Effect on the main theorems.** No erratum was found. The three main theorems,
-`GKEK.ek_cusp` (`thm:ek-cusp`), `GKEK.ek_diffusive` (`thm:ek-diffusive`) and
-`GKEK.penalized_exists` (the existence part of `ca:lem:pde-kinetic-evolution`), are proved in Lean
+**Effect on the main theorems.** No erratum was found. The three frozen theorems,
+`GKEK.ek_cusp` (`thm:ek-cusp`), `GKEK.ek_diffusive` (`thm:ek-diffusive`) and the supporting
+existence result `GKEK.penalized_exists` (the special case of `ca:lem:pde-kinetic-evolution` that
+the first two need), are proved in Lean
 and depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Source | Errata | Deviations in the statements | Equivalent reformulations | Proof supplements and route |
@@ -37,8 +38,9 @@ None.
 ### Deviations in the statements
 
 These entries change a hypothesis or a conclusion. Entries 1, 2, 3 and 5 make the Lean theorems
-stronger than the printed ones; entry 4 makes them at least as strong; entry 6 is narrower in some
-respects and stronger in others.
+stronger than the printed ones; entry 4 makes them at least as strong; entry 6 freezes a special
+case of the printed lemma, which is stronger in other respects, while the general lemma is proved in
+the library as internal results.
 
 | # | Location | Kind | Lean statement |
 |---|---|---|---|
@@ -114,18 +116,37 @@ respects and stronger in others.
 6. **Lines 3179–3190, `GKEK.penalized_exists`.** The lemma assumes `eq:confinement` and
    `U ∈ W^{1,∞}_loc` and, for each `T > 0`, bounded data `f`, bounded source `g` and bounded
    absorption `κ ≥ 0`, gives existence, uniqueness, comparison, Hölder continuity, the energy
-   identity and further estimates. The Lean theorem assumes `d ≥ 1`, `γ > 0`, `U` locally
-   Lipschitz, `U ≥ 0`, `U(q) ≥ c|q|² − C` and `B` Borel, and gives a single family
-   `w(ε, k, t, x)` such that `IsPenalizedSolution U γ ε B k (w ε k)` holds for every `ε > 0` and
-   `k > 0`, on `[0, ∞)`. Effect, narrower: only existence is stated, and only for `κ = k 1_B`,
-   `f = 1_{Bᶜ}` and `g = 0`, with `B` Borel rather than an arbitrary bounded measurable
-   absorption; every terminal ellipsoid used by the Eyring–Kramers theorems is closed, hence Borel.
-   Uniqueness, comparison, the energy identity and Hölder continuity are not separate Lean
-   statements. Effect, stronger: one family serves for all times `t ≥ 0`, rather than one solution
-   on each `[0, T]`; `B` is any Borel set, not only a terminal ellipsoid; and the assumption that
-   `U` has exactly two local minima is not used. The solution class is that of entry 3. The role of
-   this theorem is to show that the hypothesis on `w` in the two Eyring–Kramers theorems can be
-   met.
+   identity and further estimates.
+
+   (a) *The frozen statement.* The Lean theorem assumes `d ≥ 1`, `γ > 0`, `U` locally Lipschitz,
+   `U ≥ 0`, `U(q) ≥ c|q|² − C` and `B` Borel, and gives a single family `w(ε, k, t, x)` such that
+   `IsPenalizedSolution U γ ε B k (w ε k)` holds for every `ε > 0` and `k > 0`, on `[0, ∞)`. It
+   records only the special case that the Eyring–Kramers theorems need: existence, for
+   `κ = k 1_B`, `f = 1_{Bᶜ}` and `g = 0`. Every terminal ellipsoid used by those theorems is
+   closed, hence Borel. In other respects the frozen statement is stronger: one family serves for
+   all times `t ≥ 0`, rather than one solution on each `[0, T]`; `B` is any Borel set, not only a
+   terminal ellipsoid; and the assumption that `U` has exactly two local minima is not used. The
+   solution class is that of entry 3. The role of this theorem is to show that the hypothesis on
+   `w` in the two Eyring–Kramers theorems can be met, so that they are not vacuous.
+
+   (b) *The library.* The general lemma is proved inside the library, as internal results in the
+   namespace `GKEK.Internal.Cauchy`, under the hypotheses `d ≥ 1`, `γ > 0`, `ε > 0`, `U` locally
+   Lipschitz, `U ≥ 0` and `U(q) ≥ c|q|² − C`. The theorem `pdeKineticEvolution` states, for every
+   `T > 0`, all bounded `f`, `g` and `κ ≥ 0`, and both the forward equation and its Gibbs adjoint:
+   existence of a weak solution `u` on `[0, T]`; its uniqueness, `μ_ε`-almost everywhere at each
+   time; the bound `|u(t)| ≤ ‖f‖_∞ + t ‖g‖_∞`; a weak momentum gradient in `L²(dt dμ_ε)` and the
+   energy identity; continuity of `t ↦ u(t)` in `L²(μ_ε)`; a representative that is continuous on
+   `(0, T] × ℝ^{2d}` and Hölder continuous on `[a, b] × K` for every `0 < a < b ≤ T` and compact
+   `K`; comparison of a subsolution and a supersolution with the same absorption `κ` and with
+   data `f₁ ≤ f₂` and sources `g₁ ≤ g₂`; the `L²(μ_ε)` contraction of `(u₁ − u₂)⁺` for two
+   solutions with the same source and absorption; the energy identity for bounded stationary
+   solutions; and independence of the choice of representative of `∇U`. Its steps are separate
+   theorems, among them `pdeKineticEvolutionComparison`, `pdeKineticEvolutionUniqueness`,
+   `pdeKineticEvolutionPositiveTimeHolder`, `pdeKineticEvolutionStationaryEnergy` and
+   `pdeKineticEvolutionAdjointAndRepresentatives` (the adjoint problem, by momentum reflection).
+   These results are not part of the frozen interface: they are not listed in
+   [`declarations.json`](../formalization/declarations.json), have no comparator challenge and are
+   not in the axiom check.
 
 ### Equivalent reformulations
 
@@ -268,9 +289,10 @@ takes from elsewhere.
 
 ## Outside the scope of the formalization
 
-- The rest of `ca:lem:pde-kinetic-evolution` (uniqueness, comparison, Hölder continuity, the energy
-  identity and the further estimates) is not stated as a frozen theorem; the parts that the main
-  theorems need are proved inside the library.
+- The general form of `ca:lem:pde-kinetic-evolution` (uniqueness, comparison, Hölder continuity,
+  the energy identity and the further estimates) is not a frozen theorem. It is proved in the
+  library as `GKEK.Internal.Cauchy.pdeKineticEvolution` (deviation 6(b)), but its Lean form is not
+  frozen.
 - The separable variant `thm:ek-separable` and the examples of the manuscript (for instance
   `prop:ek-quadratic`, `cor:ek-power-saddle` and `prop:ek-global-corner-example`) are not
   formalized. Intermediate results, such as `cor:ek-uniform`, appear in the library only as far as
