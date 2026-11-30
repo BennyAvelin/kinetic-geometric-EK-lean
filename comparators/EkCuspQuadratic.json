@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkCuspQuadratic",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkCuspQuadratic",
+  "theorem_names": [
+    "GKEK.ek_cusp_quadratic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

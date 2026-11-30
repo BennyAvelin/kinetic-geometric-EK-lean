@@ -12,7 +12,7 @@
     "2026-11-19: IsTest version 2 (order \u221e; v1 `\u22a4` meant analytic). Dependent frozen texts unchanged; their meaning is now the intended one (approval by the authors)",
     "2026-11-19: independent statement audit: no frozen statement is false, vacuous or trivially true; the three anchors are correct (their hypotheses exclude every Mathlib default). The standalone default (junk) values of 17 definitions are accepted; every statement that uses them carries the guards that exclude them (the authors' decision: no successors)"
   ],
-  "quarantine": "The three anchor files in GeometricKineticEK/Frozen/Thm/ (not their providers) are imported only by other anchors, by the comparator solutions and by the axiom check; providers do not import their anchor",
+  "quarantine": "The 22 frozen anchors are sealed. The library root imports the frozen definitions. Later results may import sealed anchors, and each provider is independent of its own anchor.",
   "declarations": [
     {
       "export": "GKEK.Pos",
@@ -28,15 +28,7 @@
         "labels": "carrier",
         "line": null
       },
-      "depends_on": [],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "c5bcc6899a54b01e984169ddc5b95e01b4175bce7c47c9ee5db298d46093562d",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
-      ]
+      "depends_on": []
     },
     {
       "export": "GKEK.Phase",
@@ -54,14 +46,6 @@
       },
       "depends_on": [
         "GKEK.Pos"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "13a0d644e3efe78e5534f8f1fe3483f460815edfb7f8c863fbea3c96e36c00b5",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -81,14 +65,6 @@
       "depends_on": [
         "GKEK.Pos",
         "GKEK.Phase"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "37e35375e8d1c978cec2fcf116f0ebeaa96534ee98acee633f12ee7f3b496e9a",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -108,14 +84,6 @@
       "depends_on": [
         "GKEK.Pos",
         "GKEK.Phase"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "1d34d80732d1173f67f44443c813534b83f7ff3c96766f834fb6bfc92c24d793",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -135,14 +103,6 @@
       "depends_on": [
         "GKEK.Pos",
         "GKEK.Phase"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "a165e1cc3a841fa714989fef43c2853dfa584bb131bdecedc554363e77a0c5d1",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -159,15 +119,7 @@
         "labels": "carrier",
         "line": null
       },
-      "depends_on": [],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "86a1d73eb246da8252b5051bf0b468c0c5884a7bf56c9048b41d387774c47e89",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
-      ]
+      "depends_on": []
     },
     {
       "export": "GKEK.ham",
@@ -188,14 +140,6 @@
         "GKEK.Phase",
         "GKEK.Phase.q",
         "GKEK.Phase.p"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "da4d70b3901510b64773f157f4da76673e0aa50f81a5299dda8671266ee1e251",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -216,14 +160,6 @@
         "GKEK.Pos",
         "GKEK.Phase",
         "GKEK.ham"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "c7bbb4e8a98bcca1ae7c705ec27a0cc47d946cc329b60c37c5958e9e70d551f4",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -242,14 +178,6 @@
       },
       "depends_on": [
         "GKEK.Pos"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "d40e3abae8606c1c10c173a32641440e9ece09c6e19d9c9c4d269fb8b10fba38",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -272,14 +200,6 @@
         "GKEK.Phase.q",
         "GKEK.Phase.p",
         "GKEK.Phase.mk"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "2c5956be3d8e6a52b20103c138e5ab7e798febb704b24b0b34f7ccf373ea4be9",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -302,14 +222,6 @@
         "GKEK.Phase.q",
         "GKEK.Phase.p",
         "GKEK.Phase.mk"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "ac51b0315613cef72b0359293536cfa5658772ee747e79cf148985dc2315d208",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -331,14 +243,6 @@
         "GKEK.Phase.q",
         "GKEK.Phase.p",
         "GKEK.Phase.mk"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "b5ae9c0562a4214291db601a7f7a41dd5591cf2d2517825ad0b20157798eecd1",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -357,14 +261,6 @@
       },
       "depends_on": [
         "GKEK.Phase"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "1bddc408b4d15068ddc13fe84e4487b661a7d53a660bcba0cbd6d4b4d89366fb",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -389,14 +285,6 @@
         "GKEK.gradQ",
         "GKEK.gradP",
         "GKEK.lapP"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "00a50e6325ad1865b9d203bb6a88e58eedfaed7b676490c6a059bd897b20d75c",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -419,19 +307,12 @@
       "history": [
         {
           "date": "2026-11-19",
-          "change": "version 2: `ContDiff \u211d \u22a4` -> `ContDiff \u211d \u221e` (open scoped ContDiff); v1 meant analytic, so IsTest admitted only 0 and the weak forms of IsPenalizedSolution were vacuous (found by an independent review)",
+          "change": "version 2: `ContDiff \u211d \u22a4` -> `ContDiff \u211d \u221e` (open scoped ContDiff); v1 meant analytic, so IsTest admitted only 0 and the weak forms of IsPenalizedSolution were vacuous (found by a review of the foundations)",
           "old_file_sha256": "5664ace0c4bc811d164e9237c5d1e1d495b7676980ddb7d9d6518bb1a0d6fb44",
           "old_declaration_sha256": "dd7435b8d63e997837f9e23b82fed1f543cb0e9d512a2df9534c5c49c0f42292",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-19"
-        },
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "530eddb62dd99289ffaf4ec186ab73197c923deb90a57b296d529ad1c35b3062",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
+          "approval": "author, 2026-11-19"
         }
-      ],
-      "version": 2
+      ]
     },
     {
       "export": "GKEK.IsPenalizedSolution",
@@ -455,14 +336,6 @@
         "GKEK.dT",
         "GKEK.adjOp",
         "GKEK.IsTest"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "6f4a767fdedf8e9196017ab69a44ed2404d5ef19a8dd846d71207b5fd87419b3",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -482,14 +355,6 @@
       "depends_on": [
         "GKEK.Phase",
         "GKEK.IsPenalizedSolution"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "2b34804510c21c28e0d399ca4813da8276451e46a7fe42f9514ab4a88791f041",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -510,14 +375,6 @@
         "GKEK.Pos",
         "GKEK.Phase",
         "GKEK.ham"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "7ce31320bc6a522effdca7a547731401b256f407e9bf391410e5f34313f03480",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -538,14 +395,6 @@
         "GKEK.Pos",
         "GKEK.Phase",
         "GKEK.ham"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "83c34e24f507b2587d50cdd550064a08d715dad4fe91243896703f4335e569ff",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -567,14 +416,6 @@
         "GKEK.Phase",
         "GKEK.Phase.q",
         "GKEK.Phase.p"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "1ba2c1b80192ea90e761b2ee26c2e76c600b3f4d3ebf06df4c5d41a05cc52b00",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -597,14 +438,6 @@
         "GKEK.Phase.mk",
         "GKEK.well",
         "GKEK.tiltedEllipsoid"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "8c5b42a77245907b6f07c995f5af677a7004b49f70c8f670ef87b18916ded86b",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -626,14 +459,6 @@
         "GKEK.Phase",
         "GKEK.Phase.mk",
         "GKEK.Raw.commHeight"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "1ae6a5cff428fba8af327a31191398073f2b6b3b9d562e1d2b794f8e1201e36d",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -652,14 +477,6 @@
       },
       "depends_on": [
         "GKEK.Pos"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "b61e1972701caeb4a566042c56a9de4b3d8b98d2e861a1e06d26ba9591d8b8f7",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -678,14 +495,6 @@
       },
       "depends_on": [
         "GKEK.Chart"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "405d04f5771abce152c3c052593a68866d251635a53df5e754a5c48b91c1469c",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -704,14 +513,6 @@
       },
       "depends_on": [
         "GKEK.Chart"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "ce4e8191a535f10927e10c657405f9c7ad207e159e4aab0ac1a50fb06e522269",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -732,14 +533,6 @@
         "GKEK.Pos",
         "GKEK.Phase",
         "GKEK.Phase.q"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "6229d6e4a4870f11fcc8cfd3967d2f0cdd2ce660b8e3e23cc54a03ca167b0285",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -761,14 +554,6 @@
         "GKEK.Phase",
         "GKEK.IsC1Domain",
         "GKEK.projQ"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "b06649921bcf8cc90c2dc8231a789be6ca1d86291975129202e1b61a5113c891",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -789,14 +574,6 @@
         "GKEK.Pos",
         "GKEK.Phase",
         "GKEK.configCuts"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "cba7f4289a2842f97b8aed5505e3f4fe92ec50df03628b2eb569978e9d8f9e0a",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -817,14 +594,6 @@
         "GKEK.Pos",
         "GKEK.Chart",
         "GKEK.IsC1Domain"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "57ba340080ba80edcc72fbaa79941e4c43a09d5c26c2d111b08ab8af138138b3",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -846,14 +615,6 @@
         "GKEK.Phase",
         "GKEK.Chart",
         "GKEK.ham"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "100b779ce7014acb1830becbad332035715c36ee496b752813fc5b9abfb66cd7",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -873,14 +634,6 @@
       "depends_on": [
         "GKEK.Phase",
         "GKEK.IsC1Hypersurface"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "44bcbf4bcd724facb5230b393f1af6d1827d052105c555724758023fd1f240f8",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -903,14 +656,6 @@
         "GKEK.Chart",
         "GKEK.ham",
         "GKEK.phaseCuts"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "6dc56619795a7bbe306935780d43c0a2318b7dd5daff967fba33b17dff2630f3",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -932,14 +677,6 @@
         "GKEK.Phase.q",
         "GKEK.Phase.p",
         "GKEK.Phase.mk"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "cb58c463a23ff20b9d06ed1768e8ec172f488ddf6b34725679463e0e3623d501",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -964,14 +701,6 @@
         "GKEK.Chart",
         "GKEK.ham",
         "GKEK.M\u03b3"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "a249ebae0b78199d658d3c9c85073ec0d7f828506ce1f1834985c4faa8354b15",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -994,14 +723,6 @@
         "GKEK.Chart",
         "GKEK.Raw.distP",
         "GKEK.cutP"
-      ],
-      "history": [
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "d878fb1e50045135077679283facdb1de81724bb0860dcc58e427353e3cb853c",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        }
       ]
     },
     {
@@ -1041,22 +762,16 @@
       "history": [
         {
           "date": "2026-11-19",
-          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.ek_cusp` (provider module); declaration text unchanged",
+          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.ek_cusp` (provider); declaration text unchanged",
           "old_file_sha256": "230fa8f4c4bb0bf9caaab5c462d211b754f04b532903522bd34508f9177614c0",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-19"
+          "approval": "author, 2026-11-19"
         },
         {
           "date": "2026-11-26",
-          "change": "proof completed: the placeholder proof body was replaced by `by exact GKEK.Internal.ek_cusp d hd0 hd U qa qb hU B` (provider); header marker changed to (SEALED); statement, imports and docstring unchanged",
+          "change": "sealed: placeholder proof body replaced by `by exact GKEK.Internal.ek_cusp d hd0 hd U qa qb hU B` (provider); updated the header to SEALED; statement, imports and docstring unchanged",
           "old_file_sha256": "d9ff64cb8f968315c3f1da9fd81afd7be561a57aec538d618cc27768b7a08ad7",
           "old_declaration_sha256": "2e4c4502cbc86f61e9a623ad49a257d4ae59ab4e34d4ce74a2dcbd13b3935843",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        },
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "2b5fd2b1d50a1ff402fcf63a374490b25383ff35a77ed4bd9b110d1cb2068bd0",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
+          "approval": "author, 2026-11-26"
         }
       ]
     },
@@ -1089,22 +804,16 @@
       "history": [
         {
           "date": "2026-11-19",
-          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.penalized_exists` (provider module); declaration text unchanged",
+          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.penalized_exists` (provider); declaration text unchanged",
           "old_file_sha256": "bfc3c0efccab5b82cf3200a568491952c2dc0886a62908fe46fc53c173ec3aee",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-19"
+          "approval": "author, 2026-11-19"
         },
         {
           "date": "2026-11-24",
-          "change": "proof completed: the placeholder proof body was replaced by `by exact GKEK.Internal.penalized_exists d hd0 \u03b3 h\u03b3 U hlip hnn hcoer B hB` (provider); header marker changed to (SEALED); statement, imports and docstring unchanged",
+          "change": "sealed: placeholder proof body replaced by `by exact GKEK.Internal.penalized_exists d hd0 \u03b3 h\u03b3 U hlip hnn hcoer B hB` (provider); updated the header to SEALED; statement, imports and docstring unchanged",
           "old_file_sha256": "4ba9e9b091eea1cf8933127c852d4a481869d572bbd6a5e3f1372d779a7e3f90",
           "old_declaration_sha256": "355f1228c20ea783c287225c599abe9ba48718641f65d5acfb9b4a8e94c67ba0",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-24"
-        },
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "09e61b13192ca816a53eab88159bec9c7f5d247a7d9e40845fa16c74956ac78b",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
+          "approval": "author, 2026-11-24"
         }
       ]
     },
@@ -1148,24 +857,1394 @@
       "history": [
         {
           "date": "2026-11-19",
-          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.ek_diffusive` (provider module); declaration text unchanged",
+          "change": "added `public import GeometricKineticEK.Frozen.Thm.Provider.ek_diffusive` (provider); declaration text unchanged",
           "old_file_sha256": "5108734be40fb43068b86bb13f0267475bfc0b1dd145191320672448133f117b",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-19"
+          "approval": "author, 2026-11-19"
         },
         {
           "date": "2026-11-26",
-          "change": "proof completed: the placeholder proof body was replaced by `by exact GKEK.Internal.ek_diffusive d hd0 hd U qa qb hU B` (provider); header marker changed to (SEALED); statement, imports and docstring unchanged",
+          "change": "sealed: placeholder proof body replaced by `by exact GKEK.Internal.ek_diffusive d hd0 hd U qa qb hU B` (provider); updated the header to SEALED; statement, imports and docstring unchanged",
           "old_file_sha256": "2fc5857415afc15522e4ee02fbd5a5934450bc89ca27b4d7c187b0cb0a4edde1",
           "old_declaration_sha256": "25f3fb4c76332b5509618ad4af65f3b63ab1c8c51ed350c80549e5dc15656e16",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
-        },
-        {
-          "date": "2026-11-26",
-          "change": "copyright and authors header lines changed to name both authors (Benny Avelin, Mar\u00e7al Font i Elias); nothing else in the file changed",
-          "old_file_sha256": "79b317ffc300f0172bb9d8196eaa5971d0e74c56169c0352a1b8bb7043eda638",
-          "approval": "authors (Benny Avelin, Mar\u00e7al Font i Elias), 2026-11-26"
+          "approval": "author, 2026-11-26"
         }
       ]
+    },
+    {
+      "export": "GKEK.QuadMin",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/QuadMin.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.QuadMin",
+      "file_sha256": "fe02508bee15220b5a46d8f1a637bf4c122adf0d101f137b0286f0c25706782a",
+      "declaration_sha256": "f26177ba0567453637739b2d98f4cb9b8724206863af7cb4462d8b62a64c86af",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:quadratic-minima",
+        "line": 924
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.PowerMin",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/PowerMin.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.PowerMin",
+      "file_sha256": "4116ddbd243c87c2115c791337e68d412d4d8c6279a95da4c368cb5daa3d5488",
+      "declaration_sha256": "ce69da71e555fe221b2312faedae52fe65ebed3cfdb9aee4792ecbfd0cdaf98e",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power (well expansion)",
+        "line": 2490
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.powerKappa",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/powerKappa.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.powerKappa",
+      "file_sha256": "12e0187b46f21597d3e2afd583abdeb1720058dc910ae956679199c8d35d2e00",
+      "declaration_sha256": "5c0358a992ffcf05f43744e56d317094589073f2595a868ee12a89253ff4cc5a",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power (kappa_a)",
+        "line": 2490
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.CuspSepData",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/CuspSepData.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.CuspSepData",
+      "file_sha256": "d92dfb121debe406b9c47e833d62597cc4434792abaf852475cb6980d1d2e8e6",
+      "declaration_sha256": "a2af969efb195e0189885617d30298e2bc16ccb8cbac9449279aa9dce1144f5c",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "thm:ek-separable; sh:ass:geometry; sh:ass:separation; sh:ass:sharp",
+        "line": 2461
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Chart",
+        "GKEK.IsC1Domain"
+      ]
+    },
+    {
+      "export": "GKEK.CuspSaddleSep",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/CuspSaddleSep.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.CuspSaddleSep",
+      "file_sha256": "8dd72ac4bf1a2fab6f04b24e89a718bf8c674ead654b9ea94f276675d9ad7775",
+      "declaration_sha256": "60ab9c016dfcd8c50cfd055abdd855bf39e4df3368c95d2243aa5b9868fa7f82",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "thm:ek-separable",
+        "line": 2461
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Chart",
+        "GKEK.CuspSepData"
+      ]
+    },
+    {
+      "export": "GKEK.DiffChart",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/DiffChart.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.DiffChart",
+      "file_sha256": "335bac405c7b34292358b407a9ef8691447caa85797003dafbf14d6d842083bd",
+      "declaration_sha256": "73ef72ad55be1cd64f96deaf2a20fca4df7beac37fb08609adf6de694c3a7c0b",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-chart",
+        "line": 309
+      },
+      "depends_on": [
+        "GKEK.Phase",
+        "GKEK.Phase.p",
+        "GKEK.Chart",
+        "GKEK.M\u03b3"
+      ]
+    },
+    {
+      "export": "GKEK.DiffProfiles",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/DiffProfiles.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.DiffProfiles",
+      "file_sha256": "f271d732bbac9ccfc8827678062478ffe71dba2aac56fc5d24c0ff1daba3da41",
+      "declaration_sha256": "d091834b77fc49b33acb1a807bed9c9e809d9b54b43b4ce96fddbf77ca4dc5cb",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "ass:ek-profiles; eq:ek-neck",
+        "line": 316
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Chart",
+        "GKEK.ham"
+      ]
+    },
+    {
+      "export": "GKEK.DiffGlobal",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/DiffGlobal.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.DiffGlobal",
+      "file_sha256": "6766d941b4680ec4b21a11954d9f4035d7c89b9034daef880335c8373e80d903",
+      "declaration_sha256": "0be7abc1bc487b7ab1021687e85df082b73828970ec53c018ff836570a051c86",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "ass:ek-global",
+        "line": 349
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.ham"
+      ]
+    },
+    {
+      "export": "GKEK.DiffDefect",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/DiffDefect.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.DiffDefect",
+      "file_sha256": "9101cc747c239471176529fbd6702b0cd6ac52a0f4a0a998814d4fc4eaf9ea11",
+      "declaration_sha256": "c36f8e3b246a4c7d8453300976180bd7a55570859a28f70cc69d56b8f469002c",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "ass:ek-defect",
+        "line": 357
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Chart",
+        "GKEK.ham"
+      ]
+    },
+    {
+      "export": "GKEK.bridge",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/bridge.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.bridge",
+      "file_sha256": "e45651c2fa2dba9b7829386f0bad7e8604d7f81fdb4ae0f8004ef36cb15e632d",
+      "declaration_sha256": "3f2639cc81bf23cb225ef4806fb7cd9dce821530f957ed59c00f5074965ccdec",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-neck",
+        "line": 335
+      },
+      "depends_on": [
+        "GKEK.Phase",
+        "GKEK.Chart"
+      ]
+    },
+    {
+      "export": "GKEK.DiffPlacement",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/DiffPlacement.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.DiffPlacement",
+      "file_sha256": "6d8f9baa189f858479eb973b07abbe8274648fcbeb753712ffb1f0dcc698eec0",
+      "declaration_sha256": "073dd1d2d871a33bb5549cecc214f5406c6702891197513b6f6936188ea3d34c",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:terminals (diffusive placement)",
+        "line": 138
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Chart",
+        "GKEK.ham",
+        "GKEK.bridge"
+      ]
+    },
+    {
+      "export": "GKEK.qsRate",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/qsRate.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.qsRate",
+      "file_sha256": "a6f6b8ae32853b1b656b34d4e270e56a3729f19f2df08c198378f69260b770b6",
+      "declaration_sha256": "1c1d34340d5dffd28c8125435d46a65fc0f5ca4e766f11ac168930897e1f7156",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-rate",
+        "line": 2676
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.qsTilt",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/qsTilt.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.qsTilt",
+      "file_sha256": "6e2adff72dc869cb6a549402a74b3a3e6e1c149302cc1ee95749a3f495e75b4c",
+      "declaration_sha256": "1faac33faaf2cd3eb4c81404b20fe7968e54f9edce789bfc40e0cf2baf743503",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-rate",
+        "line": 2676
+      },
+      "depends_on": [
+        "GKEK.qsRate"
+      ]
+    },
+    {
+      "export": "GKEK.qsNormal",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/qsNormal.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.qsNormal",
+      "file_sha256": "7d2d99592fa9457262e726fafb542b9a0a81e317f1ff4ed5084201465036bf54",
+      "declaration_sha256": "2288f73d342c79984f7bc7621274c8a1c26d0788d9af19c70bcbf1848b510a51",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "subsec:ek-quadratic (chart normal)",
+        "line": 2676
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.qsTilt"
+      ]
+    },
+    {
+      "export": "GKEK.qsDiff",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/qsDiff.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.qsDiff",
+      "file_sha256": "14c42783a8e2a277ac262e0da306f414dfd1e3d085f16d4bad9d4b8736e15a0f",
+      "declaration_sha256": "3fa6d1abf94c65c1c86f5b70be55304e21c058396dd3436044f8f5534ad3c058",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-rate",
+        "line": 2676
+      },
+      "depends_on": [
+        "GKEK.qsTilt"
+      ]
+    },
+    {
+      "export": "GKEK.hamHessForm",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/hamHessForm.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.hamHessForm",
+      "file_sha256": "ce66b1c9d700369f951b9bae4bec29cddb69b1d3ccfa4c9af402948b155818fa",
+      "declaration_sha256": "6c470e7b2dac1918782502b9ccae43c41c3e3b1a3ccdd92d048001f7ab09f0a6",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-profiles",
+        "line": 2683
+      },
+      "depends_on": [
+        "GKEK.Phase",
+        "GKEK.Phase.q",
+        "GKEK.Phase.p"
+      ]
+    },
+    {
+      "export": "GKEK.qsTransverseMatrix",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/qsTransverseMatrix.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.qsTransverseMatrix",
+      "file_sha256": "7a0b494f5a5eb8ed02a00965e6096b759e41e2ad10d7c9f4b1bd0620d085f62a",
+      "declaration_sha256": "129149f8e0ed7fdb8a64874b08a12de576b77b27201d6a3282a3ac9737585e1b",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-profiles",
+        "line": 2683
+      },
+      "depends_on": [
+        "GKEK.Phase",
+        "GKEK.Phase.q",
+        "GKEK.Phase.p"
+      ]
+    },
+    {
+      "export": "GKEK.MorseIndexOne",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/MorseIndexOne.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.MorseIndexOne",
+      "file_sha256": "c841714bac4227a51c31389a8e0a52d7881e0f2a9519ecc3663a45be66441fb0",
+      "declaration_sha256": "e1124366367fd2852cf9c3239bc65758d642613d796c83cfbf6779040dc2e255",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "subsec:ek-quadratic",
+        "line": 2665
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.QuadSaddleExpansion",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/QuadSaddleExpansion.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.QuadSaddleExpansion",
+      "file_sha256": "a3d5837761c55fb635644f60e17a1a6b6c599f550fd421fee8118f8b893120fd",
+      "declaration_sha256": "acda78636dc51adf24c35063c5872190c1e7839e0e84ea363ab152f0c55cdcdb",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic-expansion",
+        "line": 2670
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.hessMat",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/hessMat.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.hessMat",
+      "file_sha256": "45d88a5d11f0e0fa0834a1ed7e98eb67b01930a54599e1d342dffcf9e075c06f",
+      "declaration_sha256": "49556238d6271aecb9cc55e200b413e5d5c1a3f1b774da1ddab31ea3473ad9c8",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-morse (Hessian matrix)",
+        "line": 2794
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.psL",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psL.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psL",
+      "file_sha256": "3fbdda03843fda9c6d9a94458a11899c573f712ff15e6b946ce060926e416b47",
+      "declaration_sha256": "5eb6d9b4a090330774243d22fcb8a0ad7bf325dc4d7464a282b94467d4cbba96",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power",
+        "line": 2810
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.psNormal",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psNormal.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psNormal",
+      "file_sha256": "774f21e68de1aa88b39a8e6ec9620f171fd936c13464e1620605452bbf3e9e02",
+      "declaration_sha256": "1379aa8c9f598b722b1d04ae52df29390699f72029fba968eb96f44ed7445bb6",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power",
+        "line": 2810
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.psL"
+      ]
+    },
+    {
+      "export": "GKEK.psTransverse",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psTransverse.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psTransverse",
+      "file_sha256": "b999bf461fa67736d51cedbf876a16abe89dd1b57d38d321866f7ee52c475eeb",
+      "declaration_sha256": "d21db6a6286e5e70cacb9fa3668d0d4e803be5f4d738688c34799d77c4429b5a",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power",
+        "line": 2810
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.psL"
+      ]
+    },
+    {
+      "export": "GKEK.ek_separable",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_separable.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_separable",
+      "file_sha256": "97ae311e142e0571e276b3a23c31f5c0238c7f3dd89a8e5c863ba80d3b4b874b",
+      "declaration_sha256": "9093f544237fa8bd4d8e34db5d8392057d1604c5a2f4e8875a03a648ea52494b",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "thm:ek-separable",
+        "line": 2461
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.wellMass",
+        "GKEK.capCusp",
+        "GKEK.CuspSaddleSep"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_separable",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_separable.lean",
+        "export": "GKEK.Internal.ek_separable",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.quadForm",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/quadForm.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.quadForm",
+      "file_sha256": "44d105e377c97cc7b7262043d6ed60fd719f255f44ff5225390b4f0686d2f2e5",
+      "declaration_sha256": "5cd86f79217790d9d6bd29a125be116402be30d794cdce6d083c92b14e6ba83d",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:cor:cusp-time",
+        "line": 2527
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.ek_cusp_quadratic",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_quadratic.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_quadratic",
+      "file_sha256": "13b6bc66aaf2487d895021cf32619ae2413b751171a9134b438beaf630dbeb8b",
+      "declaration_sha256": "752d8aca39ed840f90d3b1d396d1ceec65e51a954025692d4742ec5371c23455",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:cor:cusp-time",
+        "line": 2527
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.QuadMin",
+        "GKEK.CuspSepData",
+        "GKEK.quadForm"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_cusp_quadratic",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_cusp_quadratic.lean",
+        "export": "GKEK.Internal.ek_cusp_quadratic",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "U+"
+      ]
+    },
+    {
+      "export": "GKEK.cusp1dU",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/cusp1dU.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.cusp1dU",
+      "file_sha256": "3586a2563186728c28ffade5c764924c32cc29f1e388d6ef34d1803dfd151473",
+      "declaration_sha256": "cd02a0f883ea6441d1f21918580df9140e1d247ff6e221a30a75e28c140245c0",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:examples (1-D example)",
+        "line": 2584
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.example_cusp_1d",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/example_cusp_1d.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.example_cusp_1d",
+      "file_sha256": "a7190c720f13020c9d83d4f2eaab54e7cdab5b9cbdd6d980e6e6a127b94e25a8",
+      "declaration_sha256": "6e961dec30626144a6a99b8ac9c748a85ba4ac5fb3d07456b5f019ec225bd697",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:examples (1-D example (|q|-1)^2)",
+        "line": 2584
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.Raw.commHeight",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.CuspSaddle",
+        "GKEK.cusp1dU"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.example_cusp_1d",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/example_cusp_1d.lean",
+        "export": "GKEK.Internal.example_cusp_1d",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "U+"
+      ]
+    },
+    {
+      "export": "GKEK.defect_of_powers",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/defect_of_powers.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.defect_of_powers",
+      "file_sha256": "7e1f95936b01625e841b461fde93f0bdf174563927e77e09e3843060c715e077",
+      "declaration_sha256": "93e655dae848e98a8a5f8cf75dcbb550e3678e1b55b18ba0c93788f7bcd287a3",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "lem:ek-defect-powers",
+        "line": 2596
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Chart",
+        "GKEK.ham",
+        "GKEK.DiffProfiles",
+        "GKEK.DiffDefect"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.defect_of_powers",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/defect_of_powers.lean",
+        "export": "GKEK.Internal.defect_of_powers",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D3"
+      ]
+    },
+    {
+      "export": "GKEK.defect_of_powers_exponent_iff",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/defect_of_powers_exponent_iff.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.defect_of_powers_exponent_iff",
+      "file_sha256": "a6946d4bcf19ba4c6206fa92a9fcf45480a558155f8006a0c5da8b9984698f0b",
+      "declaration_sha256": "d83e6e2a4d6b1900bb0524ec110071f1a915eaa50df30eff7a39714f96e3248a",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "remark after lem:ek-defect-powers",
+        "line": 2642
+      },
+      "depends_on": [],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.defect_of_powers_exponent_iff",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/defect_of_powers_exponent_iff.lean",
+        "export": "GKEK.Internal.defect_of_powers_exponent_iff",
+        "state": "PROVIDED"
+      },
+      "deviations": []
+    },
+    {
+      "export": "GKEK.oscRemainder",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/oscRemainder.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.oscRemainder",
+      "file_sha256": "3aa9edc256aaab4e104da8e68ff9214630ec5f747bc54228e68b39e514013386",
+      "declaration_sha256": "f7d84aac8a627b8c1953834ad875a347f0af06613a09bd134c96e37638665214",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sec:ek-examples (value-bound counterexample)",
+        "line": 2649
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.value_bound_not_sufficient",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/value_bound_not_sufficient.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.value_bound_not_sufficient",
+      "file_sha256": "ec9e0a5b8cb2b12b50470d2a5d70a7f78a7faa5ff97de6f583b6abde8d77f20a",
+      "declaration_sha256": "93c6e2c2045534af3415516f0cb343ce53bcf4c5d1b7536de8593347ad495024",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sec:ek-examples (value-bound counterexample)",
+        "line": 2649
+      },
+      "depends_on": [
+        "GKEK.oscRemainder"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.value_bound_not_sufficient",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/value_bound_not_sufficient.lean",
+        "export": "GKEK.Internal.value_bound_not_sufficient",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D4"
+      ]
+    },
+    {
+      "export": "GKEK.quadratic_saddle_det",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/quadratic_saddle_det.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.quadratic_saddle_det",
+      "file_sha256": "762726499e4557ba6805a21135e2e56ab3d70861f3c73f7162e5b232aec29f6d",
+      "declaration_sha256": "c22b6185044722d030c5b704b788a7b428353af374a24e53178d946f80cc5830",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "prop:ek-quadratic (eq:ek-quadratic-determinant)",
+        "line": 2692
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.qsRate",
+        "GKEK.qsNormal",
+        "GKEK.qsDiff",
+        "GKEK.qsTransverseMatrix",
+        "GKEK.MorseIndexOne"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.quadratic_saddle_det",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/quadratic_saddle_det.lean",
+        "export": "GKEK.Internal.quadratic_saddle_det",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D5"
+      ]
+    },
+    {
+      "export": "GKEK.ek_quadratic_saddle",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_quadratic_saddle.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_quadratic_saddle",
+      "file_sha256": "d404a5014d4eb5bea9e19fb87eed63f7ccbc0c24c5fef2535d3b0ec16d5ad4a1",
+      "declaration_sha256": "dd4d3c04a82ff6598f29c1305b7fba03d79d9cda3bc85f58290f543c8e89062d",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "prop:ek-quadratic",
+        "line": 2690
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.ham",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capDiff",
+        "GKEK.QuadMin",
+        "GKEK.DiffChart",
+        "GKEK.DiffProfiles",
+        "GKEK.DiffGlobal",
+        "GKEK.DiffDefect",
+        "GKEK.DiffPlacement",
+        "GKEK.qsRate",
+        "GKEK.qsNormal",
+        "GKEK.qsDiff",
+        "GKEK.hamHessForm",
+        "GKEK.MorseIndexOne",
+        "GKEK.QuadSaddleExpansion"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_quadratic_saddle",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_quadratic_saddle.lean",
+        "export": "GKEK.Internal.ek_quadratic_saddle",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "D5",
+        "D6",
+        "U+"
+      ]
+    },
+    {
+      "export": "GKEK.MorseDoubleWell",
+      "kind": "structure",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/MorseDoubleWell.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.MorseDoubleWell",
+      "file_sha256": "90aee0861e976a56c5e24a2d3e6b071118fb76659beb74c9953f3c94e017cbbd",
+      "declaration_sha256": "c1f90853e17dbf14397c16c5720927bb905676174f6f810051ffcecddd5e8306",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "lem:ek-morse-global (hypotheses)",
+        "line": 2750
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.Raw.commHeight",
+        "GKEK.MorseIndexOne",
+        "GKEK.hessMat"
+      ]
+    },
+    {
+      "export": "GKEK.morse_double_well_global",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/morse_double_well_global.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.morse_double_well_global",
+      "file_sha256": "454de182b6a4e0105872ad469cc8a7f787552c734b24d0e59fa0cbc18d020dcc",
+      "declaration_sha256": "f8f8e1403c4d92a4beb447982e5007abd3fd5155949d8b86c5a8d8088d5044dd",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "lem:ek-morse-global",
+        "line": 2750
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.Raw.commHeight",
+        "GKEK.tiltedEllipsoid",
+        "GKEK.DiffChart",
+        "GKEK.DiffGlobal",
+        "GKEK.DiffPlacement",
+        "GKEK.qsRate",
+        "GKEK.qsNormal",
+        "GKEK.qsDiff",
+        "GKEK.hamHessForm",
+        "GKEK.hessMat",
+        "GKEK.MorseDoubleWell"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.morse_double_well_global",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/morse_double_well_global.lean",
+        "export": "GKEK.Internal.morse_double_well_global",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D5"
+      ]
+    },
+    {
+      "export": "GKEK.kramers_formula",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/kramers_formula.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.kramers_formula",
+      "file_sha256": "a555a851f2ea84132ce537f6dfd5f8e1c2c0e0b5d7f32b22124753d538001d57",
+      "declaration_sha256": "a544e55cb072e4588aeff2e3c7e35fd8705cfed9e9217e8374a4b202ac83b239",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-morse",
+        "line": 2794
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.Raw.commHeight",
+        "GKEK.tiltedEllipsoid",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.qsRate",
+        "GKEK.hessMat",
+        "GKEK.MorseDoubleWell"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.kramers_formula",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/kramers_formula.lean",
+        "export": "GKEK.Internal.kramers_formula",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D5",
+        "D6",
+        "U"
+      ]
+    },
+    {
+      "export": "GKEK.psDir",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psDir.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psDir",
+      "file_sha256": "71cfeb437395231f34f972083a8a0281461654fcfbaa482c1a68ee055ef5ef35",
+      "declaration_sha256": "56e63d539cb72287d03ef09831e3598b9b2f3990692b234500588d9d57751819",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power",
+        "line": 2810
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Chart"
+      ]
+    },
+    {
+      "export": "GKEK.psProfiles",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psProfiles.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psProfiles",
+      "file_sha256": "3bf23d1b209de7592ff5515c1aecdb92cbbbc2d2d63ac1aface8aef9dbc2fac3",
+      "declaration_sha256": "f5be4d1b8f0e28a50a2ee1f321ca40d61760250f1cac50b32150ab952a13cf89",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power",
+        "line": 2810
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.q",
+        "GKEK.Phase.p",
+        "GKEK.Chart",
+        "GKEK.psL",
+        "GKEK.psTransverse",
+        "GKEK.psDir"
+      ]
+    },
+    {
+      "export": "GKEK.psZtr",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/psZtr.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.psZtr",
+      "file_sha256": "d0932f2baa2759d2080bb4817a7bf79f40d8980d49fa83f8369e830642742e3b",
+      "declaration_sha256": "3e8256f07ade101d7eb9e68d97079205b6e1716e5b500ddd74e2b5e50057156f",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "sh:subsec:flat-power (Z_tr)",
+        "line": 2810
+      },
+      "depends_on": []
+    },
+    {
+      "export": "GKEK.ek_power_saddle",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_power_saddle.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_power_saddle",
+      "file_sha256": "f934b0d4ed689ced85e12859720bfb3f7afa966f3dc6cd8b3de8278ef59a6c93",
+      "declaration_sha256": "7a23ae5e346b700879b81b9f4b0bea738448dd8abc800d17c964ba150fa1a5a0",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power-saddle",
+        "line": 2833
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.q",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.Standing",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capDiff",
+        "GKEK.DiffChart",
+        "GKEK.DiffProfiles",
+        "GKEK.DiffGlobal",
+        "GKEK.DiffDefect",
+        "GKEK.DiffPlacement",
+        "GKEK.psNormal",
+        "GKEK.psDir",
+        "GKEK.psProfiles",
+        "GKEK.psZtr"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_power_saddle",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_power_saddle.lean",
+        "export": "GKEK.Internal.ek_power_saddle",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "D7"
+      ]
+    },
+    {
+      "export": "GKEK.ek_quartic_saddle",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_quartic_saddle.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_quartic_saddle",
+      "file_sha256": "97d2a34007176a396e64d2b11a69d90cdf8d87e821079150b5102188374bf03f",
+      "declaration_sha256": "17baf35cf3c50eac79273a465e32f45764cb5e618f448b89897f05a7146d2f98",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cp:cor:kinetic-quartic",
+        "line": 2873
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.q",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capDiff",
+        "GKEK.QuadMin",
+        "GKEK.DiffChart",
+        "GKEK.DiffProfiles",
+        "GKEK.DiffGlobal",
+        "GKEK.DiffDefect",
+        "GKEK.DiffPlacement",
+        "GKEK.psNormal",
+        "GKEK.psDir",
+        "GKEK.psProfiles"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_quartic_saddle",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_quartic_saddle.lean",
+        "export": "GKEK.Internal.ek_quartic_saddle",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "D6",
+        "U+"
+      ]
+    },
+    {
+      "export": "GKEK.cornerU",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/cornerU.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.cornerU",
+      "file_sha256": "8fba0acdfd2e0a3ff2f50a52a54c1736f61e5ba63da3869344f39b9262a915df",
+      "declaration_sha256": "2f79229fbadd0a15c6272b3a034bf623dc53ded6a51fdddd7c0e55720859380d",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-global-corner-potential",
+        "line": 2893
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.example_global_corner",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/example_global_corner.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.example_global_corner",
+      "file_sha256": "92108114ddeb65d02ce59dd4fbfdc21acba9e4826c0c77cdf0e69ab15166c61a",
+      "declaration_sha256": "ec944e413e54a3dec606792067384e3c76f6f21f9cc15312981943e12594d42e",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "prop:ek-global-corner-example",
+        "line": 2898
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.Raw.commHeight",
+        "GKEK.tiltedEllipsoid",
+        "GKEK.IsTerminal",
+        "GKEK.DiffusiveSaddle",
+        "GKEK.capDiff",
+        "GKEK.DiffPlacement",
+        "GKEK.psNormal",
+        "GKEK.cornerU"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.example_global_corner",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/example_global_corner.lean",
+        "export": "GKEK.Internal.example_global_corner",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "U",
+        "V0+"
+      ]
+    },
+    {
+      "export": "GKEK.quadNumer",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/quadNumer.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.quadNumer",
+      "file_sha256": "86e9dac3f45f00be0a5d70f312e97ff69ffd3189aea886c50d7203460b03a74a",
+      "declaration_sha256": "0d516a0c57ba25132a4460918518e57434f4e83855a64af3a72b22ad00b07f5c",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-quadratic",
+        "line": 2474
+      },
+      "depends_on": [
+        "GKEK.Pos"
+      ]
+    },
+    {
+      "export": "GKEK.powerNumer",
+      "kind": "def",
+      "state": "FROZEN_LITERAL_DEFINITION",
+      "path": "GeometricKineticEK/Frozen/Defs/powerNumer.lean",
+      "module": "GeometricKineticEK.Frozen.Defs.powerNumer",
+      "file_sha256": "ea6835a0d053f0fbf607eadf450f353f6d41a178fc02198ef60820ac6940fb7e",
+      "declaration_sha256": "d8f5c901de349d02a1908e5337eafed51acd1e85f5edbd069a3857758fe0ce1f",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "eq:ek-power",
+        "line": 2501
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.powerKappa"
+      ]
+    },
+    {
+      "export": "GKEK.ek_cusp_quadratic_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_quadratic_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_quadratic_well",
+      "file_sha256": "56e3542448b71fb7c9013f0445def48ff944ab400a9225f78d45187b0ef4354e",
+      "declaration_sha256": "f47e723be11ef4ddf6b23da14fbd8b2df1a21d8dff5f9d24174fb01314ce703f",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-quadratic (cusp case)",
+        "line": 2472
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.CuspSaddle",
+        "GKEK.QuadMin",
+        "GKEK.quadNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_cusp_quadratic_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_cusp_quadratic_well.lean",
+        "export": "GKEK.Internal.ek_cusp_quadratic_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.ek_separable_quadratic_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_separable_quadratic_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_separable_quadratic_well",
+      "file_sha256": "5d752b7d08232d15cef860cab10594162897ec2bb389f9ac28fb8b96eeadb957",
+      "declaration_sha256": "5b4f7118825433e498ed6c1a17a9b1ecee8da6cd674fd7a23ca322e6fc7a90d8",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-quadratic (separable case)",
+        "line": 2472
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.QuadMin",
+        "GKEK.CuspSaddleSep",
+        "GKEK.quadNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_separable_quadratic_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_separable_quadratic_well.lean",
+        "export": "GKEK.Internal.ek_separable_quadratic_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.ek_diffusive_quadratic_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_diffusive_quadratic_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_diffusive_quadratic_well",
+      "file_sha256": "7dcbb4a9ba6474d6567bb3ca5f9d7c0dbb8eb5f2ef227be238ca3f0b012768f5",
+      "declaration_sha256": "f311e42dbdce87b94541097187c6f0542d750dc97a434f868e8c6a7f077cc7cf",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-quadratic (diffusive case; sh:eq:quadratic-drift)",
+        "line": 2472
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.ham",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.Raw.distP",
+        "GKEK.cutP",
+        "GKEK.DiffusiveSaddle",
+        "GKEK.capDiff",
+        "GKEK.QuadMin",
+        "GKEK.quadNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_diffusive_quadratic_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_diffusive_quadratic_well.lean",
+        "export": "GKEK.Internal.ek_diffusive_quadratic_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.ek_cusp_power_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_power_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_power_well",
+      "file_sha256": "a7e82d56b1613128dfb8129679908f879628e5e78a418872b84d6a510951a515",
+      "declaration_sha256": "0b10c4d01985d0c84ca06fa64fa7b5129a39576bb709d3cee7a43741602c3ac2",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power (cusp case)",
+        "line": 2490
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.CuspSaddle",
+        "GKEK.PowerMin",
+        "GKEK.powerNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_cusp_power_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_cusp_power_well.lean",
+        "export": "GKEK.Internal.ek_cusp_power_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.ek_separable_power_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_separable_power_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_separable_power_well",
+      "file_sha256": "55227470341b5f425ecde03c92c6c7bd2d5df5071a5ae72a3e15ad7addced2e3",
+      "declaration_sha256": "d8a3b835785181dcf3bb61d28384370db68590ef4966e4ff03775d2b1e6c5d98",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power (separable case)",
+        "line": 2490
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.capCusp",
+        "GKEK.PowerMin",
+        "GKEK.CuspSaddleSep",
+        "GKEK.powerNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_separable_power_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_separable_power_well.lean",
+        "export": "GKEK.Internal.ek_separable_power_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
+    },
+    {
+      "export": "GKEK.ek_diffusive_power_well",
+      "kind": "theorem",
+      "state": "SEALED",
+      "path": "GeometricKineticEK/Frozen/Thm/ek_diffusive_power_well.lean",
+      "module": "GeometricKineticEK.Frozen.Thm.ek_diffusive_power_well",
+      "file_sha256": "b8ffe5cd8e6750d494ed3f00c69bb9283aa757bb4aa07c5c11dd7686575b3d60",
+      "declaration_sha256": "33f222ed337c0a0c78c34fed1821a4c9ed471d02a7482297dd4b2847b7d56504",
+      "source": {
+        "file": "manuscript/manuscript.tex",
+        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "labels": "cor:ek-power (diffusive case)",
+        "line": 2490
+      },
+      "depends_on": [
+        "GKEK.Pos",
+        "GKEK.Phase",
+        "GKEK.Phase.mk",
+        "GKEK.Chart",
+        "GKEK.ham",
+        "GKEK.Standing",
+        "GKEK.IsPenalizedSolution",
+        "GKEK.Raw.hitTime",
+        "GKEK.IsTerminal",
+        "GKEK.IsLevel",
+        "GKEK.DiffusiveSaddle",
+        "GKEK.capDiff",
+        "GKEK.PowerMin",
+        "GKEK.powerNumer"
+      ],
+      "provider": {
+        "module": "GeometricKineticEK.Frozen.Thm.Provider.ek_diffusive_power_well",
+        "path": "GeometricKineticEK/Frozen/Thm/Provider/ek_diffusive_power_well.lean",
+        "export": "GKEK.Internal.ek_diffusive_power_well",
+        "state": "PROVIDED"
+      },
+      "deviations": [
+        "D1",
+        "F"
+      ]
     }
-  ]
+  ],
+  "examples_approval": {
+    "frozen_on": "2026-11-28",
+    "approval": "Approved on 2026-11-27 subject to independent review, completed on 2026-11-28."
+  }
 }

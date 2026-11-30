@@ -18,22 +18,26 @@ an erratum; an erratum would require a printed assertion that is false.
 file and by its line numbers.
 
 **Counting.** Each numbered entry counts once, even when it concerns several places.
+The D1 entry covers six theorem-level instances of capacity reformulation. The six D1
+tags on the starting-well corollaries are capacity-notation cross-references and are
+excluded from the replacement count.
 
-**Effect on the main theorems.** No erratum was found. The three frozen theorems,
-`GKEK.ek_cusp` (`thm:ek-cusp`), `GKEK.ek_diffusive` (`thm:ek-diffusive`) and the supporting
-existence result `GKEK.penalized_exists` (the special case of `ca:lem:pde-kinetic-evolution` that
-the first two need), are proved in Lean
-and depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+**Effect on the frozen theorems.** All 22 are proved in Lean with only the axioms
+`propext`, `Classical.choice` and `Quot.sound`. The erratum concerns a running-text
+example in the pinned manuscript.
 
 | Source | Errata | Deviations in the statements | Equivalent reformulations | Proof supplements and route |
 |---|---|---|---|---|
-| Manuscript | 0 | 6 | 12 | 8 |
+| Manuscript | 1 | 14 | 13 | 10 |
 
 ## Manuscript
 
 ### Errata
 
-None.
+1. **Coupled logarithmic profile (`sh:subsec:examples`).** With
+   $f(t)=t^2(\log(1/t))^\alpha$ and $L=\log(1/\delta)$, the printed quotient
+   $f(t)/t^2=L^\alpha$ at line 2575 should read $(\log(1/t))^\alpha$.
+   The monotonicity argument uses the latter expression. [Pinned manuscript](../manuscript/manuscript.tex#L2569-L2575)
 
 ### Deviations in the statements
 
@@ -166,7 +170,8 @@ manuscript's notion in every situation where the theorems use it.
    iterated limit because `0 ≤ w_k ≤ 1` and `w_k` decreases in `k`; the proof establishes these
    facts, see `tSelectionOrderedLimits` in
    [`EqEkTSelectionOrderedLimits.lean`](../GeometricKineticEK/Helper/Assembly/EqEkTSelectionOrderedLimits.lean).
-   The hitting time is evaluated only at `x_a`, which is not in `B`.
+   In the two base frozen statements, `GKEK.ek_cusp` and `GKEK.ek_diffusive`, the
+   hitting time is evaluated only at `x_a`, which is outside `B`.
 
 3. **Lines 394–397 and 402–405, the asymptotic formula.** `T_ε(x_a) = [1 + o(1)] M_ε(r)/𝒢_ε` is
    written as `IsEquivalent` (`~[𝓝[>] 0]`) along `ε → 0⁺`, inside "for all sufficiently small
@@ -287,16 +292,158 @@ takes from elsewhere.
    proved in Lean from Mathlib and Tau Ceti, the kinetic regularity estimates in
    [`GeometricKineticEK/Helper/Regularity/`](../GeometricKineticEK/Helper/Regularity/).
 
+## Separable saddles, closed-form corollaries and examples
+
+These results correspond to §§7.1–7.4 of the pinned manuscript.
+
+### Deviations in the statements
+
+1. **D3 — derivation of the diffusive defect.** In `GKEK.defect_of_powers`,
+   the almost-everywhere estimate and the defect use Lean's totalized derivative.
+   The defect uses the totalized Bochner integral. The statement drops the drift-chart
+   identities and the local Lipschitz premise implicit in the manuscript's setup.
+   For example, with quadratic profiles a remainder $R(s,y)=s^4\mathbf{1}_{\mathbb Q}(s)$
+   can satisfy the local split bound. Its classical longitudinal derivative fails
+   to exist at every nonzero $s$, where Lean's derivative is zero. The Bochner
+   integral is zero for a non-integrable integrand. With a locally Lipschitz remainder,
+   the longitudinal derivative exists classically almost everywhere. When its
+   weighted absolute value and the transverse Gibbs weight are integrable on the
+   respective windows, the Lean criterion verifies the manuscript's derivative
+   condition. The saddle applications have independent regularity guards.
+   [Local Lipschitz setup](../manuscript/manuscript.tex#L316-L327)
+   · [Power criterion](../manuscript/manuscript.tex#L2596-L2609)
+   · [Regularity guards](DEFAULT-VALUES.md#guards-in-the-closed-form-corollaries-and-examples)
+2. **D4 — scope of the value-bound counterexample.** The proof in the manuscript factors
+   out the transverse Gibbs integral. `GKEK.value_bound_not_sufficient` states the
+   divergence for any finite transverse dimension, measurable domain and measurable
+   real profile with positive finite Gibbs integral at each positive temperature.
+   The scale satisfies the two limits from `ass:ek-defect` and is positive. Its
+   monotonicity is unnecessary for the divergence. [Pinned manuscript](../manuscript/manuscript.tex#L2649-L2672)
+3. **D5 — quadratic coordinates and Morse orientation.** The printed diagonal
+   index-one Hessian is represented by `MorseIndexOne`, a symmetric matrix equipped
+   with a unit negative eigendirection and positive definite restriction to its
+   orthogonal complement. The determinant identity and the nondegenerate saddle
+   formulas use this representation, as do the Morse statements. The global Morse
+   lemma also chooses one sign of the unstable eigendirection for all positive
+   frictions and admissible transverse frames. [Quadratic coordinates](../manuscript/manuscript.tex#L2669-L2694)
+   · [Morse orientation](../manuscript/manuscript.tex#L2750-L2767)
+4. **D6 — starting neighborhood after friction and chart.** In the hitting-time
+   parts of `GKEK.ek_quadratic_saddle`, `GKEK.kramers_formula` and
+   `GKEK.ek_quartic_saddle`, the starting neighborhood can be chosen after fixing
+   the friction and, when exposed, the saddle chart. The printed arguments
+   invoke the diffusive theorem, whose neighborhood depends only on the potential
+   and target. The quartic statement also exposes that the neighborhood is open
+   and its closure is disjoint from the target. [Diffusive theorem](../manuscript/manuscript.tex#L400-L410)
+   · [Quadratic time](../manuscript/manuscript.tex#L2707-L2716)
+   · [Morse time](../manuscript/manuscript.tex#L2794-L2805)
+   · [Quartic time](../manuscript/manuscript.tex#L2873-L2887)
+5. **D7 — global convexity of the stable potential.** `GKEK.ek_power_saddle`
+   assumes that $U_\perp$ is finite and convex on all of $\mathbb R^{d-1}$.
+   The manuscript asks for convexity on an open convex neighborhood of zero.
+   In both `GKEK.ek_power_saddle` and its one-dimensional quartic specialization,
+   the local identity holds on a fixed open set $O$. As in the manuscript, one
+   fixes $r_0>0$ such that the configuration projection of
+   $\Phi(\{g\lt r_0\}\times\{G\lt r_0\})$ lies in $O$. Lean supplies a threshold
+   $r_{s,0}>0$ with $4r_{s,0}\lt r_0$ and gives the local split and defect for every
+   $0\lt r_s\le r_{s,0}$.
+   [Power-saddle window](../manuscript/manuscript.tex#L2814-L2839)
+   · [Quartic specialization](../manuscript/manuscript.tex#L2873-L2887)
+6. **U+ — additional uniformity.** The cusp with quadratic transverse profile,
+   the one-dimensional cusp, and the quadratic and quartic saddle statements
+   add uniform relative convergence on $V_0$ to the printed formulas at $x_a$.
+   They use the same pointwise definition of the hitting time as the base
+   theorems and make its eventual finiteness on $V_0$ explicit.
+   [Cusp formula](../manuscript/manuscript.tex#L2527-L2537)
+   · [One-dimensional example](../manuscript/manuscript.tex#L2584)
+   · [Quadratic formula](../manuscript/manuscript.tex#L2707-L2717)
+   · [Quartic formula](../manuscript/manuscript.tex#L2873-L2887)
+7. **V0+ — a friction-independent neighborhood for the corner example.**
+   The printed proposition fixes $\gamma>0$ first. Lean gives an open $V_0$
+   before the friction, tilts, level and radii, with its closure disjoint from
+   every target below the corresponding radius threshold. The proof can
+   choose the ball used for the leveling estimate away from a fixed neighborhood
+   of the target minimum. [Proposition](../manuscript/manuscript.tex#L2897-L2909)
+   · [Choice of the ball](../manuscript/manuscript.tex#L2961)
+8. **F — eventual finiteness.** The separable cusp theorem and all six
+   starting-well statements make the base theorems' conclusions explicit:
+   $T_\varepsilon(x_a)\lt\infty$ and $0\lt\mathcal G^\star_\varepsilon(A,B)\lt\infty$
+   for sufficiently small positive $\varepsilon$. The printed statements give
+   the asymptotic equivalences. The Lean conjuncts justify the casts to real numbers.
+   The separable theorem also inherits the nondecreasing cusp modulus and
+   positive-time continuous solution conventions above.
+   [Separable theorem and starting-well corollaries](../manuscript/manuscript.tex#L2459-L2506)
+
+The Morse and corner statements retain the uniformity already given in the manuscript (U).
+The statement of `prop:ek-global-corner-example` gives the formula at $x_a$ and states
+its uniformity on $V_0$. [Morse uniformity](../manuscript/manuscript.tex#L2794-L2804)
+· [Corner uniformity](../manuscript/manuscript.tex#L2909)
+
+### Equivalent reformulation
+
+1. **D1 — geometric capacity.** The explicit capacity asymptotics use the frozen
+   cusp or diffusive geometric capacity. The manuscript states several of them for
+   $c_\varepsilon$ and proves its asymptotic equivalence to the appropriate
+   geometric capacity. The cusp with a quadratic transverse profile includes the
+   capacity asymptotic from the corollary's proof. In `GKEK.ek_cusp_quadratic` and
+   `GKEK.example_cusp_1d`, the capacity and time equivalents are grouped after
+   `∀ w` and its `IsPenalizedSolution` premise. The manuscript obtains these
+   capacity equivalents independently of the solution family. Its quadratic-transverse
+   capacity calculation also precedes the use of the starting-well expansion, which
+   is a hypothesis of the combined Lean statement. For an admissible target, the
+   target ellipsoid is closed and therefore Borel. Together with positive dimension
+   and friction and the local Lipschitz, nonnegativity and confinement clauses of
+   `Standing`, this lets `GKEK.penalized_exists` supply the family for all positive
+   temperatures and penalties. The capacity conjunct then follows by projection.
+   [Capacity replacement](../manuscript/manuscript.tex#L2447-L2453)
+   · [Cusp capacity](../manuscript/manuscript.tex#L2538-L2545)
+   · [One-dimensional cusp](../manuscript/manuscript.tex#L2584)
+   · [Quadratic saddle](../manuscript/manuscript.tex#L2702-L2706)
+   · [Power saddle](../manuscript/manuscript.tex#L2833-L2839)
+   · [Quartic saddle](../manuscript/manuscript.tex#L2873-L2878)
+   · [Corner example](../manuscript/manuscript.tex#L2898-L2904)
+   · [Penalized existence](../GeometricKineticEK/Frozen/Thm/penalized_exists.lean)
+
+   The D1 tags on `ek_cusp_quadratic_well`, `ek_separable_quadratic_well`,
+   `ek_diffusive_quadratic_well`, `ek_cusp_power_well`, `ek_separable_power_well`
+   and `ek_diffusive_power_well` are capacity-notation cross-references. All six
+   retain the manuscript's geometric denominators and are excluded from the replacement
+   count. The diffusive quadratic variant also gives the printed drift form using
+   the path distance and cut measure. [Well corollaries](../manuscript/manuscript.tex#L2468-L2506)
+
+### Proof supplements and proof route
+
+1. **Local convex cusp profiles.** The logarithmic examples use convexity on
+   a small interval. The saddle assumption asks for a finite convex profile on
+   the whole line. A convex extension can agree on a smaller interval, for
+   instance by continuing with supporting lines at its endpoints. These
+   running-text examples have no separate frozen statements.
+   [Local profiles](../manuscript/manuscript.tex#L2521-L2523)
+   · [Cusp geometry](../manuscript/manuscript.tex#L262-L271)
+2. **Convex extension for a power saddle.** The printed stable profile is local,
+   whereas the diffusive profile assumption uses a globally defined finite convex
+   function. The passage can be justified on a smaller neighborhood by taking the
+   supremum of supporting affine functions with contact points in a compact interior
+   neighborhood, where slopes are bounded. The frozen power-saddle theorem takes a
+   global profile as in D7. [Power profile](../manuscript/manuscript.tex#L2810-L2818)
+   · [Diffusive profiles](../manuscript/manuscript.tex#L316-L327)
+
+The coupled logarithmic example uses `sh:ass:force` as a sufficient condition.
+The sharpness and force-general conditions also give the comparison used in the
+proof. The value-bound example establishes failure of the derivative condition
+under a value bound alone. [Coupled example](../manuscript/manuscript.tex#L2582)
+· [Force comparison](../manuscript/manuscript.tex#L1368)
+· [Value-bound example](../manuscript/manuscript.tex#L2649-L2672)
+
 ## Outside the scope of the formalization
 
 - The general form of `ca:lem:pde-kinetic-evolution` (uniqueness, comparison, Hölder continuity,
   the energy identity and the further estimates) is not a frozen theorem. It is proved in the
   library as `GKEK.Internal.Cauchy.pdeKineticEvolution` (deviation 6(b)), but its Lean form is not
   frozen.
-- The separable variant `thm:ek-separable` and the examples of the manuscript (for instance
-  `prop:ek-quadratic`, `cor:ek-power-saddle` and `prop:ek-global-corner-example`) are not
-  formalized. Intermediate results, such as `cor:ek-uniform`, appear in the library only as far as
-  the proofs of the main theorems need them, and their Lean forms are not frozen.
+- The standalone uniformity corollary and remark (`cor:ek-uniform`, `rem:ek-uniform`)
+  are internal to the library. The frozen examples that use uniformity state it explicitly.
+- The running-text cusp-profile examples and the comparisons to the underdamped and
+  overdamped formulas cited in the manuscript have no frozen statements.
 
 ## Pinned sources
 

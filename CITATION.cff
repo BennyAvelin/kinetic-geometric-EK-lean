@@ -4,11 +4,13 @@ title: "A Lean 4 formalization of a geometric Eyring–Kramers formula for kinet
 abstract: >-
   A Lean 4 formalization, built on Mathlib and Tau Ceti, of the Eyring–Kramers
   formulas for the mean hitting time of the kinetic Langevin equation with a
-  locally Lipschitz double-well potential, at cusp saddles and at diffusive
-  saddles, with the mean hitting time defined through penalized Cauchy
-  problems, together with the existence of the penalized solutions. The
-  library contains no sorry and declares no axioms; the main theorems depend
-  only on propext, Classical.choice and Quot.sound.
+  locally Lipschitz double-well potential at cusp, separable cusp, and
+  diffusive saddles. The formalization includes existence for the penalized
+  Cauchy problems used to define the hitting time, closed-form well
+  corollaries, and estimates for cusp, quadratic, Morse, and degenerate
+  power saddle examples. The library contains no sorry and declares no
+  axioms. The 22 frozen theorems depend only on propext, Classical.choice
+  and Quot.sound.
 type: software
 authors:
   - family-names: Avelin
@@ -38,5 +40,8 @@ references:
         given-names: Marçal
         affiliation: "Department of Mathematics, Uppsala University"
     year: 2026
-    notes: "Manuscript (preprint), formalized by this repository. Its source is included in manuscript/ and is licensed under CC BY 4.0 (manuscript/LICENSE); the Lean code is licensed under Apache-2.0."
+    notes: >-
+      Manuscript (preprint) formalized by this repository. The manuscript TeX, figure TeX and
+      figure data in manuscript/ are licensed under CC BY 4.0 (manuscript/LICENSE).
+      The Lean code and manuscript/figures/generate_cusp_tube.py are licensed under Apache-2.0.
     license: CC-BY-4.0

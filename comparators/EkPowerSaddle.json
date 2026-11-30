@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkPowerSaddle",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkPowerSaddle",
+  "theorem_names": [
+    "GKEK.ek_power_saddle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

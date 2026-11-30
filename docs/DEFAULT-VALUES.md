@@ -38,17 +38,46 @@ were kept unchanged, and this page records where such values occur.
 | `Raw.distP` | `deriv σ t` is `0` where the path `σ` is not differentiable | the infimum runs over paths that are absolutely continuous on `[0, 1]`; such a path is differentiable almost everywhere, so the default occurs only on a null set, which does not change the lower Lebesgue integral |
 | hitting time and capacities cast to `ℝ` | `(∞ : ℝ≥0∞).toReal = 0` | the theorems conclude that the hitting time is finite and that the capacity is positive and finite for all small `ε > 0`, so the asymptotic formula compares genuine real numbers |
 
-## The theorems exclude every default value
+## Guards in the base theorems
 
-The hypotheses of the three main theorems, `GKEK.ek_cusp`, `GKEK.ek_diffusive` and
-`GKEK.penalized_exists`, exclude every default value listed above. Each theorem assumes the
-standing assumptions on `U` (or, for `GKEK.penalized_exists`, local Lipschitz continuity,
-nonnegativity and quadratic confinement), positive friction `γ`, positive noise level `ε`,
-positive penalty `k` and admissible terminals `A` and `B`, and it uses the derivative operators
-only on smooth compactly supported test functions. The two Eyring–Kramers theorems also state as
-conclusions that the hitting time is finite and that the capacity is positive and finite for all
-sufficiently small `ε > 0`, so that no cast from `ℝ≥0∞` to `ℝ` in the asymptotic formula
-produces a default value.
+The cusp and diffusive time theorems use the standing assumptions on `U` and the admissibility
+of the terminals `A` and `B`. For `GKEK.penalized_exists`, the guards are local Lipschitz
+continuity, nonnegativity and quadratic confinement of `U`, and Borel measurability of `B`.
+In the penalized problem, the friction `γ`, noise level `ε` and penalty `k` are positive, and
+the derivative operators act on smooth compactly supported test functions. Both time theorems
+give finite hitting time and positive finite capacity for all sufficiently small `ε > 0`, so the
+casts from `ℝ≥0∞` to `ℝ` in the asymptotic formula use finite values.
 
 The statements of the main theorems depend only on the frozen definitions. No other definition
 of the library enters them.
+
+## Guards in the closed-form corollaries and examples
+
+| Frozen definitions | Default values and guards |
+|---|---|
+| `quadNumer`, `powerKappa`, `powerNumer` | The formulas are total even when a determinant, well coefficient, exponent or temperature is zero. `QuadMin` requires a positive definite Hessian, `PowerMin` requires positive coefficients and exponents at least one, and both asymptotics use positive temperatures. |
+| `qsRate`, `qsTilt`, `qsNormal`, `qsDiff`, `psNormal` | The formulas permit arbitrary real parameters. The quadratic saddle hypotheses give positive friction and a strictly negative unstable eigenvalue, hence a positive rate and diffusivity. The power saddle uses positive friction and $1+\gamma^2>0$. |
+| `DiffDefect` in `GKEK.defect_of_powers` | The criterion uses Lean's totalized derivative in the almost-everywhere bound and the defect integrand. The derivative is zero at points of nondifferentiability and the Bochner integral is zero for a non-integrable integrand. |
+| `psZtr` | The transverse mass uses a Bochner integral. The power-saddle formulas use bounded profile sublevels and finite continuous profiles there. The value-bound counterexample expressly assumes a positive finite transverse Gibbs integral. |
+| `hessMat`, `oscRemainder` | The Hessian uses the total second derivative and the oscillatory formula uses an inverse power. The Morse hypotheses impose $C^2$ regularity, and the oscillatory remainder is defined to be zero at the origin. |
+
+For instance, a remainder $R(s,y)=s^4\mathbf{1}_{\mathbb Q}(s)$ can satisfy a local
+split bound with quadratic profiles. Lean's derivative is zero at every nonzero $s$,
+where the classical derivative fails to exist. For a locally Lipschitz remainder on the
+relevant windows, the Lean derivative equals the classical longitudinal derivative almost
+everywhere. When its weighted absolute value on the active strip and the transverse Gibbs
+weight on the transverse window are integrable, the power criterion verifies the
+manuscript's derivative condition.
+
+The manuscript applications supply regularity independently. The quadratic-saddle statement
+gives a $C^3$ remainder on the chart window. The power and quartic statements impose the exact
+local potential on an open set containing the projected window, so their remainder there
+is a difference of longitudinal power terms with classical derivatives. The global formulas
+use `Standing`, which includes local Lipschitz continuity of the potential. In the Morse
+case this is part of `MorseDoubleWell`, and the corner example proves `Standing` for its
+explicit potential.
+
+The six starting-well corollaries retain the base theorems' eventual finiteness conclusions
+for the hitting time and geometric capacity. The uniform time conclusions in the saddle
+examples also assert finiteness at each starting point in the neighborhood for sufficiently small
+positive temperatures.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkCuspPowerWell",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkCuspPowerWell",
+  "theorem_names": [
+    "GKEK.ek_cusp_power_well"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

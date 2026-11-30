@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.ValueBoundNotSufficient",
+  "solution_module": "GeometricKineticEKAudit.Solution.ValueBoundNotSufficient",
+  "theorem_names": [
+    "GKEK.value_bound_not_sufficient"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

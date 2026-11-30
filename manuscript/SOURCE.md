@@ -1,9 +1,11 @@
 # Pinned source manuscript
 
-> **License.** The manuscript text and figures in this directory are © Benny Avelin and Marçal
-> Font i Elias, licensed under the Creative Commons Attribution 4.0 International License
-> (CC BY 4.0); see [`LICENSE`](LICENSE). The Lean code of this repository is licensed under the
-> Apache License 2.0; see [`../LICENSE`](../LICENSE).
+> **License.** The manuscript TeX, figure TeX and figure data are © Benny Avelin and Marçal
+> Font i Elias and are licensed under the Creative Commons Attribution 4.0 International License
+> (CC BY 4.0). [`LICENSE`](LICENSE)
+>
+> The Lean code and the figure generator are licensed under the Apache License 2.0.
+> [`../LICENSE`](../LICENSE) · [`manuscript/figures/generate_cusp_tube.py`](figures/generate_cusp_tube.py)
 
 *A geometric Eyring–Kramers formula for kinetic Langevin operators with
 Lipschitz potentials*, by Benny Avelin and Marçal Font i Elias.

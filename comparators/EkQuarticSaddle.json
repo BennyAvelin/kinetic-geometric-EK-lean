@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkQuarticSaddle",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkQuarticSaddle",
+  "theorem_names": [
+    "GKEK.ek_quartic_saddle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

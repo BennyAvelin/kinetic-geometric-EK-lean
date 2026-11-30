@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.MorseDoubleWellGlobal",
+  "solution_module": "GeometricKineticEKAudit.Solution.MorseDoubleWellGlobal",
+  "theorem_names": [
+    "GKEK.morse_double_well_global"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

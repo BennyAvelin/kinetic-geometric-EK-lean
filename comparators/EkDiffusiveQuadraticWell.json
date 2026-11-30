@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkDiffusiveQuadraticWell",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkDiffusiveQuadraticWell",
+  "theorem_names": [
+    "GKEK.ek_diffusive_quadratic_well"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkSeparablePowerWell",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkSeparablePowerWell",
+  "theorem_names": [
+    "GKEK.ek_separable_power_well"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

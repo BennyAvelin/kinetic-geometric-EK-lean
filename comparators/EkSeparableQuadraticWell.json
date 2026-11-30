@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.EkSeparableQuadraticWell",
+  "solution_module": "GeometricKineticEKAudit.Solution.EkSeparableQuadraticWell",
+  "theorem_names": [
+    "GKEK.ek_separable_quadratic_well"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

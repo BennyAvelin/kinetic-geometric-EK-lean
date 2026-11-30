@@ -100,7 +100,7 @@ jobs:
           test "$available_kib" -ge 20971520
 
       # Static checks that need no build: frozen hashes, module headers, no
-      # `sorry` or axiom declarations, the import quarantine, the comparator
+      # `sorry` or axiom declarations, the frozen imports, the comparator
       # surface and the statements quoted in the README.
       - name: Metadata and module checks
         run: |
@@ -140,7 +140,16 @@ jobs:
           # 1. Frozen files match their SHA-256 in formalization/declarations.json.
           manifest = json.loads((root / "formalization/declarations.json").read_text(encoding="utf-8"))
           decls = manifest["declarations"]
+          if len({d["export"] for d in decls}) != len(decls):
+              errors.append("duplicate frozen export")
+          source_hashes = {}
           for d in decls:
+              source = d["source"]
+              if source["file"] not in source_hashes:
+                  source_hashes[source["file"]] = hashlib.sha256(
+                      (root / source["file"]).read_bytes()).hexdigest()
+              if source_hashes[source["file"]] != source["sha256"]:
+                  errors.append(f"source hash mismatch: {d['export']}")
               p = root / d["path"]
               if hashlib.sha256(p.read_bytes()).hexdigest() != d["file_sha256"]:
                   errors.append(f"hash mismatch: {d['path']}")
@@ -170,24 +179,40 @@ jobs:
               if re.search(r"\badmit\b|^\s*(?:private\s+|protected\s+)?axiom\s", c, re.M):
                   errors.append(f"admit or axiom declaration in {p}")
 
-          # 3. The anchors are imported only by anchors, by the axiom check and by
-          #    the comparator solutions; the library root does not import them.
+          # 3. Sealed anchors may be used by later results. The library root
+          #    exposes the definitions, and each provider is independent of its own anchor.
           anchors = {d["module"]: d for d in decls if d["kind"] == "theorem"}
-          anchor_paths = {d["path"] for d in anchors.values()}
-          for p in lib:
-              if p.as_posix() in anchor_paths:
-                  continue
-              for m in imports(p.read_text(encoding="utf-8")):
-                  if m in anchors:
-                      errors.append(f"{p} imports the anchor {m}")
+          anchor_exports = {d["export"] for d in anchors.values()}
+          audit_src = (root / "GeometricKineticEKAudit/AxiomsAudit.lean").read_text(encoding="utf-8")
+          audited = re.findall(r"^#print axioms\s+(\S+)", audit_src, re.M)
+          if set(audited) != anchor_exports or len(audited) != len(anchor_exports):
+              errors.append("the axiom check must cover every frozen theorem once")
+          if any(m in anchors for m in imports(lib[0].read_text(encoding="utf-8"))):
+              errors.append("the library root imports a frozen theorem")
+          for module, anchor in anchors.items():
+              if anchor["state"] != "SEALED":
+                  errors.append(f"unsealed theorem in the release: {anchor['export']}")
+              provider = root / anchor["provider"]["path"]
+              if module in imports(provider.read_text(encoding="utf-8")):
+                  errors.append(f"{provider} imports its own anchor {module}")
 
           # 4. Comparator surface: one configuration per challenge; the challenge
           #    imports only Mathlib and frozen definitions and states its theorem
           #    byte for byte as in the anchor; the solution imports only its anchor.
           configs = sorted((root / "comparators").glob("*.json"))
           challenges = sorted((root / "GeometricKineticEKAudit/Challenge").glob("*.lean"))
-          if {c.stem for c in configs} != {c.stem for c in challenges} or len(configs) != len(anchors):
-              errors.append("comparator configurations, challenges and anchors do not correspond")
+          solutions = sorted((root / "GeometricKineticEKAudit/Solution").glob("*.lean"))
+          if {c.stem for c in configs} != {c.stem for c in challenges} or \
+             {c.stem for c in configs} != {c.stem for c in solutions}:
+              errors.append("comparator configurations, challenges and solutions do not correspond")
+          compared = []
+          signatures = {}
+          for anchor in anchors.values():
+              src = (root / anchor["path"]).read_text(encoding="utf-8")
+              short = anchor["export"].split(".")[-1]
+              start = src.index(f"\ntheorem {short} ") + 1
+              # Anchor proofs are final in their files. Local lets in a type can use :=.
+              signatures[anchor["export"]] = src[start:src.rindex(" := by\n")]
           for cfg_path in configs:
               cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
               name = cfg_path.stem
@@ -199,6 +224,7 @@ jobs:
               if "nanoda" not in cfg.get("external_kernels", {}):
                   errors.append(f"{cfg_path}: no nanoda replay")
               (thm,) = cfg["theorem_names"]
+              compared.append(thm)
               anchor = next((d for d in anchors.values() if d["export"] == thm), None)
               if anchor is None:
                   errors.append(f"{cfg_path}: {thm} is not a frozen theorem"); continue
@@ -209,24 +235,20 @@ jobs:
                       errors.append(f"challenge {name} imports {m}")
               if imports(solution_text) != [anchor["module"]]:
                   errors.append(f"solution {name} must import exactly {anchor['module']}")
-              src = (root / anchor["path"]).read_text(encoding="utf-8")
-              short = thm.split(".")[-1]
-              i = src.index(f"\ntheorem {short} ") + 1
-              stmt = src[i:src.index(" := by\n", i)] + " := by\n"
+              stmt = signatures[thm] + " := by\n"
               k = chal.find(stmt)
               if k < 0 or not re.fullmatch(r"\s*sorry\s+end GKEK\s+end\s*", chal[k + len(stmt):]):
                   errors.append(f"challenge {name}: statement differs from {anchor['path']}")
+
+          if set(compared) != anchor_exports or len(compared) != len(anchor_exports):
+              errors.append("there must be one comparator configuration per frozen theorem")
 
           # 5. Every `lean` block of the README is a verbatim theorem signature
           #    from an anchor file, followed there by ` := by`.
           readme = (root / "README.md").read_text(encoding="utf-8")
           blocks = re.findall(r"```lean\n(.*?)\n```", readme, re.S)
-          sources = [(root / d["path"]).read_text(encoding="utf-8") for d in anchors.values()]
-          if len(blocks) != len(anchors):
-              errors.append(f"README has {len(blocks)} lean blocks, expected {len(anchors)}")
-          for b in blocks:
-              if not any(b + " := by\n" in s for s in sources):
-                  errors.append(f"README lean block is not a verbatim signature: {b[:60]!r}")
+          if set(blocks) != set(signatures.values()) or len(blocks) != len(signatures):
+              errors.append("README must quote every frozen theorem signature verbatim once")
 
           for e in errors:
               print("FAIL", e)

@@ -24,8 +24,7 @@ rev = "91942aa9ff8cea04d0d9905b80f75c07ce2379c4"
 
 [[lean_lib]]
 name = "GeometricKineticEK"
-# Build every module, including the frozen anchor files in Frozen/Thm. The anchors are imported
-# only by other anchors, by the comparator solutions and by the axiom check.
+# Build every library module, including the sealed anchor files in Frozen/Thm.
 globs = ["GeometricKineticEK", "GeometricKineticEK.+"]
 
 # Comparator challenges (one intentional `sorry` each), their solutions and the axiom audit.

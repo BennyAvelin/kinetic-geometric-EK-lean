@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GeometricKineticEKAudit.Challenge.ExampleCusp1D",
+  "solution_module": "GeometricKineticEKAudit.Solution.ExampleCusp1D",
+  "theorem_names": [
+    "GKEK.example_cusp_1d"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}
