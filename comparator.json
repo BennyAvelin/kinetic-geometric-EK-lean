@@ -1,0 +1,50 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GKEK.ek_cusp",
+    "GKEK.ek_diffusive"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "definition_names": [
+    "GKEK.Pos",
+    "GKEK.Phase",
+    "GKEK.Phase.mk",
+    "GKEK.Standing",
+    "GKEK.Phase.q",
+    "GKEK.Phase.p",
+    "GKEK.ham",
+    "GKEK.gibbs",
+    "GKEK.gradP",
+    "GKEK.dT",
+    "GKEK.gradQ",
+    "GKEK.lapP",
+    "GKEK.adjOp",
+    "GKEK.IsTest",
+    "GKEK.IsPenalizedSolution",
+    "GKEK.well",
+    "GKEK.tiltedEllipsoid",
+    "GKEK.IsTerminal",
+    "GKEK.wellMass",
+    "GKEK.Chart",
+    "GKEK.IsC1Domain",
+    "GKEK.projQ",
+    "GKEK.configCuts",
+    "GKEK.capCusp",
+    "GKEK.CuspSaddle",
+    "GKEK.Mγ",
+    "GKEK.DiffusiveSaddle",
+    "GKEK.IsC1Hypersurface",
+    "GKEK.phaseCuts",
+    "GKEK.cutP",
+    "GKEK.Raw.hitTime",
+    "GKEK.Raw.commHeight",
+    "GKEK.Raw.distP",
+    "GKEK.IsLevel",
+    "GKEK.capDiff"
+  ]
+}

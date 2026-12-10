@@ -33,3 +33,12 @@ globs = ["GeometricKineticEK", "GeometricKineticEK.+"]
 [[lean_lib]]
 name = "GeometricKineticEKAudit"
 globs = ["GeometricKineticEKAudit.+"]
+
+# Root Palomar modules are explicit targets, separate from the default library build.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
