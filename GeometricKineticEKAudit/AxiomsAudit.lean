@@ -3,6 +3,8 @@ Copyright (c) 2026 Benny Avelin, Marçal Font. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benny Avelin, Marçal Font
 -/
+module
+
 import GeometricKineticEK.Frozen.Thm.ek_cusp
 import GeometricKineticEK.Frozen.Thm.ek_diffusive
 import GeometricKineticEK.Frozen.Thm.penalized_exists
