@@ -134,8 +134,14 @@ def IsTerminal (U : Pos d → ℝ) (lam : ℝ) (q₀ : Pos d) (A : Set (Phase d)
 def wellMass (U : Pos d → ℝ) (qa : Pos d) (r ε : ℝ) : ℝ :=
   (2 * Real.pi * ε) ^ ((d : ℝ) / 2) * ∫ q in Metric.ball qa r, Real.exp (-U q / ε)
 
+section
+namespace Chart
+theorem _proof_1 : (1 + 1).AtLeastTwo := @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+end Chart
+attribute [local instance] Chart._proof_1
 /-- Orthonormal coordinates `ℝ × ℝ^m` (longitudinal, transverse). -/
 abbrev Chart (m : ℕ) := WithLp 2 (ℝ × EuclideanSpace ℝ (Fin m))
+end
 
 /-- `O` is an open set lying locally on one side of its boundary, which is a closed embedded
 `C¹` hypersurface (sh:def:cuts (i)): near each boundary point, in orthonormal coordinates,

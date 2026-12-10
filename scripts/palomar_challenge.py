@@ -337,7 +337,25 @@ def generate() -> tuple[str, dict[str, Any], list[tuple[str, str, str]]]:
             in_raw = False
         source_block, extras = extract_declaration(record)
         rendered_block, statement_prefix = challenge_block(record, source_block)
-        rendered.append(render_wrapped(rendered_block, extras))
+        if record["export"] == "GKEK.Chart":
+            # The frozen `Chart` module has its own generated proof of
+            # `1 + 1 ≥ 2`, named `GKEK.Chart._proof_1`. A single-file Challenge
+            # would otherwise reuse `GKEK.Phase._proof_1` when elaborating this
+            # alias, changing the raw type of later theorem statements. Recreate
+            # the auxiliary theorem and scope its instance only to the unchanged
+            # frozen Chart command, matching the separate source module context.
+            rendered.append(
+                "section\n"
+                "namespace Chart\n"
+                "theorem _proof_1 : (1 + 1).AtLeastTwo := "
+                "@Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)\n"
+                "end Chart\n"
+                "attribute [local instance] Chart._proof_1\n"
+                + render_wrapped(rendered_block, extras)
+                + "\nend"
+            )
+        else:
+            rendered.append(render_wrapped(rendered_block, extras))
         if record.get("kind") == "theorem":
             identities.append((record["export"], statement_prefix or "", sha256(statement_prefix or "")))
         else:
@@ -354,7 +372,13 @@ def generate() -> tuple[str, dict[str, Any], list[tuple[str, str, str]]]:
 
     rendered.extend(("end GKEK", "end", ""))
     challenge = "\n\n".join(part.rstrip() for part in rendered if part.strip()) + "\n"
-    definition_names = [r["export"] for r in definitions]
+    # Lake Comparator's `definition_names` are definition holes, not all Lean
+    # declarations: `structure` commands elaborate to inductives and are rejected
+    # there as non-definitions. Their exact declarations remain in Challenge;
+    # Comparator checks them through the theorem dependency closure.
+    definition_names = [
+        r["export"] for r in definitions if r.get("kind") in {"def", "abbrev"}
+    ]
     comparator = {
         "challenge_module": "Challenge",
         "solution_module": "Solution",
