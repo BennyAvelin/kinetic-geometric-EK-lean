@@ -1,6 +1,6 @@
 {
   "frozen_on": "2026-11-19",
-  "approval": "approval by the authors (Benny Avelin, Mar\u00e7al Font i Elias) on 2026-11-19, after independent pre-approval statement audits",
+  "approval": "approval by the authors (Benny Avelin, Mar\u00e7al Font) on 2026-11-19, after independent pre-approval statement audits",
   "approved_draft_sha256": "07535826f13af18552e3ec92bc94cf15d0f6b56a842c985a2e47643e1ea04a89",
   "decisions": [
     "T_eps by characterization (quantify over penalized-solution families; existence separate)",
@@ -20,7 +20,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Pos.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Pos",
-      "file_sha256": "b683f3cbca566386a3ef127b1f2d017bcd66bfc93f3946d47da4fc13e12c67b5",
+      "file_sha256": "cfaaf2bd1e1ef5340eb752c0b2dd548869868b08d914bc0ef93e9418a52d4225",
       "declaration_sha256": "35250e755e84ffff4d583a343a4e78d256b44b6e2b3aefc60d4472dae6612b8e",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -36,7 +36,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Phase.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Phase",
-      "file_sha256": "6c839ca5759493d9ee8a149c4a2b41d4ab87c4449b17f3268660d595cbfca983",
+      "file_sha256": "8d8feb453c45533f19a0273a6d28e44f5aa40f1fdbeac212fd425f6979124781",
       "declaration_sha256": "ba0b83ddeb2a22f0f1f97c2a6d03d00b136d74599331255f348a7f6de24a806f",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -54,7 +54,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Phase_q.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Phase_q",
-      "file_sha256": "5f36353bced302c58e051e955b46ffee7a3a4ef8e35c79e02b0f3b2960426fa5",
+      "file_sha256": "846a27bb3f4f54fec03e311cb95ddf73469ff47a0a89bf8b69a2560e270a9fd0",
       "declaration_sha256": "b50d05b04ec7ad11c1b7025cdb64a1409f2b9b7fa38de884bfc06d45ff8937c5",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -73,7 +73,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Phase_p.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Phase_p",
-      "file_sha256": "471e0cdc05c8ca50c6cb1230a952f95f1220a2335ec3f369be1694bc513f94ce",
+      "file_sha256": "3cc376dcb2aea2ac3abab00ebefbadffddb47c0c5fde96e55497d747e2692c62",
       "declaration_sha256": "e5aeb93cabed4339fc492dfe9f5df5f9e323ec46f04b4621a0223e40bf9ece2b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -92,7 +92,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Phase_mk.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Phase_mk",
-      "file_sha256": "1f7451b9c6e1c1bd879ff68014eca4e208c52f5e7285b333b583184a3d446a95",
+      "file_sha256": "0f6b2d830e62275b5092233f3fc0aa2f33f1e6f975a29b8bcaa4fddb8d231ba5",
       "declaration_sha256": "c27da156c008b6ba7005764e490d3c2785bac9857203395d7db87b137d12f0f1",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -111,7 +111,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Chart.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Chart",
-      "file_sha256": "8d02e3cc55cc9eedc951e1d8b95d2adc335f3da249bf3e12c4ab2be5b99c3ccf",
+      "file_sha256": "dec5321bd475bbc27e8bc2a3deb8f6371f300e498d9a3e080c30717d844e09db",
       "declaration_sha256": "ca385019b70fddde51bb98a0292595cfc26b7688fc8ca95a67bdd541a277492a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -127,7 +127,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/ham.lean",
       "module": "GeometricKineticEK.Frozen.Defs.ham",
-      "file_sha256": "082880f911eb5ed2832aa3df48f21ebafa1e9a884bc8ad16d1a0791022828eda",
+      "file_sha256": "943923db60def318f69081ea44d7b8dc47487e1746123f1208c31d94f94922ef",
       "declaration_sha256": "d149f60344d142f79e38fa454e0dd11e72feab503941d31e9b3e9f1e9fa5fbab",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -148,7 +148,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/gibbs.lean",
       "module": "GeometricKineticEK.Frozen.Defs.gibbs",
-      "file_sha256": "6ba27d6ac9e630e66e169c2d39ebbaf102086dd8bcfd7bb991dadeb2dd370457",
+      "file_sha256": "56823d38a7b985bbeecf5a6ba0d33a0bd09c2ed3b739f7de55b41f8065b53cf3",
       "declaration_sha256": "bb26ab1a75dbc22b4410600a2351b13d1bdb1dcf28c134975e8b2b566d1defce",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -168,7 +168,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Standing.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Standing",
-      "file_sha256": "4dedae59f3ca2c0a1d330c592564f4eed7dd6cdef2bb9a77e76386a98e512532",
+      "file_sha256": "bc5fc03331fd62d5c799ec4c81307f6d9204820f85bdfdbf77bdf55bd46f9b06",
       "declaration_sha256": "57f24c5ef921c94755afa58c359badc84acb195cedbb28a2e09b99a34329a7b0",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -186,7 +186,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/gradQ.lean",
       "module": "GeometricKineticEK.Frozen.Defs.gradQ",
-      "file_sha256": "8e487077a8cac820847669cb6adfc531201a052d82b974d9e2ac2cf116ec5701",
+      "file_sha256": "0764968535dae16ec2c6a12ac1b398e15c545f035885f87f8e401386215e83f3",
       "declaration_sha256": "6df11935310b2ae54139bb7457f088e19f1cfbc376989f3e1abffc9be2602fa1",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -208,7 +208,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/gradP.lean",
       "module": "GeometricKineticEK.Frozen.Defs.gradP",
-      "file_sha256": "66de6c014e422147739607842e7382502463a48d61028a1c6bd1e2bd92608335",
+      "file_sha256": "40e6f2590e2985f0c0823d0d04ec3b9f900788e96cf2debd5211a9cad4ad1519",
       "declaration_sha256": "8e9c825e9ab687d90fa588fd0939271b9c02ebe162261902d57ed596285f1f43",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -230,7 +230,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/lapP.lean",
       "module": "GeometricKineticEK.Frozen.Defs.lapP",
-      "file_sha256": "a11798b7359cadca6ae39b6cd3e5c8691066f259db3dd1ec0237681f34924eef",
+      "file_sha256": "4124a3b948db4ce6cb604cf43f18881f5e1cade699c98568d72a65dba86ddcc5",
       "declaration_sha256": "6cae0f2011209e47f27aace27124a670ce8871261df203ce460e3bc924b50826",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -251,7 +251,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/dT.lean",
       "module": "GeometricKineticEK.Frozen.Defs.dT",
-      "file_sha256": "819002f13b314553f2c34583e3c89a6135c0133b45d7ea3fd3f8ac1d227265ff",
+      "file_sha256": "986d6b1dda5468d5100470808d5f405ec2eb43e1571143719aa593d17d40ed4d",
       "declaration_sha256": "473d21ce789ac3bdd9430e72fe07f1fe08f48833b2b36dc61dc700c8144f1150",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -269,7 +269,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/adjOp.lean",
       "module": "GeometricKineticEK.Frozen.Defs.adjOp",
-      "file_sha256": "4c459eb6d409f9c4a4317900f07a67ec33cc84968db0c8f574f94bbe52e6a358",
+      "file_sha256": "09395d26acdd9ee1eac28c1414b2a0598073bb40c0ead87097fcef30b5ee46ee",
       "declaration_sha256": "0ac5bb07b3c8943a7e03b9ad1071a26f4b9c70577848fe5d28a6171e6a4df612",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -293,7 +293,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsTest.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsTest",
-      "file_sha256": "259fe845415c85072f9b72d6c8e943d46cc45ae58f018ad6aa91ae54f18f0b5d",
+      "file_sha256": "52da8a4fdcd7120f7c32212ab1ebe1104f5d9af0dab6e440ab2062901760256d",
       "declaration_sha256": "8c2bad4852d167222d6199a62a9b2687087044838732a76e5ba36a48e94fb795",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -320,7 +320,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsPenalizedSolution.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsPenalizedSolution",
-      "file_sha256": "1251dfb1b5129c1677ea2419da45156c378057f1beb1dbe6b01d3f25450f0e64",
+      "file_sha256": "c074b9470c4f5214a395dda968f0b6784ffd54d67b12a62777843a7a04c8ad58",
       "declaration_sha256": "bc379fc769096d5e1acc6c44cdd9814122dfe8ef37b15b4358a86cd134bec93b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -344,7 +344,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/hitTime.lean",
       "module": "GeometricKineticEK.Frozen.Defs.hitTime",
-      "file_sha256": "585d532e92cfb5a5f81857fa4eb4eb874c2c81db080dfc9b45fe6dd3a8d5ceed",
+      "file_sha256": "6611ac03f90731e7fd9c79cf563b9e9a6cc0ad28753ff39a4495260b14cf746d",
       "declaration_sha256": "861e5f93bb842d1c9923a4901d158ff5001f159cd431c14d3e760ba95ead8223",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -363,7 +363,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/commHeight.lean",
       "module": "GeometricKineticEK.Frozen.Defs.commHeight",
-      "file_sha256": "4c43e37c1c8af3fdb8c6216cb76c2da174c2b2acbbf6a48b9d753b7c8582e528",
+      "file_sha256": "c932df8cf2dbe91b2d10e17b8203babc4adcded984ccd10016ca25ed24b2840a",
       "declaration_sha256": "c0872e9a18b3e7169de2a62068091393d16086ab56e137a9b680ae0b51c8cdb2",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -383,7 +383,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/well.lean",
       "module": "GeometricKineticEK.Frozen.Defs.well",
-      "file_sha256": "060718ccfd8b9221e74a272ad88dd01c57b0204ca4bd3c4e9b41b8f4775a03ef",
+      "file_sha256": "fa590bddf1d9dd805a83c39cef2c5899434a4e99ccd99aaf97e1a74f4feca81f",
       "declaration_sha256": "18bc6a432dc23e74363820f268811c48991bdc90543e6c668e50d5155c49ecd4",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -403,7 +403,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/tiltedEllipsoid.lean",
       "module": "GeometricKineticEK.Frozen.Defs.tiltedEllipsoid",
-      "file_sha256": "894c280bee5b064d1fa86b98e2ed716f4ef3acf00358937dd8ca5c3994c02d3f",
+      "file_sha256": "8d9fc715f39285ed1b98f6841da3ba493dc25f34dbd53c1c0819ddec465407d2",
       "declaration_sha256": "4e22f59eeb1e5909dc990c7c0e4deef4e7e984a1b9a25784f9c895c49e317297",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -424,7 +424,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsTerminal.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsTerminal",
-      "file_sha256": "efbd359fd7e499284bfdd0819875f1c25e06fb1f60603c91d2cc9166a7630d04",
+      "file_sha256": "63e5dff9e0fbfaafa86bb87adc18a448a4f516e140558f2a68f62150e28afa32",
       "declaration_sha256": "c0f9c46f73df1ef724c914642f5692b24311c33be842ff394e3a0a2543106492",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -446,7 +446,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsLevel.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsLevel",
-      "file_sha256": "9d9e9d8f728289e90df9b3a583ecf799f69fd9d08b87ccbd03b5f56ff9c18e82",
+      "file_sha256": "a33864a295aedd5b8b251fc8cc7573d47b0eae40608340e4f45caec8d0256867",
       "declaration_sha256": "b4d7c0d80411fbaedc33019ec7706c6742c78f75575765094bf09b11b63e32c8",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -467,7 +467,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/wellMass.lean",
       "module": "GeometricKineticEK.Frozen.Defs.wellMass",
-      "file_sha256": "382606bc08334a06136acdef78992a53005c3089717c4395357c29ce0fef728f",
+      "file_sha256": "cd260fbda8ad3fd00c907fc494621b1579ec929ba2e74dea70e407c4933afc46",
       "declaration_sha256": "47d061432af246b783414314e47d20c87f70894cb263b16dc4797d7c7cb6b916",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -485,7 +485,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsC1Hypersurface.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsC1Hypersurface",
-      "file_sha256": "91061ab56c1a7e02804fd892ba0834a6f1c118e461cf5fc0c2a3e689f35e4e23",
+      "file_sha256": "8e63082b6b5e325a54c1286a3e926c4a36913db38dea939eb46f046fc7d5dbc9",
       "declaration_sha256": "b2b951552faf5cc5321e5cab61a815a0d23672e87a0682a954b0e304f126de9b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -503,7 +503,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/IsC1Domain.lean",
       "module": "GeometricKineticEK.Frozen.Defs.IsC1Domain",
-      "file_sha256": "7e72895b50d80c94cb81880b5ab629382c8ca74e68b0e7ba20841bf900f66341",
+      "file_sha256": "2d0214e5ef30300d2ea330fe6651f42122c69aaaf769f25bb8a4572ccc72b8d1",
       "declaration_sha256": "fc118bc46194ecaf3f827c75d24b36a6d7a3cd0fd1cf031bf7668f40d586b07e",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -521,7 +521,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/projQ.lean",
       "module": "GeometricKineticEK.Frozen.Defs.projQ",
-      "file_sha256": "fe4f43b01408981cc5e71f1502045f00cf2c7016cb1ff480e2e439877b11a772",
+      "file_sha256": "091613d632e9ee2b997abdce9fd3136ed6501ed2846f08ed2b78ef0bd7f4f33f",
       "declaration_sha256": "0622a1b12186f9f0bd0cccd392a263cabd2aba376477f31caf964a4b3951894a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -541,7 +541,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/configCuts.lean",
       "module": "GeometricKineticEK.Frozen.Defs.configCuts",
-      "file_sha256": "73cae7eeda63fd16069164fc8715e58bc86e32c4dcf34d0aec63d575af05f751",
+      "file_sha256": "af4d97ac64361479cb4e1bbe13a91a8386ac3b0365e949334e1a104880977e3f",
       "declaration_sha256": "1b7280f77c343e711d99f7aaba50ce8d61a02eac6d365afc551577439b967464",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -562,7 +562,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/capCusp.lean",
       "module": "GeometricKineticEK.Frozen.Defs.capCusp",
-      "file_sha256": "d9eb264c42e993c78d060ab0bf75a8ebcbb75897335fe447ef7dd177cabcb942",
+      "file_sha256": "38a20a3b3cea669aa035e3305d09dbee09c9eea3cfc61fda21cae79fae0c28fd",
       "declaration_sha256": "c48ef7927106dc2611daa697f98c09220bc65cd5fc275038ed3efce54c3d58d5",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -582,7 +582,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/CuspSaddle.lean",
       "module": "GeometricKineticEK.Frozen.Defs.CuspSaddle",
-      "file_sha256": "3b1d115a07ed8ccd0eae267b8d83382fd9166df1dfaa5687fcec0a9b1e7f230a",
+      "file_sha256": "13ccbd6f2b94ca329a4397f8d4ed54c129cfe80fe94dd9fd630d05a126970a47",
       "declaration_sha256": "e679aaa83a68ff172548e8a2d92567bb36b3e0c8289b7eecc06b710615d17594",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -602,7 +602,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/distP.lean",
       "module": "GeometricKineticEK.Frozen.Defs.distP",
-      "file_sha256": "52d34edafe72e235200bd2598210a14f5652acb8b002f96b1ee295b5a0de4d89",
+      "file_sha256": "03f76acda7f09f2e4d4c28c7e0310577d6e08e0cb945a43993b7e59cb42cb7b9",
       "declaration_sha256": "92d7e66fb68b097e7b1c459790ff34192f3e0739415647d04304a6878f08152c",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -623,7 +623,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/phaseCuts.lean",
       "module": "GeometricKineticEK.Frozen.Defs.phaseCuts",
-      "file_sha256": "198d24a88699c05d479e2dc5fc09db1f75ac95fd7a5809e3e536f3ada46648e2",
+      "file_sha256": "5b01c0e457d7375448ae0b691e51531b92fe90b662ed57ca5b5b7ea26353d84e",
       "declaration_sha256": "32ea29838b18c1b1a394aec9ec0427dc413faf67a8bca7d25257e3b6f4e31c9b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -642,7 +642,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/cutP.lean",
       "module": "GeometricKineticEK.Frozen.Defs.cutP",
-      "file_sha256": "4f8f524a2227bfdfb042f1abfc434a0734383024068f51e7f5fbfe20868bcaf3",
+      "file_sha256": "b2b63cdb6de05b45d5cca9c8695c78dd819afd6d2b3c4d0cb74a27db467f9eed",
       "declaration_sha256": "0d71254bfd7512a94adc101459199a3182f2bb44cc436cc52bf000a79a49dc70",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -664,7 +664,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/Mgamma.lean",
       "module": "GeometricKineticEK.Frozen.Defs.Mgamma",
-      "file_sha256": "b25df340a2b4ce50911d54d74a2aaceb80a6438990f388cadac27b048a06b9a9",
+      "file_sha256": "c889ee343cc1a8b3887142eb0ff7c09c4f7b20d6dc87d992f68979dcb874ead7",
       "declaration_sha256": "c4a918f5c04d0ad1f369f15ace191c21a79643bf2a813049bb0f73a185df551a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -685,7 +685,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffusiveSaddle.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffusiveSaddle",
-      "file_sha256": "1237fb7305ca3d387e9c935509b6d4ce3d00836d4fbb713af539c608778d66c8",
+      "file_sha256": "d26c28275d940df92561ed74672bd3dbb1dc72fb5b3265c27a6c3e0bd4d65836",
       "declaration_sha256": "a2320cd647125d93cb548c2994a7a3d39806e17ad3bcb630feb3758bdae8d199",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -709,7 +709,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/capDiff.lean",
       "module": "GeometricKineticEK.Frozen.Defs.capDiff",
-      "file_sha256": "6d8812a26f210de5cced94adbe12267fdda23a212b514ca4e6ef1f26de77d040",
+      "file_sha256": "abff4d4f9ab0fae91bafe271a5bfb2640dd04ae9bee7934c187c075ab1f1c23f",
       "declaration_sha256": "455cf5eb9facc494d436211357c2509ca9942c50f5c28637765b213d80a20333",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -731,7 +731,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_cusp.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_cusp",
-      "file_sha256": "5a53be293f393fabaa7fa90857b7d428283131f63b2e0de005c56c3878ea4155",
+      "file_sha256": "4779383aec84056d55092f30ea388a8630c0482a77ac1e316068c4c4809c7f78",
       "declaration_sha256": "35d11a8b967badc7bf1366af55d07771f62100996d666d25db9d5a1dd61447c3",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -781,7 +781,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/penalized_exists.lean",
       "module": "GeometricKineticEK.Frozen.Thm.penalized_exists",
-      "file_sha256": "9992cc4f3fd0adccba59412774d52ebbe8c17825fad0c6e044aadd4459a69b3f",
+      "file_sha256": "b53f03467f204ac803d65a56cbb7dc5e6ad6908078a839dad4070398cd92ec3d",
       "declaration_sha256": "3e1f4150f2785cfc650bc8c1f3aaf835c00c3b5d58bb10a3c29b6a2acbb94f00",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -823,7 +823,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_diffusive.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_diffusive",
-      "file_sha256": "40d6994c37cffe22a48815234ed8487188790ada0be654bef0276318908f110e",
+      "file_sha256": "c56c0e0bebc384d5370e9bbfe013558c30f8dfd434999dc6060416155696de81",
       "declaration_sha256": "c40c738fe8174fc5ff0b5daafd97150262edb3f60be65bdca394d2b445570e11",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -876,7 +876,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/QuadMin.lean",
       "module": "GeometricKineticEK.Frozen.Defs.QuadMin",
-      "file_sha256": "fe02508bee15220b5a46d8f1a637bf4c122adf0d101f137b0286f0c25706782a",
+      "file_sha256": "7c1254c496114d3adef8cfee3db7add0b98ae9c185859111ac7e566dc6ef900d",
       "declaration_sha256": "f26177ba0567453637739b2d98f4cb9b8724206863af7cb4462d8b62a64c86af",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -894,7 +894,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/PowerMin.lean",
       "module": "GeometricKineticEK.Frozen.Defs.PowerMin",
-      "file_sha256": "4116ddbd243c87c2115c791337e68d412d4d8c6279a95da4c368cb5daa3d5488",
+      "file_sha256": "95b0752042061e2db9ea0bb51be36ca383011ec1db74e74bb938a14789441237",
       "declaration_sha256": "ce69da71e555fe221b2312faedae52fe65ebed3cfdb9aee4792ecbfd0cdaf98e",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -912,7 +912,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/powerKappa.lean",
       "module": "GeometricKineticEK.Frozen.Defs.powerKappa",
-      "file_sha256": "12e0187b46f21597d3e2afd583abdeb1720058dc910ae956679199c8d35d2e00",
+      "file_sha256": "ef9f3c6d6558c9a49e6bf26d4e3151eaea4a1b881c7ca2343aedac0638aa0625",
       "declaration_sha256": "5c0358a992ffcf05f43744e56d317094589073f2595a868ee12a89253ff4cc5a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -928,7 +928,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/CuspSepData.lean",
       "module": "GeometricKineticEK.Frozen.Defs.CuspSepData",
-      "file_sha256": "d92dfb121debe406b9c47e833d62597cc4434792abaf852475cb6980d1d2e8e6",
+      "file_sha256": "95dda8097bb259b4c26308cc35415dd25cef35cd58f4591c70498f7aeaef2882",
       "declaration_sha256": "a2af969efb195e0189885617d30298e2bc16ccb8cbac9449279aa9dce1144f5c",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -948,7 +948,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/CuspSaddleSep.lean",
       "module": "GeometricKineticEK.Frozen.Defs.CuspSaddleSep",
-      "file_sha256": "8dd72ac4bf1a2fab6f04b24e89a718bf8c674ead654b9ea94f276675d9ad7775",
+      "file_sha256": "bdebb0dc6fb1a964a617e32af3af7157cae58d3addb6b08ebc86d8d6ead287e8",
       "declaration_sha256": "60ab9c016dfcd8c50cfd055abdd855bf39e4df3368c95d2243aa5b9868fa7f82",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -968,7 +968,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffChart.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffChart",
-      "file_sha256": "335bac405c7b34292358b407a9ef8691447caa85797003dafbf14d6d842083bd",
+      "file_sha256": "7f873273445e05ae60f6c5fd6f4e57da37d3269ee66d2054d14696899ab4ae60",
       "declaration_sha256": "73ef72ad55be1cd64f96deaf2a20fca4df7beac37fb08609adf6de694c3a7c0b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -989,7 +989,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffProfiles.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffProfiles",
-      "file_sha256": "f271d732bbac9ccfc8827678062478ffe71dba2aac56fc5d24c0ff1daba3da41",
+      "file_sha256": "7f741134e93123d91fe9c1ef1eee2148fee6f06a75c5307b94afb44caaff0147",
       "declaration_sha256": "d091834b77fc49b33acb1a807bed9c9e809d9b54b43b4ce96fddbf77ca4dc5cb",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1010,7 +1010,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffGlobal.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffGlobal",
-      "file_sha256": "6766d941b4680ec4b21a11954d9f4035d7c89b9034daef880335c8373e80d903",
+      "file_sha256": "7104ff52626ad6e50c6c0fea74d7f2ac3107cdd01d6a0816467d3b003b5d4172",
       "declaration_sha256": "0be7abc1bc487b7ab1021687e85df082b73828970ec53c018ff836570a051c86",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1032,7 +1032,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffDefect.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffDefect",
-      "file_sha256": "9101cc747c239471176529fbd6702b0cd6ac52a0f4a0a998814d4fc4eaf9ea11",
+      "file_sha256": "75268fdea2776d4fd41c5b54c0f7695d9d13b20d85ffaed615d2cf6a428dc543",
       "declaration_sha256": "c36f8e3b246a4c7d8453300976180bd7a55570859a28f70cc69d56b8f469002c",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1053,7 +1053,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/bridge.lean",
       "module": "GeometricKineticEK.Frozen.Defs.bridge",
-      "file_sha256": "e45651c2fa2dba9b7829386f0bad7e8604d7f81fdb4ae0f8004ef36cb15e632d",
+      "file_sha256": "ae605ddf2a1f085d6bc956851a78526298fd306765dda02755d72ab1552896b7",
       "declaration_sha256": "3f2639cc81bf23cb225ef4806fb7cd9dce821530f957ed59c00f5074965ccdec",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1072,7 +1072,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/DiffPlacement.lean",
       "module": "GeometricKineticEK.Frozen.Defs.DiffPlacement",
-      "file_sha256": "6d8f9baa189f858479eb973b07abbe8274648fcbeb753712ffb1f0dcc698eec0",
+      "file_sha256": "c2d960e8e69939a4e330cc06bbf9089a481f616d56a0c099f2f3741f74fd6232",
       "declaration_sha256": "073dd1d2d871a33bb5549cecc214f5406c6702891197513b6f6936188ea3d34c",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1094,7 +1094,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/qsRate.lean",
       "module": "GeometricKineticEK.Frozen.Defs.qsRate",
-      "file_sha256": "a6f6b8ae32853b1b656b34d4e270e56a3729f19f2df08c198378f69260b770b6",
+      "file_sha256": "07770c625b017ca78021f205ba63d39626143dc8413379251066dc8dda3416e8",
       "declaration_sha256": "1c1d34340d5dffd28c8125435d46a65fc0f5ca4e766f11ac168930897e1f7156",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1110,7 +1110,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/qsTilt.lean",
       "module": "GeometricKineticEK.Frozen.Defs.qsTilt",
-      "file_sha256": "6e2adff72dc869cb6a549402a74b3a3e6e1c149302cc1ee95749a3f495e75b4c",
+      "file_sha256": "5db0e060627bf56282221373e4e28463508f8a5e9ba2c59eb401885b2ba43435",
       "declaration_sha256": "1faac33faaf2cd3eb4c81404b20fe7968e54f9edce789bfc40e0cf2baf743503",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1128,7 +1128,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/qsNormal.lean",
       "module": "GeometricKineticEK.Frozen.Defs.qsNormal",
-      "file_sha256": "7d2d99592fa9457262e726fafb542b9a0a81e317f1ff4ed5084201465036bf54",
+      "file_sha256": "1402b7acac7478c393ef3b89042a048cbd78b08c38e3b9bd638c22de2884956b",
       "declaration_sha256": "2288f73d342c79984f7bc7621274c8a1c26d0788d9af19c70bcbf1848b510a51",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1149,7 +1149,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/qsDiff.lean",
       "module": "GeometricKineticEK.Frozen.Defs.qsDiff",
-      "file_sha256": "14c42783a8e2a277ac262e0da306f414dfd1e3d085f16d4bad9d4b8736e15a0f",
+      "file_sha256": "0be36cc48bd99381d24d43fd7f96f105c4b64373b81e1845d69f47007895f814",
       "declaration_sha256": "3fa6d1abf94c65c1c86f5b70be55304e21c058396dd3436044f8f5534ad3c058",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1167,7 +1167,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/hamHessForm.lean",
       "module": "GeometricKineticEK.Frozen.Defs.hamHessForm",
-      "file_sha256": "ce66b1c9d700369f951b9bae4bec29cddb69b1d3ccfa4c9af402948b155818fa",
+      "file_sha256": "04479dfac1a9f41be16e7ed9f6a4d3c1b2b02116eafbe4ba22fcda2af2001a69",
       "declaration_sha256": "6c470e7b2dac1918782502b9ccae43c41c3e3b1a3ccdd92d048001f7ab09f0a6",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1187,7 +1187,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/qsTransverseMatrix.lean",
       "module": "GeometricKineticEK.Frozen.Defs.qsTransverseMatrix",
-      "file_sha256": "7a0b494f5a5eb8ed02a00965e6096b759e41e2ad10d7c9f4b1bd0620d085f62a",
+      "file_sha256": "703c98a77feca69ca2619b232a4a7484a6bbc00f5eb1cabc8b64857f8f78776d",
       "declaration_sha256": "129149f8e0ed7fdb8a64874b08a12de576b77b27201d6a3282a3ac9737585e1b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1207,7 +1207,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/MorseIndexOne.lean",
       "module": "GeometricKineticEK.Frozen.Defs.MorseIndexOne",
-      "file_sha256": "c841714bac4227a51c31389a8e0a52d7881e0f2a9519ecc3663a45be66441fb0",
+      "file_sha256": "921ffc92bc7e0380c590da435edc9b4c7b54e3813ee94393e092b7c52cba8e08",
       "declaration_sha256": "e1124366367fd2852cf9c3239bc65758d642613d796c83cfbf6779040dc2e255",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1225,7 +1225,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/QuadSaddleExpansion.lean",
       "module": "GeometricKineticEK.Frozen.Defs.QuadSaddleExpansion",
-      "file_sha256": "a3d5837761c55fb635644f60e17a1a6b6c599f550fd421fee8118f8b893120fd",
+      "file_sha256": "ddf7c86767b03abd762c058300a8d664f54a743878b262538bc099ac3282e43b",
       "declaration_sha256": "acda78636dc51adf24c35063c5872190c1e7839e0e84ea363ab152f0c55cdcdb",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1243,7 +1243,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/hessMat.lean",
       "module": "GeometricKineticEK.Frozen.Defs.hessMat",
-      "file_sha256": "45d88a5d11f0e0fa0834a1ed7e98eb67b01930a54599e1d342dffcf9e075c06f",
+      "file_sha256": "fe40c4e4806235a0a80ae37f6e97bd2e601d29f9f9c63431c084e652f60b67b3",
       "declaration_sha256": "49556238d6271aecb9cc55e200b413e5d5c1a3f1b774da1ddab31ea3473ad9c8",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1261,7 +1261,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psL.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psL",
-      "file_sha256": "3fbdda03843fda9c6d9a94458a11899c573f712ff15e6b946ce060926e416b47",
+      "file_sha256": "7498da1bd87d90c0c1b479c6725c271c7c51ea85780d9cccd8c35d70438c82eb",
       "declaration_sha256": "5eb6d9b4a090330774243d22fcb8a0ad7bf325dc4d7464a282b94467d4cbba96",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1277,7 +1277,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psNormal.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psNormal",
-      "file_sha256": "774f21e68de1aa88b39a8e6ec9620f171fd936c13464e1620605452bbf3e9e02",
+      "file_sha256": "88a2491aa5d694d26bb352b455d0ee97102271dceb03c93b68bcf8b662941b1f",
       "declaration_sha256": "1379aa8c9f598b722b1d04ae52df29390699f72029fba968eb96f44ed7445bb6",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1298,7 +1298,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psTransverse.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psTransverse",
-      "file_sha256": "b999bf461fa67736d51cedbf876a16abe89dd1b57d38d321866f7ee52c475eeb",
+      "file_sha256": "ac1b3c649a62d1d4014681f508c02188df5c1ee97f224ac4167280cb836819c6",
       "declaration_sha256": "d21db6a6286e5e70cacb9fa3668d0d4e803be5f4d738688c34799d77c4429b5a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1319,7 +1319,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_separable.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_separable",
-      "file_sha256": "97ae311e142e0571e276b3a23c31f5c0238c7f3dd89a8e5c863ba80d3b4b874b",
+      "file_sha256": "c401d9f209d70843b24f3c4bcf1780d3dd102a29f5406fb0bc8f55ae99827c91",
       "declaration_sha256": "9093f544237fa8bd4d8e34db5d8392057d1604c5a2f4e8875a03a648ea52494b",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1356,7 +1356,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/quadForm.lean",
       "module": "GeometricKineticEK.Frozen.Defs.quadForm",
-      "file_sha256": "44d105e377c97cc7b7262043d6ed60fd719f255f44ff5225390b4f0686d2f2e5",
+      "file_sha256": "45db5abf8aa30ba4e9eea3ac51f1a7f9e7dc764f0d5f6f96856d2ff27c1b16ea",
       "declaration_sha256": "5cd86f79217790d9d6bd29a125be116402be30d794cdce6d083c92b14e6ba83d",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1372,7 +1372,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_quadratic.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_quadratic",
-      "file_sha256": "13b6bc66aaf2487d895021cf32619ae2413b751171a9134b438beaf630dbeb8b",
+      "file_sha256": "e411b3a92c75657fcd690b9ddbe0563e73827d6099f9de9f9ba025cf7c77fc10",
       "declaration_sha256": "752d8aca39ed840f90d3b1d396d1ceec65e51a954025692d4742ec5371c23455",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1412,7 +1412,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/cusp1dU.lean",
       "module": "GeometricKineticEK.Frozen.Defs.cusp1dU",
-      "file_sha256": "3586a2563186728c28ffade5c764924c32cc29f1e388d6ef34d1803dfd151473",
+      "file_sha256": "17db8784e91976d15d55a9ba2caeff38652bec494e9572ce554165a70799895a",
       "declaration_sha256": "cd02a0f883ea6441d1f21918580df9140e1d247ff6e221a30a75e28c140245c0",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1430,7 +1430,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/example_cusp_1d.lean",
       "module": "GeometricKineticEK.Frozen.Thm.example_cusp_1d",
-      "file_sha256": "a7190c720f13020c9d83d4f2eaab54e7cdab5b9cbdd6d980e6e6a127b94e25a8",
+      "file_sha256": "fe193ac7eaf49d8f29de6a9c279f555f4828db2777b5718535d916583972f685",
       "declaration_sha256": "6e961dec30626144a6a99b8ac9c748a85ba4ac5fb3d07456b5f019ec225bd697",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1469,7 +1469,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/defect_of_powers.lean",
       "module": "GeometricKineticEK.Frozen.Thm.defect_of_powers",
-      "file_sha256": "7e1f95936b01625e841b461fde93f0bdf174563927e77e09e3843060c715e077",
+      "file_sha256": "7cf2dc5c23c295f01e2dbff5ca2187062630322a1b0880c85e43b6ff6d1273ea",
       "declaration_sha256": "93e655dae848e98a8a5f8cf75dcbb550e3678e1b55b18ba0c93788f7bcd287a3",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1501,7 +1501,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/defect_of_powers_exponent_iff.lean",
       "module": "GeometricKineticEK.Frozen.Thm.defect_of_powers_exponent_iff",
-      "file_sha256": "a6946d4bcf19ba4c6206fa92a9fcf45480a558155f8006a0c5da8b9984698f0b",
+      "file_sha256": "e7fff5023a38ad7f8647ffb138c81189265161b9cbac33180c7f1723f69d1ce2",
       "declaration_sha256": "d83e6e2a4d6b1900bb0524ec110071f1a915eaa50df30eff7a39714f96e3248a",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1524,7 +1524,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/oscRemainder.lean",
       "module": "GeometricKineticEK.Frozen.Defs.oscRemainder",
-      "file_sha256": "3aa9edc256aaab4e104da8e68ff9214630ec5f747bc54228e68b39e514013386",
+      "file_sha256": "b67b4f05557bdabfee7856afcfbbddccd812f91d1d6d22a59b904f64ee7b0597",
       "declaration_sha256": "f7d84aac8a627b8c1953834ad875a347f0af06613a09bd134c96e37638665214",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1540,7 +1540,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/value_bound_not_sufficient.lean",
       "module": "GeometricKineticEK.Frozen.Thm.value_bound_not_sufficient",
-      "file_sha256": "ec9e0a5b8cb2b12b50470d2a5d70a7f78a7faa5ff97de6f583b6abde8d77f20a",
+      "file_sha256": "dcca6222608254cd3dd67f4edcd626035db928d423acde9c79d2a9905dc8f148",
       "declaration_sha256": "93c6e2c2045534af3415516f0cb343ce53bcf4c5d1b7536de8593347ad495024",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1567,7 +1567,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/quadratic_saddle_det.lean",
       "module": "GeometricKineticEK.Frozen.Thm.quadratic_saddle_det",
-      "file_sha256": "762726499e4557ba6805a21135e2e56ab3d70861f3c73f7162e5b232aec29f6d",
+      "file_sha256": "6140311a500bfc4601144d1f373e9f5f8fe59f9908a9753951c7a7cc568bd8e5",
       "declaration_sha256": "c22b6185044722d030c5b704b788a7b428353af374a24e53178d946f80cc5830",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1600,7 +1600,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_quadratic_saddle.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_quadratic_saddle",
-      "file_sha256": "d404a5014d4eb5bea9e19fb87eed63f7ccbc0c24c5fef2535d3b0ec16d5ad4a1",
+      "file_sha256": "9067de9fbb67b4ec6feb3dd866c07a5cc9c7e3972adb70f54e9811f45d444126",
       "declaration_sha256": "dd4d3c04a82ff6598f29c1305b7fba03d79d9cda3bc85f58290f543c8e89062d",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1652,7 +1652,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/MorseDoubleWell.lean",
       "module": "GeometricKineticEK.Frozen.Defs.MorseDoubleWell",
-      "file_sha256": "90aee0861e976a56c5e24a2d3e6b071118fb76659beb74c9953f3c94e017cbbd",
+      "file_sha256": "89c918a12f9b1465df221d7799a452a3b3ae1646dce0ded7edec9accbc1fe756",
       "declaration_sha256": "c1f90853e17dbf14397c16c5720927bb905676174f6f810051ffcecddd5e8306",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1676,7 +1676,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/morse_double_well_global.lean",
       "module": "GeometricKineticEK.Frozen.Thm.morse_double_well_global",
-      "file_sha256": "454de182b6a4e0105872ad469cc8a7f787552c734b24d0e59fa0cbc18d020dcc",
+      "file_sha256": "c965f3cc0b9ddf25de182e0a10d4a0d1eaaa168469b43c004bb195484390fd92",
       "declaration_sha256": "f8f8e1403c4d92a4beb447982e5007abd3fd5155949d8b86c5a8d8088d5044dd",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1717,7 +1717,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/kramers_formula.lean",
       "module": "GeometricKineticEK.Frozen.Thm.kramers_formula",
-      "file_sha256": "a555a851f2ea84132ce537f6dfd5f8e1c2c0e0b5d7f32b22124753d538001d57",
+      "file_sha256": "57cec71f77ea55593bdb04dbb77128a8d92244a00b2bbc4aa070dfd78616b4ab",
       "declaration_sha256": "a544e55cb072e4588aeff2e3c7e35fd8705cfed9e9217e8374a4b202ac83b239",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1757,7 +1757,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psDir.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psDir",
-      "file_sha256": "71cfeb437395231f34f972083a8a0281461654fcfbaa482c1a68ee055ef5ef35",
+      "file_sha256": "f7178f8535ee86c88fc02efa1818d81c07bd9940550feccc498161941322ff5f",
       "declaration_sha256": "56e63d539cb72287d03ef09831e3598b9b2f3990692b234500588d9d57751819",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1776,7 +1776,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psProfiles.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psProfiles",
-      "file_sha256": "3bf23d1b209de7592ff5515c1aecdb92cbbbc2d2d63ac1aface8aef9dbc2fac3",
+      "file_sha256": "0be00eb43a1e729ef2e5e6073e9c9047575c34936457269855068f819d1d5af7",
       "declaration_sha256": "f5be4d1b8f0e28a50a2ee1f321ca40d61760250f1cac50b32150ab952a13cf89",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1801,7 +1801,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/psZtr.lean",
       "module": "GeometricKineticEK.Frozen.Defs.psZtr",
-      "file_sha256": "d0932f2baa2759d2080bb4817a7bf79f40d8980d49fa83f8369e830642742e3b",
+      "file_sha256": "0e88d8f0668ac64f3b6c8b18b458a26ba8f798d77455601c79b278920526e9ab",
       "declaration_sha256": "3e8256f07ade101d7eb9e68d97079205b6e1716e5b500ddd74e2b5e50057156f",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1817,7 +1817,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_power_saddle.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_power_saddle",
-      "file_sha256": "f934b0d4ed689ced85e12859720bfb3f7afa966f3dc6cd8b3de8278ef59a6c93",
+      "file_sha256": "e85a2d274d6a84f6629b148d2732bf9b75ed718863365cba44d4b875de347d70",
       "declaration_sha256": "7a23ae5e346b700879b81b9f4b0bea738448dd8abc800d17c964ba150fa1a5a0",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1862,7 +1862,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_quartic_saddle.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_quartic_saddle",
-      "file_sha256": "97d2a34007176a396e64d2b11a69d90cdf8d87e821079150b5102188374bf03f",
+      "file_sha256": "801971a93f715b1908e132ded0285db8ac5afd309ec6db8f116c292c0e81cbcd",
       "declaration_sha256": "17baf35cf3c50eac79273a465e32f45764cb5e618f448b89897f05a7146d2f98",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1910,7 +1910,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/cornerU.lean",
       "module": "GeometricKineticEK.Frozen.Defs.cornerU",
-      "file_sha256": "8fba0acdfd2e0a3ff2f50a52a54c1736f61e5ba63da3869344f39b9262a915df",
+      "file_sha256": "831e4efd76b039e25cf3c8a314a9281fa1be74bb5a5ad6f3fdf75ee470825bbd",
       "declaration_sha256": "2f79229fbadd0a15c6272b3a034bf623dc53ded6a51fdddd7c0e55720859380d",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1928,7 +1928,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/example_global_corner.lean",
       "module": "GeometricKineticEK.Frozen.Thm.example_global_corner",
-      "file_sha256": "92108114ddeb65d02ce59dd4fbfdc21acba9e4826c0c77cdf0e69ab15166c61a",
+      "file_sha256": "25ba6263bb0c6785520e292da3f5f791bcc31ac346c0f3a2afd1e7b86fc8a7a2",
       "declaration_sha256": "ec944e413e54a3dec606792067384e3c76f6f21f9cc15312981943e12594d42e",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1971,7 +1971,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/quadNumer.lean",
       "module": "GeometricKineticEK.Frozen.Defs.quadNumer",
-      "file_sha256": "86e9dac3f45f00be0a5d70f312e97ff69ffd3189aea886c50d7203460b03a74a",
+      "file_sha256": "173d15280e735ef0f4dfb374989cd2297478e38895b353f520513f4855789cc0",
       "declaration_sha256": "0d516a0c57ba25132a4460918518e57434f4e83855a64af3a72b22ad00b07f5c",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -1989,7 +1989,7 @@
       "state": "FROZEN_LITERAL_DEFINITION",
       "path": "GeometricKineticEK/Frozen/Defs/powerNumer.lean",
       "module": "GeometricKineticEK.Frozen.Defs.powerNumer",
-      "file_sha256": "ea6835a0d053f0fbf607eadf450f353f6d41a178fc02198ef60820ac6940fb7e",
+      "file_sha256": "82ee9ec17c85e41576f0c066d62c7ee8596ec9b6647518c75797256ad1c26e7a",
       "declaration_sha256": "d8f5c901de349d02a1908e5337eafed51acd1e85f5edbd069a3857758fe0ce1f",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2008,7 +2008,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_quadratic_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_quadratic_well",
-      "file_sha256": "56e3542448b71fb7c9013f0445def48ff944ab400a9225f78d45187b0ef4354e",
+      "file_sha256": "7975be84aa565476314e59a04a5bacdb30223e1472a2906de669b67501ee0020",
       "declaration_sha256": "f47e723be11ef4ddf6b23da14fbd8b2df1a21d8dff5f9d24174fb01314ce703f",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2047,7 +2047,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_separable_quadratic_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_separable_quadratic_well",
-      "file_sha256": "5d752b7d08232d15cef860cab10594162897ec2bb389f9ac28fb8b96eeadb957",
+      "file_sha256": "63e2d720698049cdd409ea33b39d692964b7cff197f49dad4b2016c3fa218481",
       "declaration_sha256": "5b4f7118825433e498ed6c1a17a9b1ecee8da6cd674fd7a23ca322e6fc7a90d8",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2086,7 +2086,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_diffusive_quadratic_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_diffusive_quadratic_well",
-      "file_sha256": "7dcbb4a9ba6474d6567bb3ca5f9d7c0dbb8eb5f2ef227be238ca3f0b012768f5",
+      "file_sha256": "1a2123d35d4f9874f996709da5eadadf27736807fc687c6a4ab8cb2f1b02594d",
       "declaration_sha256": "f311e42dbdce87b94541097187c6f0542d750dc97a434f868e8c6a7f077cc7cf",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2129,7 +2129,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_cusp_power_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_cusp_power_well",
-      "file_sha256": "a7e82d56b1613128dfb8129679908f879628e5e78a418872b84d6a510951a515",
+      "file_sha256": "2d82d3491cb4af6e5612d80aa5dfea367cf7a292edd5a001463d109503229394",
       "declaration_sha256": "0b10c4d01985d0c84ca06fa64fa7b5129a39576bb709d3cee7a43741602c3ac2",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2168,7 +2168,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_separable_power_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_separable_power_well",
-      "file_sha256": "55227470341b5f425ecde03c92c6c7bd2d5df5071a5ae72a3e15ad7addced2e3",
+      "file_sha256": "bc269e5b02d7e2bc61f41fecb1a5dff8bc0d660f23ec8560a02cfe1b0da89cab",
       "declaration_sha256": "d8a3b835785181dcf3bb61d28384370db68590ef4966e4ff03775d2b1e6c5d98",
       "source": {
         "file": "manuscript/manuscript.tex",
@@ -2207,7 +2207,7 @@
       "state": "SEALED",
       "path": "GeometricKineticEK/Frozen/Thm/ek_diffusive_power_well.lean",
       "module": "GeometricKineticEK.Frozen.Thm.ek_diffusive_power_well",
-      "file_sha256": "b8ffe5cd8e6750d494ed3f00c69bb9283aa757bb4aa07c5c11dd7686575b3d60",
+      "file_sha256": "16fb615fa2acc8285d0b3437e0bcb28106e6d27c10296abfb6293d946adf04da",
       "declaration_sha256": "33f222ed337c0a0c78c34fed1821a4c9ed471d02a7482297dd4b2847b7d56504",
       "source": {
         "file": "manuscript/manuscript.tex",

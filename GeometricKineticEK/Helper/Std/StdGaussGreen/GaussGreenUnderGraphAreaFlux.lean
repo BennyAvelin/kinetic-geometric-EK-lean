@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Benny Avelin, Marçal Font i Elias. All rights reserved.
+Copyright (c) 2026 Benny Avelin, Marçal Font. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Benny Avelin, Marçal Font i Elias
+Authors: Benny Avelin, Marçal Font
 -/
 module
 

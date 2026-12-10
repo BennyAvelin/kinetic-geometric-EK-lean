@@ -16,7 +16,7 @@ authors:
   - family-names: Avelin
     given-names: Benny
     affiliation: "Department of Mathematics, Uppsala University"
-  - family-names: Font i Elias
+  - family-names: Font
     given-names: Marçal
     affiliation: "Department of Mathematics, Uppsala University"
 keywords:
@@ -36,7 +36,7 @@ references:
       - family-names: Avelin
         given-names: Benny
         affiliation: "Department of Mathematics, Uppsala University"
-      - family-names: Font i Elias
+      - family-names: Font
         given-names: Marçal
         affiliation: "Department of Mathematics, Uppsala University"
     year: 2026
