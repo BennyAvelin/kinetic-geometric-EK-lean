@@ -6,11 +6,11 @@
 This repository contains a Lean 4 formalization, built on Mathlib and Tau Ceti, of the Eyring–Kramers theorems, the penalized-solution existence result, and the closed-form
 corollaries and saddle examples of
 
-> Benny Avelin and Marçal Font i Elias, *A geometric Eyring–Kramers formula for kinetic Langevin
+> Benny Avelin and Marçal Font, *A geometric Eyring–Kramers formula for kinetic Langevin
 > operators with Lipschitz potentials*.
 
 The manuscript source is included in [`manuscript/`](manuscript/); see
-[`manuscript/SOURCE.md`](manuscript/SOURCE.md) for the snapshot and its SHA-256 hashes.
+[`manuscript/SOURCE.md`](manuscript/SOURCE.md) for the snapshot and its SHA-256 hashes. README line references below use the latest 2026-12-10 snapshot (commit `86d4995`).
 
 ## What is formalized
 
@@ -130,7 +130,7 @@ positive time instead of Hölder continuity (D3).
 #### Cusp case (`thm:ek-cusp`)
 
 **In mathematical terms.** *Saddle assumption* (Assumptions `sh:ass:geometry`,
-`sh:ass:separation` and `sh:ass:force`, lines 262–297; Lean: `GKEK.CuspSaddle`). After a rigid
+`sh:ass:separation` and `sh:ass:force`, lines 263–298; Lean: `GKEK.CuspSaddle`). After a rigid
 motion that makes $q_1$ the unstable direction, write $q=(q_1,q')$. Near the saddle,
 
 $$
@@ -183,7 +183,7 @@ theorem ek_cusp (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Pos d) = (d - 
 #### Diffusive case (`thm:ek-diffusive`)
 
 **In mathematical terms.** *Saddle assumption* (the chart eq:ek-chart and Assumptions
-`ass:ek-profiles`, `ass:ek-global` and `ass:ek-defect`, lines 300–365; Lean:
+`ass:ek-profiles`, `ass:ek-global` and `ass:ek-defect`, lines 301–366; Lean:
 `GKEK.DiffusiveSaddle`). Take a point $z\in\mathbb{R}^{2d}$, a unit vector $n=(n_q,n_p)$ with
 $n_p\ne 0$ and an orthonormal frame $E$ of $n^\perp$, and set
 
@@ -1205,12 +1205,27 @@ from it.
 | `manuscript/` | the manuscript snapshot |
 | `docs/` | the errata and deviations record and the default-values notes |
 
+## Palomar
+
+The root Palomar entry compares only the two main theorems, `GKEK.ek_cusp` and
+`GKEK.ek_diffusive`, using [`comparator.json`](comparator.json). The repository still
+contains its other 20 sealed theorems, their existing comparator configurations, and
+CI checks; they are outside this Palomar entry. With the pinned Lean toolchain and
+Comparator dependencies available, run the root check with:
+
+```sh
+./scripts/palomar-comparator.sh
+```
+
+This performs the local Comparator check for the two configured theorem names. It does
+not submit the repository to Palomar.
+
 ## License and citation
 
 The Lean code and the figure generator are released under the Apache License 2.0.
 [`LICENSE`](LICENSE) · [`manuscript/figures/generate_cusp_tube.py`](manuscript/figures/generate_cusp_tube.py)
 
-The manuscript TeX, figure TeX and figure data are © Benny Avelin and Marçal Font i Elias and
+The manuscript TeX, figure TeX and figure data are © Benny Avelin and Marçal Font and
 are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 [`manuscript/LICENSE`](manuscript/LICENSE)
 

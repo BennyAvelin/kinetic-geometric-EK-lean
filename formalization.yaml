@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
+  description: >-
+    This Lean 4 development formalizes two geometric Eyring–Kramers asymptotic
+    formulas for the mean hitting time of kinetic Langevin dynamics with a
+    locally Lipschitz, confining double-well potential. The cusp theorem treats
+    a subquadratic cusp saddle and uses a configuration-space geometric
+    capacity; the diffusive theorem treats a saddle with a nonzero longitudinal
+    diffusion direction and uses the associated phase-space capacity. This
+    Palomar entry compares these two main theorems. The repository also contains
+    20 further sealed theorems about examples and corollaries, which remain in
+    the library, existing comparator configurations, and CI but are outside
+    this entry.
+  authors:
+    - "Benny Avelin"
+    - "Marçal Font"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Benny Avelin"
+    - "Marçal Font"
+
+classification:
+  arxiv:
+    - "math.AP"
+    - "math.PR"
+  msc2020:
+    - "35Q84"
+    - "60J60"
+    - "82C31"
+    - "35K65"
+
+sources:
+  - title: "A geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
+    authors:
+      - "Benny Avelin"
+      - "Marçal Font"
+    type: "paper"
+    location: "manuscript/manuscript.pdf in the submitted repository commit"
+    relationship: "formalizes"
+    note: >-
+      The submitted PDF was compiled from the committed manuscript source snapshot
+      86d4995869f6c9e4600201dc414432f91ecf441c. The paper is not yet on arXiv.
+    license: "CC BY 4.0"
+
+status:
+  scope: >-
+    The library contains 22 sealed theorem declarations. This entry compares only
+    GKEK.ek_cusp and GKEK.ek_diffusive, which state the cusp and diffusive main
+    theorems. The other 20 theorems, including saddle examples and corollaries,
+    remain in the repository and its CI but are not advertised in comparator.json.
+    The frozen Lean statements include the documented deviations in
+    docs/ERRATA-AND-DEVIATIONS.md. The proof development has no sorry in its
+    definitions or theorem proofs; the two sorry placeholders in the standalone
+    Palomar Challenge are deliberate statement holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude (Opus)"
+        - "Anthropic Claude (Sonnet)"
+        - "OpenAI Codex (GPT models)"
+      framework: "Multi-agent orchestration"
+      tool_setup: >-
+        Lean 4, Lake, Mathlib, Tau Ceti, and Palomar Comparator; AI agents wrote
+        the Lean proofs and helper library under a multi-agent orchestration.
+      cost:
+        wall_time: "Not separately tracked"
+        spend_usd: "Subscription-based; not separately tracked"
+        hardware: "Local workstation"
+      prompting_notes: >-
+        Agents were assigned bounded theorem-proof, helper-library, audit, and
+        integration tasks. Every frozen statement was approved by the human
+        author before proving.
+  spend_usd: "Subscription-based; not separately tracked"
+  notes: >-
+    AI agents wrote the Lean proofs and helper library under a multi-agent
+    orchestration. Every frozen statement was approved by the human author
+    before proving, and statement fidelity was checked by independent AI audits.
+    Humans did not hand-check the proofs; the proofs are machine-checked by Lean.
+
+fidelity:
+  divergences: >-
+    For these two theorems, see docs/ERRATA-AND-DEVIATIONS.md (whose line numbers
+    refer to the pinned 2026-11-17 manuscript snapshot) and docs/DEFAULT-VALUES.md.
+    The diffusive chart omits the manuscript's orientation restriction, making
+    the Lean hypothesis weaker. The cusp modulus need not be continuous. The
+    penalized-solution class requires continuity at positive time rather than
+    Hölder continuity. V0 is quantified before the level, friction, and saddle
+    data, matching the phrase “depending only on U and B” literally. Both Lean
+    theorems also conclude eventual finite hitting time and positive finite
+    capacity, which are implicit in the manuscript formulas and guard totalized
+    casts. The latest source label mapping is in manuscript/SOURCE.md.
+
+review:
+  status: "Statements author-approved; independent AI statement audits; no external human review"
+  reviewers:
+    - "No external human reviewer"
+  notes: >-
+    The author approved the frozen statements before proof development. Independent
+    AI audits checked statement fidelity. The human authors did not hand-check the
+    Lean proofs; Lean's kernel checks them, and the Palomar Comparator configuration
+    requests independent replay with the registry's configured kernel tooling.
+
+alignment:
+  namespace: "GKEK"
+  statements:
+    - source: "thm:ek-cusp (latest manuscript line 393)"
+      lean: "GKEK.ek_cusp"
+      module: "GeometricKineticEK.Frozen.Thm.ek_cusp"
+      status: "proved"
+      note: "Cusp-saddle asymptotic formula; the Lean statement includes the documented finite-time and positive-finite-capacity conclusions."
+    - source: "thm:ek-diffusive (latest manuscript line 401)"
+      lean: "GKEK.ek_diffusive"
+      module: "GeometricKineticEK.Frozen.Thm.ek_diffusive"
+      status: "proved"
+      note: "Diffusive-saddle asymptotic formula; the Lean statement includes the documented finite-time and positive-finite-capacity conclusions."
+
+acknowledgements: >-
+  Lean 4, Mathlib, Tau Ceti, and the Palomar Comparator project.

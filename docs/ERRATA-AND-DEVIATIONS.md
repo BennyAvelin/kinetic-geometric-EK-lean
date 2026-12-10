@@ -2,7 +2,7 @@
 
 This page records where the Lean statements and proofs differ from the manuscript *A geometric
 Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials* by Benny Avelin
-and Marçal Font i Elias, and why.
+and Marçal Font, and why.
 
 An **erratum** is a defect in the manuscript itself: a misprint, a wrong constant or sign, a
 missing hypothesis, a claim that is false as stated, or a printed argument that does not prove the
@@ -12,7 +12,7 @@ detail that the manuscript leaves to the reader, or a different proof route. A s
 argument is short but whose claim is true is recorded as a deviation (a proof supplement), not as
 an erratum; an erratum would require a printed assertion that is false.
 
-**Pinned source.** The manuscript formalized is the snapshot in
+**Pinned source.** Every manuscript line number in this document refers to the 2026-11-17 pinned snapshot (commit `93bf053`, TeX SHA-256 `33b8b31f…`). The latest 2026-12-10 snapshot and label-to-line mapping are recorded in [`manuscript/SOURCE.md`](../manuscript/SOURCE.md). The manuscript formalized is the snapshot in
 [`manuscript/manuscript.tex`](../manuscript/manuscript.tex), with the SHA-256 recorded in
 [`manuscript/SOURCE.md`](../manuscript/SOURCE.md). Locations are given by the LaTeX labels of that
 file and by its line numbers.

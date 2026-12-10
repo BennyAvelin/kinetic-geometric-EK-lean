@@ -1,5 +1,9 @@
 # Default values of the frozen definitions
 
+> **Manuscript locations.** Any line references in this document refer to the 2026-11-17
+> pinned manuscript snapshot (commit `93bf053`). The latest snapshot and label-to-line
+> mapping are recorded in [`manuscript/SOURCE.md`](../manuscript/SOURCE.md).
+
 ## Why Lean definitions have default values
 
 Functions in Lean are total: every function is defined on every input of its type. Mathlib
