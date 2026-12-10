@@ -13,11 +13,14 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
 - Latest committed manuscript snapshot: 2026-12-10, source repository commit
   `86d4995869f6c9e4600201dc414432f91ecf441c`.
 - `manuscript.tex` and `figures/` are copied from that commit, not from the source
-  repository's working tree. `manuscript.pdf` was compiled from this exact TeX and
-  these exact figures with `latexmk -pdf -interaction=nonstopmode -halt-on-error
-  manuscript.tex`; the final log has no undefined references.
-- The manuscript's own author line is preserved verbatim from the source. This is the
-  sole exception to the release repository's “Marçal Font” spelling choice.
+  repository's working tree. The copy equals source commit `86d4995` except that the
+  author name in the title block (`\author`) and in the PDF metadata (`pdfauthor`) reads
+  “Marçal Font” (owner decision 2026-12-10); no other line differs. The SHA-256 of the
+  unmodified `86d4995` `manuscript.tex` is
+  `8e7314a6dfce67ebd49f6a9baeed0c3b883bdda2017a3eacfb910bc17942dcd5`; the SHA-256 of this
+  copy is listed below. `manuscript.pdf` was compiled from this exact TeX and these exact
+  figures with `latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript.tex`;
+  the final log has no undefined references or citations.
 - The frozen declarations remain pinned to the 2026-11-17 manuscript version at
   commit `93bf053467fd6ab8fd267d087c733d7a8b24f284`, whose TeX SHA-256 is
   `33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec`.
@@ -37,12 +40,12 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
 ## SHA-256
 
 ```
-8e7314a6dfce67ebd49f6a9baeed0c3b883bdda2017a3eacfb910bc17942dcd5  manuscript.tex
+ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77  manuscript.tex
 b6788b17489612de58f298e8583617712b881e0b528b415c84f7a995a26d88a6  figures/cusp-tube-data.tex
 51c265bae51b85c5533844ac13f7000541c3c54bd9cb0e2c4fcf305f13a54877  figures/cusp-tube.tex
 8a12b4a7c5d0139e5eead03ca97b2983b879b66f442760e9f58b277372fcb634  figures/diffusive-neck.tex
 3584dfb2b306a0570b0f7656034295bf009f4c9fbf60c5982a8686265dbe161a  figures/generate_cusp_tube.py
-abb7a50004b5e1955c7eb6815d4b16fda0356b8c700919cb6584eaa60ccf89ad  manuscript.pdf
+466435c38f01e6d377dfd25b1caf5c8d057af75bfabdc8d7309bda3b73121e4a  manuscript.pdf
 ```
 
 ## Labels cited by the two main theorems and their definitions
