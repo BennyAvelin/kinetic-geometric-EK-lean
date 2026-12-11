@@ -12,8 +12,7 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
 
 - Latest committed manuscript snapshot: 2026-12-10, source repository commit
   `86d4995869f6c9e4600201dc414432f91ecf441c`.
-- `manuscript.tex` and `figures/` are copied from that commit, not from the source
-  repository's working tree. The copy equals source commit `86d4995` except that the
+- The reader-facing `manuscript.tex` and `figures/` come from that commit. The
   author name in the title block (`\author`) and in the PDF metadata (`pdfauthor`) reads
   “Marçal Font” (owner decision 2026-12-10); no other line differs. The SHA-256 of the
   unmodified `86d4995` `manuscript.tex` is
@@ -24,10 +23,12 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
 - The frozen declarations remain pinned to the 2026-11-17 manuscript version at
   commit `93bf053467fd6ab8fd267d087c733d7a8b24f284`, whose TeX SHA-256 is
   `33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec`.
-  The pinned hash in `formalization/declarations.json` intentionally remains unchanged.
-- An independent frozen audit performed on 2026-12-10 found no mathematical change
-  affecting any frozen statement or definition between the pinned version and this
-  snapshot. The main-theorem blocks `thm:ek-cusp` and `thm:ek-diffusive`, together with
+  CI resolves the manifest's historical `manuscript/manuscript.tex` path to the
+  byte-identical [pinned TeX](pinned/manuscript-93bf053.tex) and verifies it against
+  the SHA-256 recorded in `formalization/declarations.json`.
+- The owner accepted the round-3 audit on 2026-12-10. It found no substantive
+  difference affecting any frozen statement or definition between the pin and
+  `86d4995`. The main-theorem blocks `thm:ek-cusp` and `thm:ek-diffusive`, together with
   their assumptions and definitions, are byte-identical apart from line shifts. The
   supporting Cauchy-problem prose has an editorial change but no mathematical change
   affecting a frozen declaration. Evidence: source-project
@@ -40,6 +41,7 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
 ## SHA-256
 
 ```
+33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec  pinned/manuscript-93bf053.tex
 ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77  manuscript.tex
 b6788b17489612de58f298e8583617712b881e0b528b415c84f7a995a26d88a6  figures/cusp-tube-data.tex
 51c265bae51b85c5533844ac13f7000541c3c54bd9cb0e2c4fcf305f13a54877  figures/cusp-tube.tex

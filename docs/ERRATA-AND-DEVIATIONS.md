@@ -13,7 +13,7 @@ argument is short but whose claim is true is recorded as a deviation (a proof su
 an erratum; an erratum would require a printed assertion that is false.
 
 **Pinned source.** Every manuscript line number in this document refers to the 2026-11-17 pinned snapshot (commit `93bf053`, TeX SHA-256 `33b8b31f…`). The latest 2026-12-10 snapshot and label-to-line mapping are recorded in [`manuscript/SOURCE.md`](../manuscript/SOURCE.md). The manuscript formalized is the snapshot in
-[`manuscript/manuscript.tex`](../manuscript/manuscript.tex), with the SHA-256 recorded in
+[`manuscript/pinned/manuscript-93bf053.tex`](../manuscript/pinned/manuscript-93bf053.tex), with the SHA-256 recorded in
 [`manuscript/SOURCE.md`](../manuscript/SOURCE.md). Locations are given by the LaTeX labels of that
 file and by its line numbers.
 
@@ -37,7 +37,7 @@ example in the pinned manuscript.
 1. **Coupled logarithmic profile (`sh:subsec:examples`).** With
    $f(t)=t^2(\log(1/t))^\alpha$ and $L=\log(1/\delta)$, the printed quotient
    $f(t)/t^2=L^\alpha$ at line 2575 should read $(\log(1/t))^\alpha$.
-   The monotonicity argument uses the latter expression. [Pinned manuscript](../manuscript/manuscript.tex#L2569-L2575)
+   The monotonicity argument uses the latter expression. [Pinned manuscript](../manuscript/pinned/manuscript-93bf053.tex#L2569-L2575)
 
 ### Deviations in the statements
 
@@ -310,33 +310,33 @@ These results correspond to §§7.1–7.4 of the pinned manuscript.
    weighted absolute value and the transverse Gibbs weight are integrable on the
    respective windows, the Lean criterion verifies the manuscript's derivative
    condition. The saddle applications have independent regularity guards.
-   [Local Lipschitz setup](../manuscript/manuscript.tex#L316-L327)
-   · [Power criterion](../manuscript/manuscript.tex#L2596-L2609)
+   [Local Lipschitz setup](../manuscript/pinned/manuscript-93bf053.tex#L316-L327)
+   · [Power criterion](../manuscript/pinned/manuscript-93bf053.tex#L2596-L2609)
    · [Regularity guards](DEFAULT-VALUES.md#guards-in-the-closed-form-corollaries-and-examples)
 2. **D4 — scope of the value-bound counterexample.** The proof in the manuscript factors
    out the transverse Gibbs integral. `GKEK.value_bound_not_sufficient` states the
    divergence for any finite transverse dimension, measurable domain and measurable
    real profile with positive finite Gibbs integral at each positive temperature.
    The scale satisfies the two limits from `ass:ek-defect` and is positive. Its
-   monotonicity is unnecessary for the divergence. [Pinned manuscript](../manuscript/manuscript.tex#L2649-L2672)
+   monotonicity is unnecessary for the divergence. [Pinned manuscript](../manuscript/pinned/manuscript-93bf053.tex#L2649-L2672)
 3. **D5 — quadratic coordinates and Morse orientation.** The printed diagonal
    index-one Hessian is represented by `MorseIndexOne`, a symmetric matrix equipped
    with a unit negative eigendirection and positive definite restriction to its
    orthogonal complement. The determinant identity and the nondegenerate saddle
    formulas use this representation, as do the Morse statements. The global Morse
    lemma also chooses one sign of the unstable eigendirection for all positive
-   frictions and admissible transverse frames. [Quadratic coordinates](../manuscript/manuscript.tex#L2669-L2694)
-   · [Morse orientation](../manuscript/manuscript.tex#L2750-L2767)
+   frictions and admissible transverse frames. [Quadratic coordinates](../manuscript/pinned/manuscript-93bf053.tex#L2669-L2694)
+   · [Morse orientation](../manuscript/pinned/manuscript-93bf053.tex#L2750-L2767)
 4. **D6 — starting neighborhood after friction and chart.** In the hitting-time
    parts of `GKEK.ek_quadratic_saddle`, `GKEK.kramers_formula` and
    `GKEK.ek_quartic_saddle`, the starting neighborhood can be chosen after fixing
    the friction and, when exposed, the saddle chart. The printed arguments
    invoke the diffusive theorem, whose neighborhood depends only on the potential
    and target. The quartic statement also exposes that the neighborhood is open
-   and its closure is disjoint from the target. [Diffusive theorem](../manuscript/manuscript.tex#L400-L410)
-   · [Quadratic time](../manuscript/manuscript.tex#L2707-L2716)
-   · [Morse time](../manuscript/manuscript.tex#L2794-L2805)
-   · [Quartic time](../manuscript/manuscript.tex#L2873-L2887)
+   and its closure is disjoint from the target. [Diffusive theorem](../manuscript/pinned/manuscript-93bf053.tex#L400-L410)
+   · [Quadratic time](../manuscript/pinned/manuscript-93bf053.tex#L2707-L2716)
+   · [Morse time](../manuscript/pinned/manuscript-93bf053.tex#L2794-L2805)
+   · [Quartic time](../manuscript/pinned/manuscript-93bf053.tex#L2873-L2887)
 5. **D7 — global convexity of the stable potential.** `GKEK.ek_power_saddle`
    assumes that $U_\perp$ is finite and convex on all of $\mathbb R^{d-1}$.
    The manuscript asks for convexity on an open convex neighborhood of zero.
@@ -346,24 +346,24 @@ These results correspond to §§7.1–7.4 of the pinned manuscript.
    $\Phi(\{g\lt r_0\}\times\{G\lt r_0\})$ lies in $O$. Lean supplies a threshold
    $r_{s,0}>0$ with $4r_{s,0}\lt r_0$ and gives the local split and defect for every
    $0\lt r_s\le r_{s,0}$.
-   [Power-saddle window](../manuscript/manuscript.tex#L2814-L2839)
-   · [Quartic specialization](../manuscript/manuscript.tex#L2873-L2887)
+   [Power-saddle window](../manuscript/pinned/manuscript-93bf053.tex#L2814-L2839)
+   · [Quartic specialization](../manuscript/pinned/manuscript-93bf053.tex#L2873-L2887)
 6. **U+ — additional uniformity.** The cusp with quadratic transverse profile,
    the one-dimensional cusp, and the quadratic and quartic saddle statements
    add uniform relative convergence on $V_0$ to the printed formulas at $x_a$.
    They use the same pointwise definition of the hitting time as the base
    theorems and make its eventual finiteness on $V_0$ explicit.
-   [Cusp formula](../manuscript/manuscript.tex#L2527-L2537)
-   · [One-dimensional example](../manuscript/manuscript.tex#L2584)
-   · [Quadratic formula](../manuscript/manuscript.tex#L2707-L2717)
-   · [Quartic formula](../manuscript/manuscript.tex#L2873-L2887)
+   [Cusp formula](../manuscript/pinned/manuscript-93bf053.tex#L2527-L2537)
+   · [One-dimensional example](../manuscript/pinned/manuscript-93bf053.tex#L2584)
+   · [Quadratic formula](../manuscript/pinned/manuscript-93bf053.tex#L2707-L2717)
+   · [Quartic formula](../manuscript/pinned/manuscript-93bf053.tex#L2873-L2887)
 7. **V0+ — a friction-independent neighborhood for the corner example.**
    The printed proposition fixes $\gamma>0$ first. Lean gives an open $V_0$
    before the friction, tilts, level and radii, with its closure disjoint from
    every target below the corresponding radius threshold. The proof can
    choose the ball used for the leveling estimate away from a fixed neighborhood
-   of the target minimum. [Proposition](../manuscript/manuscript.tex#L2897-L2909)
-   · [Choice of the ball](../manuscript/manuscript.tex#L2961)
+   of the target minimum. [Proposition](../manuscript/pinned/manuscript-93bf053.tex#L2897-L2909)
+   · [Choice of the ball](../manuscript/pinned/manuscript-93bf053.tex#L2961)
 8. **F — eventual finiteness.** The separable cusp theorem and all six
    starting-well statements make the base theorems' conclusions explicit:
    $T_\varepsilon(x_a)\lt\infty$ and $0\lt\mathcal G^\star_\varepsilon(A,B)\lt\infty$
@@ -371,12 +371,12 @@ These results correspond to §§7.1–7.4 of the pinned manuscript.
    the asymptotic equivalences. The Lean conjuncts justify the casts to real numbers.
    The separable theorem also inherits the nondecreasing cusp modulus and
    positive-time continuous solution conventions above.
-   [Separable theorem and starting-well corollaries](../manuscript/manuscript.tex#L2459-L2506)
+   [Separable theorem and starting-well corollaries](../manuscript/pinned/manuscript-93bf053.tex#L2459-L2506)
 
 The Morse and corner statements retain the uniformity already given in the manuscript (U).
 The statement of `prop:ek-global-corner-example` gives the formula at $x_a$ and states
-its uniformity on $V_0$. [Morse uniformity](../manuscript/manuscript.tex#L2794-L2804)
-· [Corner uniformity](../manuscript/manuscript.tex#L2909)
+its uniformity on $V_0$. [Morse uniformity](../manuscript/pinned/manuscript-93bf053.tex#L2794-L2804)
+· [Corner uniformity](../manuscript/pinned/manuscript-93bf053.tex#L2909)
 
 ### Equivalent reformulation
 
@@ -394,13 +394,13 @@ its uniformity on $V_0$. [Morse uniformity](../manuscript/manuscript.tex#L2794-L
    and friction and the local Lipschitz, nonnegativity and confinement clauses of
    `Standing`, this lets `GKEK.penalized_exists` supply the family for all positive
    temperatures and penalties. The capacity conjunct then follows by projection.
-   [Capacity replacement](../manuscript/manuscript.tex#L2447-L2453)
-   · [Cusp capacity](../manuscript/manuscript.tex#L2538-L2545)
-   · [One-dimensional cusp](../manuscript/manuscript.tex#L2584)
-   · [Quadratic saddle](../manuscript/manuscript.tex#L2702-L2706)
-   · [Power saddle](../manuscript/manuscript.tex#L2833-L2839)
-   · [Quartic saddle](../manuscript/manuscript.tex#L2873-L2878)
-   · [Corner example](../manuscript/manuscript.tex#L2898-L2904)
+   [Capacity replacement](../manuscript/pinned/manuscript-93bf053.tex#L2447-L2453)
+   · [Cusp capacity](../manuscript/pinned/manuscript-93bf053.tex#L2538-L2545)
+   · [One-dimensional cusp](../manuscript/pinned/manuscript-93bf053.tex#L2584)
+   · [Quadratic saddle](../manuscript/pinned/manuscript-93bf053.tex#L2702-L2706)
+   · [Power saddle](../manuscript/pinned/manuscript-93bf053.tex#L2833-L2839)
+   · [Quartic saddle](../manuscript/pinned/manuscript-93bf053.tex#L2873-L2878)
+   · [Corner example](../manuscript/pinned/manuscript-93bf053.tex#L2898-L2904)
    · [Penalized existence](../GeometricKineticEK/Frozen/Thm/penalized_exists.lean)
 
    The D1 tags on `ek_cusp_quadratic_well`, `ek_separable_quadratic_well`,
@@ -408,7 +408,7 @@ its uniformity on $V_0$. [Morse uniformity](../manuscript/manuscript.tex#L2794-L
    and `ek_diffusive_power_well` are capacity-notation cross-references. All six
    retain the manuscript's geometric denominators and are excluded from the replacement
    count. The diffusive quadratic variant also gives the printed drift form using
-   the path distance and cut measure. [Well corollaries](../manuscript/manuscript.tex#L2468-L2506)
+   the path distance and cut measure. [Well corollaries](../manuscript/pinned/manuscript-93bf053.tex#L2468-L2506)
 
 ### Proof supplements and proof route
 
@@ -417,22 +417,22 @@ its uniformity on $V_0$. [Morse uniformity](../manuscript/manuscript.tex#L2794-L
    the whole line. A convex extension can agree on a smaller interval, for
    instance by continuing with supporting lines at its endpoints. These
    running-text examples have no separate frozen statements.
-   [Local profiles](../manuscript/manuscript.tex#L2521-L2523)
-   · [Cusp geometry](../manuscript/manuscript.tex#L262-L271)
+   [Local profiles](../manuscript/pinned/manuscript-93bf053.tex#L2521-L2523)
+   · [Cusp geometry](../manuscript/pinned/manuscript-93bf053.tex#L262-L271)
 2. **Convex extension for a power saddle.** The printed stable profile is local,
    whereas the diffusive profile assumption uses a globally defined finite convex
    function. The passage can be justified on a smaller neighborhood by taking the
    supremum of supporting affine functions with contact points in a compact interior
    neighborhood, where slopes are bounded. The frozen power-saddle theorem takes a
-   global profile as in D7. [Power profile](../manuscript/manuscript.tex#L2810-L2818)
-   · [Diffusive profiles](../manuscript/manuscript.tex#L316-L327)
+   global profile as in D7. [Power profile](../manuscript/pinned/manuscript-93bf053.tex#L2810-L2818)
+   · [Diffusive profiles](../manuscript/pinned/manuscript-93bf053.tex#L316-L327)
 
 The coupled logarithmic example uses `sh:ass:force` as a sufficient condition.
 The sharpness and force-general conditions also give the comparison used in the
 proof. The value-bound example establishes failure of the derivative condition
-under a value bound alone. [Coupled example](../manuscript/manuscript.tex#L2582)
-· [Force comparison](../manuscript/manuscript.tex#L1368)
-· [Value-bound example](../manuscript/manuscript.tex#L2649-L2672)
+under a value bound alone. [Coupled example](../manuscript/pinned/manuscript-93bf053.tex#L2582)
+· [Force comparison](../manuscript/pinned/manuscript-93bf053.tex#L1368)
+· [Value-bound example](../manuscript/pinned/manuscript-93bf053.tex#L2649-L2672)
 
 ## Outside the scope of the formalization
 

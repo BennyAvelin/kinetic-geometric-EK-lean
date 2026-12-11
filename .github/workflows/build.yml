@@ -142,12 +142,18 @@ jobs:
           decls = manifest["declarations"]
           if len({d["export"] for d in decls}) != len(decls):
               errors.append("duplicate frozen export")
+          # Source paths in the manifest refer to the layout at the audit pin.
+          # The reader-facing manuscript has since been updated.
+          pinned_sources = {
+              "manuscript/manuscript.tex": "manuscript/pinned/manuscript-93bf053.tex",
+          }
           source_hashes = {}
           for d in decls:
               source = d["source"]
               if source["file"] not in source_hashes:
+                  pinned_path = pinned_sources.get(source["file"], source["file"])
                   source_hashes[source["file"]] = hashlib.sha256(
-                      (root / source["file"]).read_bytes()).hexdigest()
+                      (root / pinned_path).read_bytes()).hexdigest()
               if source_hashes[source["file"]] != source["sha256"]:
                   errors.append(f"source hash mismatch: {d['export']}")
               p = root / d["path"]
