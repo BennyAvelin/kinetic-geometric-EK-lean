@@ -1,37 +1,26 @@
 name: Comparator
 
-# Runs `lake comparator` (part of the pinned Lean toolchain) on every
-# configuration in comparators/. Inside a bwrap sandbox it builds and exports
-# the challenge and the solution, checks that the solution's theorem has the
-# same statement, with its whole dependency closure, as the challenge's, and
-# that the proof uses only the permitted axioms. It then replays the
-# solution in the kernels: the external kernels of the configuration (nanoda)
-# and, last, Lean's own kernel (`leanchecker`).
+# Runs the pinned toolchain's `lake comparator` on all 22 configurations in
+# comparators/ and, in a parallel job, on the root Palomar configuration.
+# Comparator builds and exports the challenge and solution in a bwrap sandbox,
+# matches the statements and their dependency closure, checks permitted axioms,
+# then replays the solution in the configured external kernels and Lean's own
+# kernel (`leanchecker`).
 #
-# Kernel replay in CI. The Lean-kernel replay of the exported solution, which
-# contains the full Mathlib closure, needs far more memory than a hosted runner
-# has (see the README), so this workflow does NOT run it: `lake comparator`
-# offers no option to skip it, so on the disposable runner the toolchain's
-# `leanchecker` is replaced by a stub that only prints a notice
-# (LEAN_KERNEL_REPLAY below). `lake comparator` then still prints "Lean
-# default kernel accepts the solution", although no Lean-kernel replay ran, so
-# when LEAN_KERNEL_REPLAY is "false" the comparator step rewrites exactly that
-# line, in the console output and in the uploaded logs, to "Lean default
-# kernel: NOT RUN in CI (stubbed; see README)". No other line is changed (a
-# "rejects" line, for instance, is kept as is), and the pass criteria are
-# unchanged: "Your solution is okay!" and, with NANODA_REPLAY, "nanoda kernel
-# accepts the solution". The statement match and the axiom check run
-# before any kernel and are unaffected. Whether the nanoda replay runs is set
-# by NANODA_REPLAY; when it is "false" a CI copy of each configuration without
-# `external_kernels` is used. Measured locally: nanoda peaks at about 2 GB, so
-# it runs in CI; the exporter (leanexport) peaks at about 9 GB, which a public
-# hosted runner (16 GB) accommodates; the Lean-kernel replay needs well over
-# 64 GB (about 128 GB of RAM recommended). The README records the measurement
-# and says how to run the full replay in both kernels.
+# The 22 per-theorem runs already take about four hours with nanoda on GitHub.
+# Adding Lean replay to all 22 would exceed the 360-minute job limit. Comparator
+# has no skip flag, so that job uses a stub on its disposable runner and
+# relabels the Lean acceptance line as "Lean default kernel: NOT RUN in CI
+# (stubbed; see README)". NANODA_REPLAY controls nanoda in that job. When it
+# is "false", the job omits `external_kernels` from its temporary configs.
 #
-# WARNING. The step "Disable the Lean-kernel replay" renames the toolchain's
-# `leanchecker` and installs a stub in its place. It must NEVER run on a
-# machine with a shared toolchain (for example a self-hosted runner or a
+# The Palomar job uses the original leanchecker. In the local root run, Lean
+# replay took 812 s and peaked at 2.8 GB RSS. The solution export peaked at
+# about 10 GB RSS, and the full comparator run took about 25 minutes.
+#
+# WARNING. The per-theorem job's "Disable the Lean-kernel replay" step renames
+# the toolchain's `leanchecker` and installs a stub in its place. It must NEVER
+# run on a machine with a shared toolchain (for example a self-hosted runner or a
 # developer machine whose ~/.elan is used by other projects): it would silently
 # disable Lean-kernel checking there. The step therefore runs only when
 # LEAN_KERNEL_REPLAY is not "true" AND the runner is GitHub-hosted
@@ -39,8 +28,8 @@ name: Comparator
 # without touching the toolchain.
 #
 # Memory and disk. A hosted runner for a private repository has only about
-# 7 GB of memory, less than the exporter's peak, so on hosted runners the job
-# adds an 8 GB swapfile (step "Add swap space") right after freeing disk space.
+# 7 GB of memory, less than the exporter's peak, so on hosted runners both jobs
+# add an 8 GB swapfile (step "Add swap space") right after freeing disk space.
 # The swapfile lives on the workspace file system, so the disk step requires
 # 28 GiB free before it is created: 8 GiB for the swapfile and the 20 GiB that
 # the build and the exports need. The swap step checks the 20 GiB again after
@@ -53,10 +42,11 @@ name: Comparator
 # Time limits and the build cache. The job limit is 360 minutes. The library
 # build stops at a deadline 320 minutes after the job starts (BUILD_DEADLINE,
 # set by the first step, enforced with `timeout`) and also has a step-level
-# `timeout-minutes: 320` as a backstop; the comparator step has its own
-# step-level `timeout-minutes: 320`. A build that reaches the deadline fails
-# its step instead of having the whole job cancelled, so the save step, which
-# runs right after it with `if: always()`, still uploads the partial build.
+# `timeout-minutes: 320` as a backstop. The per-theorem comparator step has a
+# 320-minute timeout, and the Palomar comparator step has a 120-minute timeout.
+# A build that reaches the deadline fails its step instead of having the
+# whole job cancelled. The following save step uses `if: always()` to upload
+# the partial build.
 # Every run saves under a key unique to the run (`...-<sha>-<run id>-<attempt>`),
 # so a rerun of the same commit never finds its key already taken, and
 # restores fall back to the newest cache with the same toolchain and manifest.
@@ -76,10 +66,6 @@ name: Comparator
 permissions:
   contents: read
 
-env:
-  LEAN_KERNEL_REPLAY: "false"
-  NANODA_REPLAY: "true"
-
 concurrency:
   group: comparator-${{ github.ref }}
   cancel-in-progress: false
@@ -89,15 +75,20 @@ jobs:
     name: Comparator (statement match and axioms)
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    env:
+      LEAN_KERNEL_REPLAY: "false"
+      NANODA_REPLAY: "true"
     defaults:
       run:
         shell: bash
     steps:
       # Deadline of the library build (see the header).
-      - name: Set the build deadline
+      - &build-deadline
+        name: Set the build deadline
         run: echo "BUILD_DEADLINE=$(( $(date +%s) + 320 * 60 ))" >> "$GITHUB_ENV"
 
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
@@ -106,7 +97,8 @@ jobs:
       # kernel need much more disk than a hosted runner has free by default.
       # Required: 20 GiB for the build and the exports, plus 8 GiB on hosted
       # runners for the swapfile of the next step (see the header).
-      - name: Free runner disk space
+      - &free-disk
+        name: Free runner disk space
         run: |
           set -Eeuo pipefail
           required_kib=20971520                      # 20 GiB
@@ -121,9 +113,10 @@ jobs:
           echo "available: ${available_kib} KiB, required: ${required_kib} KiB"
           test "$available_kib" -ge "$required_kib"
 
-      # The exporter peaks at about 9 GB of memory; a private repository's
+      # The exporter peaks at about 10 GB of memory; a private repository's
       # hosted runner has about 7 GB. Add an 8 GB swapfile on hosted runners.
-      - name: Add swap space
+      - &add-swap
+        name: Add swap space
         run: |
           set -Eeuo pipefail
           if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
@@ -146,7 +139,8 @@ jobs:
       # instead of being rebuilt. The action's own GitHub cache of .lake is off:
       # the build artifacts are cached by the restore and save steps below, and
       # caching .lake twice would only duplicate them.
-      - name: Set up Lean and Mathlib cache
+      - &lean-setup
+        name: Set up Lean and Mathlib cache
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
         with:
           build: false
@@ -173,7 +167,8 @@ jobs:
       # the cache can be saved. Comparator rebuilds and exports the challenge
       # and the solution itself, inside its sandbox. `timeout` stops the build
       # at the deadline (exit status 124).
-      - name: Build the library
+      - &build-library
+        name: Build the library
         timeout-minutes: 320
         run: |
           set -uo pipefail
@@ -200,7 +195,8 @@ jobs:
             .lake/packages/TauCeti/.lake/build
           key: lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Install bubblewrap for lake comparator's sandbox
+      - &install-bubblewrap
+        name: Install bubblewrap for lake comparator's sandbox
         run: |
           sudo apt-get update -qq >/dev/null
           sudo apt-get install -y -qq bubblewrap >/dev/null
@@ -288,3 +284,66 @@ jobs:
         with:
           name: comparator-logs
           path: ${{ runner.temp }}/comparator-logs/*.log
+
+  palomar-root:
+    name: Palomar root comparator (statement match, axioms, Lean kernel replay)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - *build-deadline
+      - *checkout
+      - *free-disk
+      - *add-swap
+      - *lean-setup
+
+      # Use a separate save key for the parallel job and fall back to the
+      # compatible library artifacts from the per-theorem and build jobs.
+      - name: Restore project and dependency build artifacts
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-palomar-root-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            lake-palomar-root-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-
+            lake-palomar-root-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            lake-cmp-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            lake-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - *build-library
+
+      - name: Save project and dependency build artifacts
+        if: always()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lake-palomar-root-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - *install-bubblewrap
+
+      # The wrapper runs `lake comparator --config` on a temporary copy of
+      # the root comparator.json with the toolchain's external kernels.
+      - name: Run the Palomar root comparator
+        timeout-minutes: 120
+        run: |
+          set -Eeuo pipefail
+          log="$RUNNER_TEMP/palomar-root-comparator.log"
+          ./scripts/palomar-comparator.sh 2>&1 | tee "$log"
+          if ! grep -Fxq "Your solution is okay!" "$log" ||
+             ! grep -Fxq "Lean default kernel accepts the solution" "$log"; then
+            echo "::error::Palomar comparator log is missing solution acceptance or Lean kernel acceptance."
+            exit 1
+          fi
+
+      - name: Upload the Palomar root comparator log
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: palomar-root-comparator-log
+          path: ${{ runner.temp }}/palomar-root-comparator.log

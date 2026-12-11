@@ -1148,29 +1148,15 @@ done
 (`lake env` puts the toolchain's `nanoda_bin` on `PATH`). Each run ends with
 `Your solution is okay!` on success.
 
-**Resources.** Export size and replay time depend on the proof's dependency closure. In the
-initial runs below, the exporter needed about 9 GB of memory and the exports about 2 GB of disk.
-Nanoda used up to about 2 GB of memory and took a few minutes. For a replay of the larger proofs
-with `leanchecker`, a machine with about 128 GB of RAM is recommended. Run the configurations
-one at a time.
-
-**Initial results (2026-11-27).** Run locally as above, one configuration at a time, for
-`EkCusp`, `EkDiffusive` and `PenalizedExists`. The statement match and the axiom check passed and nanoda accepted the solution
-(nanoda took about 2.5 minutes for `EkCusp` and `EkDiffusive` and about 1.5 minutes for
-`PenalizedExists`; the exporter peaked at about 9 GB and nanoda at about 2 GB). Nanoda is an
-independent kernel; `leanchecker` re-checks the proofs with Lean's own kernel. A full replay with
-`leanchecker` was not completed. `leanchecker --fresh GeometricKineticEK.Frozen.Thm.penalized_exists`,
-for the smallest of the three theorems, was run on a 62 GB machine with a 128 GB swap file and a
-30 GB RAM cap: it reached a peak of 66 GB (RAM plus swap) and was still growing when, after
-4 h 37 min (1 h 42 min of CPU time), the system's memory-pressure daemon (systemd-oomd) stopped
-it. That is not a verification result. A full `leanchecker` replay therefore needs well over 64 GB
-of memory; a machine with about 128 GB of RAM is recommended. The independent nanoda kernel
-accepted those three theorems locally and in CI. See also the CI section.
+**Initial results (2026-11-27).** The statement and axiom checks passed locally for
+`EkCusp`, `EkDiffusive` and `PenalizedExists`. Nanoda accepted the first two in about
+2.5 minutes each and the third in about 1.5 minutes. The exporter peaked at about
+9 GB of memory, the exports used about 2 GB of disk, and nanoda peaked at about 2 GB of memory.
 
 **Release verification.** Nanoda accepted all 22 comparator configurations on the earlier
-preparation tree. Native `leanchecker` replay completed for `DefectOfPowers`,
-`DefectOfPowersExponentIff`, `MorseDoubleWellGlobal`, `QuadraticSaddleDet` and
-`ValueBoundNotSufficient`. The host memory guard stopped the other 17 native replays
+preparation tree before the kernel-performance fixes. Native `leanchecker` replay completed
+for `DefectOfPowers`, `DefectOfPowersExponentIff`, `MorseDoubleWellGlobal`,
+`QuadraticSaddleDet` and `ValueBoundNotSufficient`. The host memory guard stopped the other 17 native replays
 after nanoda accepted them. On the exact proposed tree submitted for release review, the rebuilt
 exports passed statement identity, dependency closure and permitted-axiom checks for all 22
 configurations.
@@ -1182,14 +1168,16 @@ axiom check for the 22 theorems and checks the metadata: the frozen files match 
 `formalization/declarations.json`, every library file is a Lean module, no file outside the
 challenges contains `sorry` or declares an axiom, each challenge states its theorem byte for byte
 as in its anchor, and the statements quoted above are verbatim.
-[`comparator.yml`](.github/workflows/comparator.yml) runs all 22 comparator checks: the
-statement match, the axiom check and the nanoda replay. It does not run the replay in Lean's own
-kernel, which needs more memory than a hosted runner has. A hosted runner for a private repository
-has only about 7 GB of memory, less than the exporter needs, so on hosted runners the workflow
-first adds an 8 GB swapfile; `build.yml` does the same, because two modules elaborate at once on
-such a runner. A first run on an empty cache may not finish within the job limit. Its build then
-stops at a deadline and its partial build is still saved to the cache, so the next run resumes
-from it.
+`comparator.yml` runs two jobs in parallel. The per-theorem job runs the statement match,
+axiom check and nanoda replay for all 22 configurations. These runs already take about
+four hours on GitHub, so the job skips Lean's own replay to fit the 360-minute limit.
+The Palomar root job uses the original `leanchecker` and requires both solution and Lean
+kernel acceptance in its uploaded log. [Comparator workflow](.github/workflows/comparator.yml)
+
+A hosted runner for a private repository has about 7 GB of memory, less than the exporter
+needs, so both jobs add an 8 GB swapfile. The build workflow adds the same swap space for
+concurrent module elaboration. If a build reaches its deadline, CI saves the partial build
+to the cache so the next run can resume.
 
 ## Repository layout
 
@@ -1216,8 +1204,11 @@ Comparator dependencies available, run the root check with:
 ./scripts/palomar-comparator.sh
 ```
 
-This performs the local Comparator check for the two configured theorem names. It does
-not submit the repository to Palomar.
+The script runs the local Comparator check for the two configured theorems with the bundled
+con-ron, nanoda and Lean kernels. In a local unsandboxed run, Lean's kernel accepted the
+solution in 812 s at 2.8 GB peak RSS. Con-ron took about 161 s at 4.7 GB peak RSS, and
+nanoda took about 164 s at 2.1 GB peak RSS. The solution export peaked at about 10 GB RSS,
+and the full run took about 25 minutes.
 
 ## License and citation
 
