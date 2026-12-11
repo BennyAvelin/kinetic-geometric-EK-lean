@@ -8,7 +8,7 @@ module
 public import GeometricKineticEK.Helper.Regularity.KrEqFubiniInv
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
-import TauCeti.MeasureTheory.Group.Convolution.Pointwise
+import GeometricKineticEK.Helper.Vendor.TauCetiLpKernel
 import TauCeti.MeasureTheory.Group.Convolution.ApproximateIdentity
 import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
 
@@ -600,7 +600,7 @@ theorem approximateIdentityL2 {d : ℕ}
           ℝ × GKEK.Phase d → ℝ) =ᵐ[volume]
         fun z => ∫ y, probeKernel δ ρ y * H
           (GKEK.kolmogorovMul (GKEK.kolmogorovInv y) z) ∂volume := by
-    have h := (hki δ).convolutionL_toLp_ae_eq
+    have h := TauCetiLocal.convolutionL_toLp_ae_eq (hki δ)
       (hp := (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)) hH
     simpa only [k, smul_eq_mul, probeGroupInv_eq, probeGroupMul_eq] using h
   have hglobal δ :

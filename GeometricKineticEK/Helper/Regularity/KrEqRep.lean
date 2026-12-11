@@ -14,7 +14,7 @@ public import GeometricKineticEK.Helper.Regularity.KrLemRepSmoothing
 
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.MeasureTheory.Group.Convolution.ApproximateIdentity
-import TauCeti.MeasureTheory.Group.Convolution.Pointwise
+import GeometricKineticEK.Helper.Vendor.TauCetiLpKernel
 
 /-! # Retarded representation formula -/
 
@@ -461,7 +461,7 @@ private theorem krEqRepLocalApproximation {d : ℕ}
       (conv n : ℝ × GKEK.Phase d → ℝ) =ᵐ[volume]
         fun z => ∫ y, krEqRepMollifier (d := d) n y *
           H (GKEK.kolmogorovMul (GKEK.kolmogorovInv y) z) ∂volume := by
-    have h := (hρint n).convolutionL_toLp_ae_eq
+    have h := TauCetiLocal.convolutionL_toLp_ae_eq (hρint n)
       (hp := ENNReal.one_ne_top) hHmem
     simpa only [conv, Hlp, krEqRepKernelL1, krEqRepGroupInv, krEqRepGroupMul,
       smul_eq_mul] using h

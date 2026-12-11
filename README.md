@@ -1078,7 +1078,7 @@ lake exe cache get   # download prebuilt Mathlib
 lake build           # build the library (Tau Ceti and this project are built from source)
 ```
 
-The first build compiles Tau Ceti and 1,419 project modules from source. Allow several hours
+The first build compiles Tau Ceti and 1,422 project modules from source. Allow several hours
 on a laptop or a hosted runner with two cores.
 
 ### Axiom check
@@ -1173,8 +1173,7 @@ preparation tree. Native `leanchecker` replay completed for `DefectOfPowers`,
 `ValueBoundNotSufficient`. The host memory guard stopped the other 17 native replays
 after nanoda accepted them. On the exact proposed tree submitted for release review, the rebuilt
 exports passed statement identity, dependency closure and permitted-axiom checks for all 22
-configurations. Those checks used the same Lean sources and comparator configurations as
-this documentation revision.
+configurations.
 
 ### Continuous integration
 
@@ -1233,4 +1232,6 @@ If you use this formalization, please cite it together with the paper. [`CITATIO
 
 The dependencies [Mathlib](https://github.com/leanprover-community/mathlib4) and
 [Tau Ceti](https://github.com/TauCetiProject/TauCeti) are licensed under the Apache License 2.0.
-They are not redistributed in this repository: Lake fetches them at the pinned commits.
+Lake fetches both dependencies at the pinned commits. This repository includes three modules of
+[adapted Tau Ceti proofs](GeometricKineticEK/Helper/Vendor/TauCetiLpKernel.lean) for kernel replay,
+with upstream attribution in the file headers.

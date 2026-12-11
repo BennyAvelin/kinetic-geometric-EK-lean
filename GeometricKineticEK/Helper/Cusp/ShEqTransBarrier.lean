@@ -622,6 +622,18 @@ theorem cuspTransverseBarrierFaceBounds {d : ℕ}
     mul_nonneg (div_nonneg hC.le (by linarith)) hint
   linarith
 
+private theorem cuspTransverseGenerator_congr {N : ℕ} (γ ε : ℝ)
+    (W : EuclideanSpace ℝ (Fin N) → ℝ)
+    (R : ℝ → EuclideanSpace ℝ (Fin N) → ℝ)
+    (φ ψ : ℝ → ℝ → EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) → ℝ)
+    (s e : ℝ) (y v : EuclideanSpace ℝ (Fin N))
+    (h : ∀ y' v', φ s e y' v' = ψ s e y' v') :
+    cuspTransverseGenerator γ ε W R φ s e y v =
+      cuspTransverseGenerator γ ε W R ψ s e y v := by
+  have hy : (fun y' => φ s e y' v) = (fun y' => ψ s e y' v) := funext (fun y' => h y' v)
+  have hv : (fun v' => φ s e y v') = (fun v' => ψ s e y v') := funext (h y)
+  simp only [cuspTransverseGenerator, hy, hv]
+
 /-- The full transverse supersolution barrier of equation (sh:eq:trans-barrier). -/
 theorem cuspTransverseBarrierSuperSolution {d : ℕ}
     (hd : Module.finrank ℝ (Pos d) = (d - 1) + 1) (U : Pos d → ℝ)
@@ -1446,13 +1458,11 @@ theorem cuspTransverseBarrierSuperSolution {d : ℕ}
     have htrans :
         cuspTransverseGenerator γ ε W R φ s (p₁ ^ 2 / 2 - geo.unstable s) y v ≤
           a s * (Cγ * (force.positive.controls.J s ^ 2 + ε)) := by
-      have hscaled :
-          cuspTransverseGenerator γ ε W R φ s (p₁ ^ 2 / 2 - geo.unstable s) y v =
-            a s * cuspTransverseGenerator γ ε W R
-              (fun _ _ y' v' => W y' + ‖v'‖ ^ 2 / 2)
-              s (p₁ ^ 2 / 2 - geo.unstable s) y v := by
-        exact cuspBarrierTransverseGenerator_scaledEnergy γ ε (a s) (b s) W R
-          s (p₁ ^ 2 / 2 - geo.unstable s) y v
+      let e := p₁ ^ 2 / 2 - geo.unstable s
+      let ψ := fun (_ _ : ℝ) (y' v' : E) => a s * (W y' + ‖v'‖ ^ 2 / 2) + b s
+      have hprofile : ∀ y' v', φ s e y' v' = ψ s e y' v' := fun _ _ => rfl
+      have hscaled := (cuspTransverseGenerator_congr γ ε W R φ ψ s e y v hprofile).trans
+        (cuspBarrierTransverseGenerator_scaledEnergy γ ε (a s) (b s) W R s e y v)
       rw [hscaled]
       exact mul_le_mul_of_nonneg_left henergyBound
         (div_nonneg (by norm_num) (le_of_lt (hDpos s)))
