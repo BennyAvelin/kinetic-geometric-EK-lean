@@ -1,8 +1,8 @@
 # Default values of the frozen definitions
 
-> **Manuscript locations.** Any line references in this document refer to the 2026-11-17
-> pinned manuscript snapshot (commit `93bf053`). The latest snapshot and label-to-line
-> mapping are recorded in [`manuscript/SOURCE.md`](../manuscript/SOURCE.md).
+> **Manuscript locations.** References in this document use the shipped
+> [manuscript](../manuscript/manuscript.tex). The mapping for line numbers in Lean
+> docstrings is in [`manuscript/SOURCE.md`](../manuscript/SOURCE.md).
 
 ## Why Lean definitions have default values
 

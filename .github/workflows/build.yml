@@ -137,23 +137,17 @@ jobs:
           def imports(src):
               return re.findall(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", code(src), re.M)
 
-          # 1. Frozen files match their SHA-256 in formalization/declarations.json.
+          # 1. Frozen files and their sources match the manifest's SHA-256 digests.
           manifest = json.loads((root / "formalization/declarations.json").read_text(encoding="utf-8"))
           decls = manifest["declarations"]
           if len({d["export"] for d in decls}) != len(decls):
               errors.append("duplicate frozen export")
-          # Source paths in the manifest refer to the layout at the audit pin.
-          # The reader-facing manuscript has since been updated.
-          pinned_sources = {
-              "manuscript/manuscript.tex": "manuscript/pinned/manuscript-93bf053.tex",
-          }
           source_hashes = {}
           for d in decls:
               source = d["source"]
               if source["file"] not in source_hashes:
-                  pinned_path = pinned_sources.get(source["file"], source["file"])
                   source_hashes[source["file"]] = hashlib.sha256(
-                      (root / pinned_path).read_bytes()).hexdigest()
+                      (root / source["file"]).read_bytes()).hexdigest()
               if source_hashes[source["file"]] != source["sha256"]:
                   errors.append(f"source hash mismatch: {d['export']}")
               p = root / d["path"]

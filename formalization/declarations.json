@@ -24,7 +24,7 @@
       "declaration_sha256": "35250e755e84ffff4d583a343a4e78d256b44b6e2b3aefc60d4472dae6612b8e",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -40,7 +40,7 @@
       "declaration_sha256": "ba0b83ddeb2a22f0f1f97c2a6d03d00b136d74599331255f348a7f6de24a806f",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -58,7 +58,7 @@
       "declaration_sha256": "b50d05b04ec7ad11c1b7025cdb64a1409f2b9b7fa38de884bfc06d45ff8937c5",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -77,7 +77,7 @@
       "declaration_sha256": "e5aeb93cabed4339fc492dfe9f5df5f9e323ec46f04b4621a0223e40bf9ece2b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -96,7 +96,7 @@
       "declaration_sha256": "c27da156c008b6ba7005764e490d3c2785bac9857203395d7db87b137d12f0f1",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -115,7 +115,7 @@
       "declaration_sha256": "ca385019b70fddde51bb98a0292595cfc26b7688fc8ca95a67bdd541a277492a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "carrier",
         "line": null
       },
@@ -131,7 +131,7 @@
       "declaration_sha256": "d149f60344d142f79e38fa454e0dd11e72feab503941d31e9b3e9f1e9fa5fbab",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:gibbs",
         "line": 114
       },
@@ -152,7 +152,7 @@
       "declaration_sha256": "bb26ab1a75dbc22b4410600a2351b13d1bdb1dcf28c134975e8b2b566d1defce",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:gibbs",
         "line": 114
       },
@@ -172,7 +172,7 @@
       "declaration_sha256": "57f24c5ef921c94755afa58c359badc84acb195cedbb28a2e09b99a34329a7b0",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:confinement",
         "line": 107
       },
@@ -190,7 +190,7 @@
       "declaration_sha256": "6df11935310b2ae54139bb7457f088e19f1cfbc376989f3e1abffc9be2602fa1",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:adjoint",
         "line": 126
       },
@@ -212,7 +212,7 @@
       "declaration_sha256": "8e9c825e9ab687d90fa588fd0939271b9c02ebe162261902d57ed596285f1f43",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:adjoint",
         "line": 126
       },
@@ -234,7 +234,7 @@
       "declaration_sha256": "6cae0f2011209e47f27aace27124a670ce8871261df203ce460e3bc924b50826",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:adjoint",
         "line": 126
       },
@@ -255,9 +255,9 @@
       "declaration_sha256": "473d21ce789ac3bdd9430e72fe07f1fe08f48833b2b36dc61dc700c8144f1150",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ca:eq:kinetic-cauchy-weak",
-        "line": 3155
+        "line": 3163
       },
       "depends_on": [
         "GKEK.Phase"
@@ -273,7 +273,7 @@
       "declaration_sha256": "0ac5bb07b3c8943a7e03b9ad1071a26f4b9c70577848fe5d28a6171e6a4df612",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:adjoint",
         "line": 126
       },
@@ -297,9 +297,9 @@
       "declaration_sha256": "8c2bad4852d167222d6199a62a9b2687087044838732a76e5ba36a48e94fb795",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ca:eq:kinetic-cauchy-weak",
-        "line": 3155
+        "line": 3163
       },
       "depends_on": [
         "GKEK.Phase"
@@ -324,7 +324,7 @@
       "declaration_sha256": "bc379fc769096d5e1acc6c44cdd9814122dfe8ef37b15b4358a86cd134bec93b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-killed-evolution; ca:lem:pde-kinetic-evolution; ca:eq:kinetic-cauchy-weak",
         "line": 148
       },
@@ -348,7 +348,7 @@
       "declaration_sha256": "861e5f93bb842d1c9923a4901d158ff5001f159cd431c14d3e760ba95ead8223",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-t-selection",
         "line": 153
       },
@@ -367,7 +367,7 @@
       "declaration_sha256": "c0872e9a18b3e7169de2a62068091393d16086ab56e137a9b680ae0b51c8cdb2",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:communication-height",
         "line": 130
       },
@@ -387,7 +387,7 @@
       "declaration_sha256": "18bc6a432dc23e74363820f268811c48991bdc90543e6c668e50d5155c49ecd4",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:communication-height (K_a(lambda))",
         "line": 134
       },
@@ -407,7 +407,7 @@
       "declaration_sha256": "4e22f59eeb1e5909dc990c7c0e4deef4e7e984a1b9a25784f9c895c49e317297",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:terminals",
         "line": 138
       },
@@ -428,7 +428,7 @@
       "declaration_sha256": "c0f9c46f73df1ef724c914642f5692b24311c33be842ff394e3a0a2543106492",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:terminals",
         "line": 138
       },
@@ -450,7 +450,7 @@
       "declaration_sha256": "b4d7c0d80411fbaedc33019ec7706c6742c78f75575765094bf09b11b63e32c8",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:communication-height (level lambda)",
         "line": 134
       },
@@ -471,9 +471,9 @@
       "declaration_sha256": "47d061432af246b783414314e47d20c87f70894cb263b16dc4797d7c7cb6b916",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-cusp-time; eq:ek-diffusive-time",
-        "line": 395
+        "line": 396
       },
       "depends_on": [
         "GKEK.Pos"
@@ -489,9 +489,9 @@
       "declaration_sha256": "b2b951552faf5cc5321e5cab61a815a0d23672e87a0682a954b0e304f126de9b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "def:ek-geometry",
-        "line": 1799
+        "line": 2003
       },
       "depends_on": [
         "GKEK.Chart"
@@ -507,9 +507,9 @@
       "declaration_sha256": "fc118bc46194ecaf3f827c75d24b36a6d7a3cd0fd1cf031bf7668f40d586b07e",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:def:cuts (i)",
-        "line": 1297
+        "line": 1501
       },
       "depends_on": [
         "GKEK.Chart"
@@ -525,9 +525,9 @@
       "declaration_sha256": "0622a1b12186f9f0bd0cccd392a263cabd2aba376477f31caf964a4b3951894a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:def:cuts",
-        "line": 1297
+        "line": 1501
       },
       "depends_on": [
         "GKEK.Pos",
@@ -545,9 +545,9 @@
       "declaration_sha256": "1b7280f77c343e711d99f7aaba50ce8d61a02eac6d365afc551577439b967464",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:def:cuts",
-        "line": 1297
+        "line": 1501
       },
       "depends_on": [
         "GKEK.Pos",
@@ -566,9 +566,9 @@
       "declaration_sha256": "c48ef7927106dc2611daa697f98c09220bc65cd5fc275038ed3efce54c3d58d5",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:eq:geometric-capacity",
-        "line": 371
+        "line": 372
       },
       "depends_on": [
         "GKEK.Pos",
@@ -586,9 +586,9 @@
       "declaration_sha256": "e679aaa83a68ff172548e8a2d92567bb36b3e0c8289b7eecc06b710615d17594",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:ass:geometry; sh:ass:separation; sh:ass:force",
-        "line": 262
+        "line": 263
       },
       "depends_on": [
         "GKEK.Pos",
@@ -606,9 +606,9 @@
       "declaration_sha256": "92d7e66fb68b097e7b1c459790ff34192f3e0739415647d04304a6878f08152c",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "def:ek-geometry (eq:ek-distance)",
-        "line": 1799
+        "line": 2003
       },
       "depends_on": [
         "GKEK.Pos",
@@ -627,9 +627,9 @@
       "declaration_sha256": "32ea29838b18c1b1a394aec9ec0427dc413faf67a8bca7d25257e3b6f4e31c9b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "def:ek-geometry",
-        "line": 1799
+        "line": 2003
       },
       "depends_on": [
         "GKEK.Phase",
@@ -646,9 +646,9 @@
       "declaration_sha256": "0d71254bfd7512a94adc101459199a3182f2bb44cc436cc52bf000a79a49dc70",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "def:ek-geometry (eq:ek-cut)",
-        "line": 1799
+        "line": 2003
       },
       "depends_on": [
         "GKEK.Pos",
@@ -668,9 +668,9 @@
       "declaration_sha256": "c4a918f5c04d0ad1f369f15ace191c21a79643bf2a813049bb0f73a185df551a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-matrices",
-        "line": 302
+        "line": 303
       },
       "depends_on": [
         "GKEK.Phase",
@@ -689,9 +689,9 @@
       "declaration_sha256": "a2320cd647125d93cb548c2994a7a3d39806e17ad3bcb630feb3758bdae8d199",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-chart; ass:ek-profiles; eq:ek-neck; eq:ek-side-sets; ass:ek-global; ass:ek-defect",
-        "line": 309
+        "line": 310
       },
       "depends_on": [
         "GKEK.Pos",
@@ -713,9 +713,9 @@
       "declaration_sha256": "455cf5eb9facc494d436211357c2509ca9942c50f5c28637765b213d80a20333",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:geometric-capacity",
-        "line": 383
+        "line": 384
       },
       "depends_on": [
         "GKEK.Pos",
@@ -735,9 +735,9 @@
       "declaration_sha256": "35d11a8b967badc7bf1366af55d07771f62100996d666d25db9d5a1dd61447c3",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "thm:ek-cusp",
-        "line": 392
+        "line": 393
       },
       "depends_on": [
         "GKEK.Pos",
@@ -785,9 +785,9 @@
       "declaration_sha256": "3e1f4150f2785cfc650bc8c1f3aaf835c00c3b5d58bb10a3c29b6a2acbb94f00",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ca:lem:pde-kinetic-evolution (existence)",
-        "line": 3179
+        "line": 3187
       },
       "depends_on": [
         "GKEK.Pos",
@@ -827,9 +827,9 @@
       "declaration_sha256": "c40c738fe8174fc5ff0b5daafd97150262edb3f60be65bdca394d2b445570e11",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "thm:ek-diffusive",
-        "line": 400
+        "line": 401
       },
       "depends_on": [
         "GKEK.Pos",
@@ -880,9 +880,9 @@
       "declaration_sha256": "f26177ba0567453637739b2d98f4cb9b8724206863af7cb4462d8b62a64c86af",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:quadratic-minima",
-        "line": 924
+        "line": 1129
       },
       "depends_on": [
         "GKEK.Pos"
@@ -898,9 +898,9 @@
       "declaration_sha256": "ce69da71e555fe221b2312faedae52fe65ebed3cfdb9aee4792ecbfd0cdaf98e",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power (well expansion)",
-        "line": 2490
+        "line": 2493
       },
       "depends_on": [
         "GKEK.Pos"
@@ -916,9 +916,9 @@
       "declaration_sha256": "5c0358a992ffcf05f43744e56d317094589073f2595a868ee12a89253ff4cc5a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power (kappa_a)",
-        "line": 2490
+        "line": 2493
       },
       "depends_on": []
     },
@@ -932,9 +932,9 @@
       "declaration_sha256": "a2af969efb195e0189885617d30298e2bc16ccb8cbac9449279aa9dce1144f5c",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "thm:ek-separable; sh:ass:geometry; sh:ass:separation; sh:ass:sharp",
-        "line": 2461
+        "line": 2464
       },
       "depends_on": [
         "GKEK.Pos",
@@ -952,9 +952,9 @@
       "declaration_sha256": "60ab9c016dfcd8c50cfd055abdd855bf39e4df3368c95d2243aa5b9868fa7f82",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "thm:ek-separable",
-        "line": 2461
+        "line": 2464
       },
       "depends_on": [
         "GKEK.Pos",
@@ -972,9 +972,9 @@
       "declaration_sha256": "73ef72ad55be1cd64f96deaf2a20fca4df7beac37fb08609adf6de694c3a7c0b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-chart",
-        "line": 309
+        "line": 310
       },
       "depends_on": [
         "GKEK.Phase",
@@ -993,9 +993,9 @@
       "declaration_sha256": "d091834b77fc49b33acb1a807bed9c9e809d9b54b43b4ce96fddbf77ca4dc5cb",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ass:ek-profiles; eq:ek-neck",
-        "line": 316
+        "line": 317
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1014,9 +1014,9 @@
       "declaration_sha256": "0be7abc1bc487b7ab1021687e85df082b73828970ec53c018ff836570a051c86",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ass:ek-global",
-        "line": 349
+        "line": 350
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1036,9 +1036,9 @@
       "declaration_sha256": "c36f8e3b246a4c7d8453300976180bd7a55570859a28f70cc69d56b8f469002c",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "ass:ek-defect",
-        "line": 357
+        "line": 358
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1057,9 +1057,9 @@
       "declaration_sha256": "3f2639cc81bf23cb225ef4806fb7cd9dce821530f957ed59c00f5074965ccdec",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-neck",
-        "line": 335
+        "line": 336
       },
       "depends_on": [
         "GKEK.Phase",
@@ -1076,7 +1076,7 @@
       "declaration_sha256": "073dd1d2d871a33bb5549cecc214f5406c6702891197513b6f6936188ea3d34c",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:terminals (diffusive placement)",
         "line": 138
       },
@@ -1098,9 +1098,9 @@
       "declaration_sha256": "1c1d34340d5dffd28c8125435d46a65fc0f5ca4e766f11ac168930897e1f7156",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-rate",
-        "line": 2676
+        "line": 2679
       },
       "depends_on": []
     },
@@ -1114,9 +1114,9 @@
       "declaration_sha256": "1faac33faaf2cd3eb4c81404b20fe7968e54f9edce789bfc40e0cf2baf743503",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-rate",
-        "line": 2676
+        "line": 2679
       },
       "depends_on": [
         "GKEK.qsRate"
@@ -1132,9 +1132,9 @@
       "declaration_sha256": "2288f73d342c79984f7bc7621274c8a1c26d0788d9af19c70bcbf1848b510a51",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "subsec:ek-quadratic (chart normal)",
-        "line": 2676
+        "line": 2679
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1153,9 +1153,9 @@
       "declaration_sha256": "3fa6d1abf94c65c1c86f5b70be55304e21c058396dd3436044f8f5534ad3c058",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-rate",
-        "line": 2676
+        "line": 2679
       },
       "depends_on": [
         "GKEK.qsTilt"
@@ -1171,9 +1171,9 @@
       "declaration_sha256": "6c470e7b2dac1918782502b9ccae43c41c3e3b1a3ccdd92d048001f7ab09f0a6",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-profiles",
-        "line": 2683
+        "line": 2686
       },
       "depends_on": [
         "GKEK.Phase",
@@ -1191,9 +1191,9 @@
       "declaration_sha256": "129149f8e0ed7fdb8a64874b08a12de576b77b27201d6a3282a3ac9737585e1b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-profiles",
-        "line": 2683
+        "line": 2686
       },
       "depends_on": [
         "GKEK.Phase",
@@ -1211,9 +1211,9 @@
       "declaration_sha256": "e1124366367fd2852cf9c3239bc65758d642613d796c83cfbf6779040dc2e255",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "subsec:ek-quadratic",
-        "line": 2665
+        "line": 2668
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1229,9 +1229,9 @@
       "declaration_sha256": "acda78636dc51adf24c35063c5872190c1e7839e0e84ea363ab152f0c55cdcdb",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic-expansion",
-        "line": 2670
+        "line": 2673
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1247,9 +1247,9 @@
       "declaration_sha256": "49556238d6271aecb9cc55e200b413e5d5c1a3f1b774da1ddab31ea3473ad9c8",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-morse (Hessian matrix)",
-        "line": 2794
+        "line": 2797
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1265,9 +1265,9 @@
       "declaration_sha256": "5eb6d9b4a090330774243d22fcb8a0ad7bf325dc4d7464a282b94467d4cbba96",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": []
     },
@@ -1281,9 +1281,9 @@
       "declaration_sha256": "1379aa8c9f598b722b1d04ae52df29390699f72029fba968eb96f44ed7445bb6",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1302,9 +1302,9 @@
       "declaration_sha256": "d21db6a6286e5e70cacb9fa3668d0d4e803be5f4d738688c34799d77c4429b5a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1323,9 +1323,9 @@
       "declaration_sha256": "9093f544237fa8bd4d8e34db5d8392057d1604c5a2f4e8875a03a648ea52494b",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "thm:ek-separable",
-        "line": 2461
+        "line": 2464
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1360,9 +1360,9 @@
       "declaration_sha256": "5cd86f79217790d9d6bd29a125be116402be30d794cdce6d083c92b14e6ba83d",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:cor:cusp-time",
-        "line": 2527
+        "line": 2530
       },
       "depends_on": []
     },
@@ -1376,9 +1376,9 @@
       "declaration_sha256": "752d8aca39ed840f90d3b1d396d1ceec65e51a954025692d4742ec5371c23455",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:cor:cusp-time",
-        "line": 2527
+        "line": 2530
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1416,9 +1416,9 @@
       "declaration_sha256": "cd02a0f883ea6441d1f21918580df9140e1d247ff6e221a30a75e28c140245c0",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:examples (1-D example)",
-        "line": 2584
+        "line": 2587
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1434,9 +1434,9 @@
       "declaration_sha256": "6e961dec30626144a6a99b8ac9c748a85ba4ac5fb3d07456b5f019ec225bd697",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:examples (1-D example (|q|-1)^2)",
-        "line": 2584
+        "line": 2587
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1473,9 +1473,9 @@
       "declaration_sha256": "93e655dae848e98a8a5f8cf75dcbb550e3678e1b55b18ba0c93788f7bcd287a3",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "lem:ek-defect-powers",
-        "line": 2596
+        "line": 2599
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1505,9 +1505,9 @@
       "declaration_sha256": "d83e6e2a4d6b1900bb0524ec110071f1a915eaa50df30eff7a39714f96e3248a",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "remark after lem:ek-defect-powers",
-        "line": 2642
+        "line": 2645
       },
       "depends_on": [],
       "provider": {
@@ -1528,9 +1528,9 @@
       "declaration_sha256": "f7d84aac8a627b8c1953834ad875a347f0af06613a09bd134c96e37638665214",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sec:ek-examples (value-bound counterexample)",
-        "line": 2649
+        "line": 2652
       },
       "depends_on": []
     },
@@ -1544,9 +1544,9 @@
       "declaration_sha256": "93c6e2c2045534af3415516f0cb343ce53bcf4c5d1b7536de8593347ad495024",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sec:ek-examples (value-bound counterexample)",
-        "line": 2649
+        "line": 2652
       },
       "depends_on": [
         "GKEK.oscRemainder"
@@ -1571,9 +1571,9 @@
       "declaration_sha256": "c22b6185044722d030c5b704b788a7b428353af374a24e53178d946f80cc5830",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "prop:ek-quadratic (eq:ek-quadratic-determinant)",
-        "line": 2692
+        "line": 2695
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1604,9 +1604,9 @@
       "declaration_sha256": "dd4d3c04a82ff6598f29c1305b7fba03d79d9cda3bc85f58290f543c8e89062d",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "prop:ek-quadratic",
-        "line": 2690
+        "line": 2693
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1656,9 +1656,9 @@
       "declaration_sha256": "c1f90853e17dbf14397c16c5720927bb905676174f6f810051ffcecddd5e8306",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "lem:ek-morse-global (hypotheses)",
-        "line": 2750
+        "line": 2753
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1680,9 +1680,9 @@
       "declaration_sha256": "f8f8e1403c4d92a4beb447982e5007abd3fd5155949d8b86c5a8d8088d5044dd",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "lem:ek-morse-global",
-        "line": 2750
+        "line": 2753
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1721,9 +1721,9 @@
       "declaration_sha256": "a544e55cb072e4588aeff2e3c7e35fd8705cfed9e9217e8374a4b202ac83b239",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-morse",
-        "line": 2794
+        "line": 2797
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1761,9 +1761,9 @@
       "declaration_sha256": "56e63d539cb72287d03ef09831e3598b9b2f3990692b234500588d9d57751819",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1780,9 +1780,9 @@
       "declaration_sha256": "f5be4d1b8f0e28a50a2ee1f321ca40d61760250f1cac50b32150ab952a13cf89",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1805,9 +1805,9 @@
       "declaration_sha256": "3e8256f07ade101d7eb9e68d97079205b6e1716e5b500ddd74e2b5e50057156f",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "sh:subsec:flat-power (Z_tr)",
-        "line": 2810
+        "line": 2813
       },
       "depends_on": []
     },
@@ -1821,9 +1821,9 @@
       "declaration_sha256": "7a23ae5e346b700879b81b9f4b0bea738448dd8abc800d17c964ba150fa1a5a0",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power-saddle",
-        "line": 2833
+        "line": 2836
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1866,9 +1866,9 @@
       "declaration_sha256": "17baf35cf3c50eac79273a465e32f45764cb5e618f448b89897f05a7146d2f98",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cp:cor:kinetic-quartic",
-        "line": 2873
+        "line": 2878
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1914,9 +1914,9 @@
       "declaration_sha256": "2f79229fbadd0a15c6272b3a034bf623dc53ded6a51fdddd7c0e55720859380d",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-global-corner-potential",
-        "line": 2893
+        "line": 2898
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1932,9 +1932,9 @@
       "declaration_sha256": "ec944e413e54a3dec606792067384e3c76f6f21f9cc15312981943e12594d42e",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "prop:ek-global-corner-example",
-        "line": 2898
+        "line": 2903
       },
       "depends_on": [
         "GKEK.Pos",
@@ -1975,9 +1975,9 @@
       "declaration_sha256": "0d516a0c57ba25132a4460918518e57434f4e83855a64af3a72b22ad00b07f5c",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-quadratic",
-        "line": 2474
+        "line": 2477
       },
       "depends_on": [
         "GKEK.Pos"
@@ -1993,9 +1993,9 @@
       "declaration_sha256": "d8f5c901de349d02a1908e5337eafed51acd1e85f5edbd069a3857758fe0ce1f",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "eq:ek-power",
-        "line": 2501
+        "line": 2504
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2012,9 +2012,9 @@
       "declaration_sha256": "f47e723be11ef4ddf6b23da14fbd8b2df1a21d8dff5f9d24174fb01314ce703f",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-quadratic (cusp case)",
-        "line": 2472
+        "line": 2475
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2051,9 +2051,9 @@
       "declaration_sha256": "5b4f7118825433e498ed6c1a17a9b1ecee8da6cd674fd7a23ca322e6fc7a90d8",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-quadratic (separable case)",
-        "line": 2472
+        "line": 2475
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2090,9 +2090,9 @@
       "declaration_sha256": "f311e42dbdce87b94541097187c6f0542d750dc97a434f868e8c6a7f077cc7cf",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-quadratic (diffusive case; sh:eq:quadratic-drift)",
-        "line": 2472
+        "line": 2475
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2133,9 +2133,9 @@
       "declaration_sha256": "0b10c4d01985d0c84ca06fa64fa7b5129a39576bb709d3cee7a43741602c3ac2",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power (cusp case)",
-        "line": 2490
+        "line": 2493
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2172,9 +2172,9 @@
       "declaration_sha256": "d8a3b835785181dcf3bb61d28384370db68590ef4966e4ff03775d2b1e6c5d98",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power (separable case)",
-        "line": 2490
+        "line": 2493
       },
       "depends_on": [
         "GKEK.Pos",
@@ -2211,9 +2211,9 @@
       "declaration_sha256": "33f222ed337c0a0c78c34fed1821a4c9ed471d02a7482297dd4b2847b7d56504",
       "source": {
         "file": "manuscript/manuscript.tex",
-        "sha256": "33b8b31fe385586db3d50e8622c3c765acf7355ddaa66233fc78ef61417a9fec",
+        "sha256": "ceb9334c40eabe5fbbdf5d33ba8558e67f53b7c4dc277cf9a0765c7329e6cc77",
         "labels": "cor:ek-power (diffusive case)",
-        "line": 2490
+        "line": 2493
       },
       "depends_on": [
         "GKEK.Pos",

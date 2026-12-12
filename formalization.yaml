@@ -42,10 +42,12 @@ sources:
     note: >-
       The reader PDF was compiled from the 2026-12-10 TeX and figures, sourced
       from the 2026-11-24 source commit 86d4995869f6c9e4600201dc414432f91ecf441c
-      with Marçal Font's name updated in the TeX author fields. The frozen declarations
-      use the 2026-11-17 TeX in manuscript/pinned/manuscript-93bf053.tex, from
-      93bf053467fd6ab8fd267d087c733d7a8b24f284. The two main theorem blocks
-      agree across the snapshots. See manuscript/SOURCE.md for hashes and line mappings.
+      with Marçal Font's name updated in the TeX author fields. The frozen
+      declarations were audited against the 2026-11-17 snapshot 93bf053. The
+      statements they cite are unchanged in the shipped manuscript, and the
+      two main theorem blocks are byte-identical across the snapshots. The
+      declaration manifest cites the shipped TeX. The Lean docstrings cite
+      the audit snapshot. See manuscript/SOURCE.md for hashes and line mappings.
     license: "CC-BY-4.0"
 
 status:
@@ -94,7 +96,7 @@ automation:
 fidelity:
   divergences: >-
     For these two theorems, see docs/ERRATA-AND-DEVIATIONS.md (whose line numbers
-    refer to the pinned 2026-11-17 manuscript snapshot) and docs/DEFAULT-VALUES.md.
+    refer to the shipped manuscript) and docs/DEFAULT-VALUES.md.
     The diffusive chart omits the manuscript's orientation restriction, making
     the Lean hypothesis weaker. The cusp modulus need not be continuous. The
     penalized-solution class requires continuity at positive time rather than
@@ -102,7 +104,7 @@ fidelity:
     data, matching the phrase “depending only on U and B” literally. Both Lean
     theorems also conclude eventual finite hitting time and positive finite
     capacity, which are implicit in the manuscript formulas and guard totalized
-    casts. The latest source label mapping is in manuscript/SOURCE.md.
+    casts. The source label mapping is in manuscript/SOURCE.md.
 
 review:
   status: "Statements author-approved; independent AI statement audits; no external human review"
@@ -115,12 +117,12 @@ review:
 alignment:
   namespace: "GKEK"
   statements:
-    - source: "thm:ek-cusp (pinned TeX line 392; reader TeX line 393)"
+    - source: "thm:ek-cusp (manuscript/manuscript.tex, line 393)"
       lean: "GKEK.ek_cusp"
       module: "GeometricKineticEK.Frozen.Thm.ek_cusp"
       status: "proved"
       note: "Cusp-saddle asymptotic formula; the Lean statement includes the documented finite-time and positive-finite-capacity conclusions."
-    - source: "thm:ek-diffusive (pinned TeX line 400; reader TeX line 401)"
+    - source: "thm:ek-diffusive (manuscript/manuscript.tex, line 401)"
       lean: "GKEK.ek_diffusive"
       module: "GeometricKineticEK.Frozen.Thm.ek_diffusive"
       status: "proved"

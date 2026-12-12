@@ -9,10 +9,11 @@ corollaries and saddle examples of
 > Benny Avelin and Marçal Font, *A geometric Eyring–Kramers formula for kinetic Langevin
 > operators with Lipschitz potentials*.
 
-The [reader PDF](manuscript/manuscript.pdf) and the [pinned TeX used for the frozen
-declarations](manuscript/pinned/manuscript-93bf053.tex) are included. README line references use
-the 2026-12-10 reader TeX from commit `86d4995`. The frozen declaration citations use the
-2026-11-17 pin `93bf053`. [Snapshot hashes and label map](manuscript/SOURCE.md)
+The [manuscript PDF](manuscript/manuscript.pdf) and [TeX source](manuscript/manuscript.tex)
+are the 2026-12-10 snapshot based on commit `86d4995`. This README and the declaration manifest
+cite that version. The frozen declarations were audited against the 2026-11-17 snapshot
+`93bf053`, which is the version cited by their Lean docstrings.
+[Manuscript provenance and line map](manuscript/SOURCE.md)
 
 ## What is formalized
 
@@ -54,11 +55,11 @@ the objects of the manuscript. The main ones are:
 | geometric capacity at a diffusive saddle, `eq:geometric-capacity` | `GKEK.capDiff` |
 | numerator `(2πε)^{d/2} ∫_{B(q_a,r)} e^{−U/ε} dq` | `GKEK.wellMass` |
 
-The module docstring of each frozen file cites its source in the manuscript, by label and line
-number where there is one. The file
+The module docstring of each frozen file cites its source by label and, where available, by
+its line in the audit snapshot. The file
 [`formalization/declarations.json`](formalization/declarations.json) lists every frozen definition
-and theorem with its module, its source label and line, and the SHA-256 of its file and of its
-declaration text.
+and theorem with its module, its source label and line in the shipped TeX, and the SHA-256 of
+its file and of its declaration text.
 
 ### The Eyring–Kramers theorems and penalized solutions
 
@@ -321,7 +322,7 @@ theorem penalized_exists (d : ℕ) (hd0 : 0 < d) (γ : ℝ) (hγ : 0 < γ) (U : 
 ### Examples and closed-form corollaries
 
 The 19 results below cover the separable cusp theorem, the starting-well corollaries and the
-saddle examples in §§7.1–7.4 of the pinned manuscript. The table uses its LaTeX labels. The Lean
+saddle examples in §§7.1–7.4 of the manuscript. The table uses its LaTeX labels. The Lean
 signatures are copied verbatim from the frozen files. The statement record explains the choices of
 capacity, starting neighborhood and uniformity. [Errata and deviations](docs/ERRATA-AND-DEVIATIONS.md#separable-saddles-closed-form-corollaries-and-examples)
 
@@ -1040,7 +1041,7 @@ capacity-notation cross-references and are excluded from the replacement count.
 
 The main points:
 
-- The coupled logarithmic example in the pinned manuscript has a misprint in the expression
+- The coupled logarithmic example in the manuscript has a misprint in the expression
   for the profile quotient.
 - Several hypotheses are weaker than printed, so the theorems are stronger: the diffusive chart
   need not be oriented, the cusp modulus `ω` need not be continuous, and the penalized solutions

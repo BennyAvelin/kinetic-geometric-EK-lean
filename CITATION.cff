@@ -41,9 +41,9 @@ references:
         affiliation: "Department of Mathematics, Uppsala University"
     year: 2026
     notes: >-
-      Cite the reader preprint at manuscript/manuscript.pdf (2026-12-10, source 86d4995).
-      The frozen declarations use manuscript/pinned/manuscript-93bf053.tex (2026-11-17).
-      See manuscript/SOURCE.md for the two snapshots. The manuscript and figure materials
+      Cite the preprint at manuscript/manuscript.pdf (2026-12-10, source 86d4995).
+      The declaration manifest cites the accompanying manuscript/manuscript.tex.
+      See manuscript/SOURCE.md for manuscript provenance. The manuscript and figure materials
       are licensed under CC BY 4.0 (manuscript/LICENSE).
       The Lean code and manuscript/figures/generate_cusp_tube.py are licensed under Apache-2.0.
     license: CC-BY-4.0
