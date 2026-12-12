@@ -9,8 +9,10 @@ corollaries and saddle examples of
 > Benny Avelin and Marçal Font, *A geometric Eyring–Kramers formula for kinetic Langevin
 > operators with Lipschitz potentials*.
 
-The manuscript source is included in [`manuscript/`](manuscript/); see
-[`manuscript/SOURCE.md`](manuscript/SOURCE.md) for the snapshot and its SHA-256 hashes. README line references below use the latest 2026-12-10 snapshot (commit `86d4995`).
+The [reader PDF](manuscript/manuscript.pdf) and the [pinned TeX used for the frozen
+declarations](manuscript/pinned/manuscript-93bf053.tex) are included. README line references use
+the 2026-12-10 reader TeX from commit `86d4995`. The frozen declaration citations use the
+2026-11-17 pin `93bf053`. [Snapshot hashes and label map](manuscript/SOURCE.md)
 
 ## What is formalized
 
@@ -20,6 +22,12 @@ with at least quadratic growth. The mean hitting time `T_ε` of a terminal set `
 minimum is defined analytically, through penalized Cauchy problems. The two main theorems give its
 asymptotics as `ε → 0` in terms of a geometric capacity, in two cases: a cusp-shaped
 (subquadratic) saddle and a quadratic or flatter (diffusive) saddle.
+
+Lee, Ramil and Seo proved a kinetic Eyring–Kramers law for smooth Morse double wells. The
+paper formalized here treats locally Lipschitz potentials under explicit cusp or diffusive saddle
+hypotheses. Its geometric capacities describe the prefactor even when the saddle Hessian is
+unavailable or degenerate, a question in metastability for kinetic diffusions and kinetic PDEs.
+[Lee, Ramil and Seo](https://arxiv.org/abs/2503.12610v2) · [Manuscript](manuscript/manuscript.pdf)
 
 | Manuscript | Lean name | File |
 |---|---|---|
@@ -183,7 +191,7 @@ theorem ek_cusp (d : ℕ) (hd0 : 0 < d) (hd : Module.finrank ℝ (Pos d) = (d - 
 #### Diffusive case (`thm:ek-diffusive`)
 
 **In mathematical terms.** *Saddle assumption* (the chart eq:ek-chart and Assumptions
-`ass:ek-profiles`, `ass:ek-global` and `ass:ek-defect`, lines 301–366; Lean:
+`ass:ek-profiles`, `ass:ek-global` and `ass:ek-defect`, lines 302–366; Lean:
 `GKEK.DiffusiveSaddle`). Take a point $z\in\mathbb{R}^{2d}$, a unit vector $n=(n_q,n_p)$ with
 $n_p\ne 0$ and an orthonormal frame $E$ of $n^\perp$, and set
 
@@ -1007,15 +1015,14 @@ theorem example_global_corner (hd : Module.finrank ℝ (Phase 1) = (2 * 1 - 1) +
 
 ## Proof status
 
-- The library contains no `sorry` and declares no axioms. The only `sorry`s in the repository are
-  the 22 intentional ones in the comparator challenges in
-  [`GeometricKineticEKAudit/Challenge/`](GeometricKineticEKAudit/Challenge/), which are not part of
-  the library.
+- The library contains no `sorry` and declares no axioms. The comparator challenges contain 24
+  intentional theorem-proof holes, two in [the Palomar Challenge](Challenge.lean) and one in
+  each of the [22 per-theorem challenges](GeometricKineticEKAudit/Challenge/).
 - The 22 frozen theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 - Each anchor file in `GeometricKineticEK/Frozen/Thm/` proves its theorem by applying a provider
   theorem from `GeometricKineticEK/Frozen/Thm/Provider/`, which assembles the proof from
   `GeometricKineticEK/Helper/` and `GeometricKineticEK/Foundations/`.
-- The results cited by the manuscript from the literature are not assumed: they are proved in Lean
+- The auxiliary results from the literature used in the formalized proofs are proved in Lean
   from Mathlib and Tau Ceti.
 
 ## Errata and deviations

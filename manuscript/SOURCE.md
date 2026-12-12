@@ -10,8 +10,8 @@
 *A geometric Eyring–Kramers formula for kinetic Langevin operators with
 Lipschitz potentials*, by Benny Avelin and Marçal Font.
 
-- Latest committed manuscript snapshot: 2026-12-10, source repository commit
-  `86d4995869f6c9e4600201dc414432f91ecf441c`.
+- Reader-facing manuscript snapshot and PDF: 2026-12-10, based on source repository commit
+  `86d4995869f6c9e4600201dc414432f91ecf441c` dated 2026-11-24.
 - The reader-facing `manuscript.tex` and `figures/` come from that commit. The
   author name in the title block (`\author`) and in the PDF metadata (`pdfauthor`) reads
   “Marçal Font” (owner decision 2026-12-10); no other line differs. The SHA-256 of the
@@ -30,9 +30,8 @@ Lipschitz potentials*, by Benny Avelin and Marçal Font.
   difference affecting any frozen statement or definition between the pin and
   `86d4995`. The main-theorem blocks `thm:ek-cusp` and `thm:ek-diffusive`, together with
   their assumptions and definitions, are byte-identical apart from line shifts. The
-  supporting Cauchy-problem prose has an editorial change but no mathematical change
-  affecting a frozen declaration. Evidence: source-project
-  `formalization_work/p4/audit3/g0/SOURCE_MAP.md`.
+  supporting Cauchy-problem prose has an editorial change that preserves the
+  solution class used by the frozen declarations. Both TeX snapshots are linked above.
 - The label table below gives `(pinned line, latest line)`. Labels and line citations in
   `formalization/declarations.json` continue to identify the pinned source. README line
   references identify the latest snapshot; `docs/ERRATA-AND-DEVIATIONS.md` explicitly

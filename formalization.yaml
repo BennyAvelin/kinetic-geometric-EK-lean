@@ -5,15 +5,14 @@ project:
   name: "A geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
   description: >-
     This Lean 4 development formalizes two geometric Eyring–Kramers asymptotic
-    formulas for the mean hitting time of kinetic Langevin dynamics with a
-    locally Lipschitz, confining double-well potential. The cusp theorem treats
-    a subquadratic cusp saddle and uses a configuration-space geometric
+    formulas for the analytically defined mean hitting time of kinetic Langevin
+    dynamics with a locally Lipschitz, confining double-well potential. The cusp
+    theorem treats a subquadratic cusp saddle and uses a configuration-space geometric
     capacity; the diffusive theorem treats a saddle with a nonzero longitudinal
-    diffusion direction and uses the associated phase-space capacity. This
-    Palomar entry compares these two main theorems. The repository also contains
-    20 further sealed theorems about examples and corollaries, which remain in
-    the library, existing comparator configurations, and CI but are outside
-    this entry.
+    diffusion direction and uses the associated phase-space capacity. The
+    development also proves a separable cusp formula, existence for the
+    penalized Cauchy problems defining the hitting time, closed-form well
+    corollaries, and estimates for saddle examples.
   authors:
     - "Benny Avelin"
     - "Marçal Font"
@@ -38,18 +37,23 @@ sources:
       - "Benny Avelin"
       - "Marçal Font"
     type: "paper"
-    location: "manuscript/manuscript.pdf in the submitted repository commit"
+    location: "manuscript/manuscript.pdf and manuscript/manuscript.tex in the submitted repository commit"
     relationship: "formalizes"
     note: >-
-      The submitted PDF was compiled from the committed manuscript source snapshot
-      86d4995869f6c9e4600201dc414432f91ecf441c. The paper is not yet on arXiv.
-    license: "CC BY 4.0"
+      The reader PDF was compiled from the 2026-12-10 TeX and figures, sourced
+      from the 2026-11-24 source commit 86d4995869f6c9e4600201dc414432f91ecf441c
+      with Marçal Font's name updated in the TeX author fields. The frozen declarations
+      use the 2026-11-17 TeX in manuscript/pinned/manuscript-93bf053.tex, from
+      93bf053467fd6ab8fd267d087c733d7a8b24f284. The two main theorem blocks
+      agree across the snapshots. See manuscript/SOURCE.md for hashes and line mappings.
+    license: "CC-BY-4.0"
 
 status:
   scope: >-
     The library contains 22 sealed theorem declarations. This entry compares only
     GKEK.ek_cusp and GKEK.ek_diffusive, which state the cusp and diffusive main
-    theorems. The other 20 theorems, including saddle examples and corollaries,
+    theorems. The other 20 theorems, including the separable cusp theorem,
+    penalized-solution existence, saddle examples and corollaries,
     remain in the repository and its CI but are not advertised in comparator.json.
     The frozen Lean statements include the documented deviations in
     docs/ERRATA-AND-DEVIATIONS.md. The proof development has no sorry in its
@@ -79,13 +83,12 @@ automation:
         hardware: "Local workstation"
       prompting_notes: >-
         Agents were assigned bounded theorem-proof, helper-library, audit, and
-        integration tasks. Every frozen statement was approved by the human
-        author before proving.
+        integration tasks. The human authors approved the frozen statements.
   spend_usd: "Subscription-based; not separately tracked"
   notes: >-
     AI agents wrote the Lean proofs and helper library under a multi-agent
-    orchestration. Every frozen statement was approved by the human author
-    before proving, and statement fidelity was checked by independent AI audits.
+    orchestration. The human authors approved the frozen statements, and
+    independent AI audits checked statement fidelity.
     Humans did not hand-check the proofs; the proofs are machine-checked by Lean.
 
 fidelity:
@@ -103,23 +106,21 @@ fidelity:
 
 review:
   status: "Statements author-approved; independent AI statement audits; no external human review"
-  reviewers:
-    - "No external human reviewer"
   notes: >-
-    The author approved the frozen statements before proof development. Independent
-    AI audits checked statement fidelity. The human authors did not hand-check the
-    Lean proofs; Lean's kernel checks them, and the Palomar Comparator configuration
-    requests independent replay with the registry's configured kernel tooling.
+    The authors approved the frozen statements. Independent AI audits checked
+    statement fidelity. The proofs were machine-checked, with no human proof review.
+    Repository CI ran the root Comparator check with con-ron, NanoDa, and the Lean
+    default kernel. Palomar runs its own kernel checks.
 
 alignment:
   namespace: "GKEK"
   statements:
-    - source: "thm:ek-cusp (latest manuscript line 393)"
+    - source: "thm:ek-cusp (pinned TeX line 392; reader TeX line 393)"
       lean: "GKEK.ek_cusp"
       module: "GeometricKineticEK.Frozen.Thm.ek_cusp"
       status: "proved"
       note: "Cusp-saddle asymptotic formula; the Lean statement includes the documented finite-time and positive-finite-capacity conclusions."
-    - source: "thm:ek-diffusive (latest manuscript line 401)"
+    - source: "thm:ek-diffusive (pinned TeX line 400; reader TeX line 401)"
       lean: "GKEK.ek_diffusive"
       module: "GeometricKineticEK.Frozen.Thm.ek_diffusive"
       status: "proved"
