@@ -9,6 +9,8 @@ corollaries and saddle examples of
 > Benny Avelin and Marçal Font, *A geometric Eyring–Kramers formula for kinetic Langevin
 > operators with Lipschitz potentials*.
 
+The two main theorems are registered on Palomar as [PALOMAR-2026-12-14-000020 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000020&version=1), verified at commit [`836c1b5`](https://github.com/BennyAvelin/kinetic-geometric-EK-lean/commit/836c1b50a25c861a1f34283b929fd132c8078edf).
+
 The [manuscript PDF](manuscript/manuscript.pdf) and [TeX source](manuscript/manuscript.tex)
 are the 2026-12-10 snapshot based on commit `86d4995`. This README and the declaration manifest
 cite that version. The frozen declarations were audited against the 2026-11-17 snapshot
@@ -1202,11 +1204,11 @@ to the cache so the next run can resume.
 
 ## Palomar
 
-The root Palomar entry compares only the two main theorems, `GKEK.ek_cusp` and
-`GKEK.ek_diffusive`, using [`comparator.json`](comparator.json). The repository still
-contains its other 20 sealed theorems, their existing comparator configurations, and
-CI checks; they are outside this Palomar entry. With the pinned Lean toolchain and
-Comparator dependencies available, run the root check with:
+The registered entry [PALOMAR-2026-12-14-000020 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000020&version=1)
+covers the two main theorems, `GKEK.ek_cusp` and `GKEK.ek_diffusive`, using
+[`comparator.json`](comparator.json). The repository's other 20 sealed theorems
+have their own comparator configurations and CI checks. With the pinned Lean
+toolchain and Comparator dependencies available, run the root check with:
 
 ```sh
 ./scripts/palomar-comparator.sh

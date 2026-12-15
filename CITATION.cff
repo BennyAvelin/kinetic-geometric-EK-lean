@@ -29,6 +29,10 @@ keywords:
   - capacity
 license: Apache-2.0
 repository-code: "https://github.com/BennyAvelin/kinetic-geometric-EK-lean"
+identifiers:
+  - type: url
+    value: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000020&version=1"
+    description: "Palomar registry entry PALOMAR-2026-12-14-000020 v1"
 references:
   - type: unpublished
     title: "A geometric Eyring–Kramers formula for kinetic Langevin operators with Lipschitz potentials"
